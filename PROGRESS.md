@@ -1,5 +1,13 @@
 # PROGRESS (updated 2026-12-07, Session 4 + follow-ups done)
 
+## Session 4 follow-up 5 (owner answers to questions 9-11; nothing rebuilt, checks still 30 / 21 / 8 / 1)
+- Q9 yes: Arrigoni rows measure the PIN (deep branch) only (kept; pin_rh_sup stays FAIL).
+- Q10 info only: Arrigoni absolute mm stay INFO; no distended (arthroscopy) state in the VR. Order rows stay PASS/FAIL.
+- Q11 yes: added to fix B targets (90 deg): median nerve >= 6 mm from the capsule (Miller; now 2.6), PIN crosses the
+  radial head midline with rotation and moves AWAY from the radial head in supination (Arrigoni; now 10.0 / 6.6 /
+  5.0 mm pro / neu / sup, midline sup -1.2), radial nerve not touching the capsule (Miller; now 0.0-0.8 mm in 2 of 5 grids).
+- Merged to main (fast-forward).
+
 ## Session 4 follow-up 4 (owner PDFs: Arrigoni 2019, Miller 1995 → data/upload/, not committed; rig unchanged)
 - Checks now 60 rows: 30 PASS, 21 FAIL, 8 INFO, 1 OWNER (was 25 / 16 / 5 / 1). New tools/check_miller.py.
 - Arrigoni (full text): 90 deg, forearm hanging, ANTERIOR CAPSULE REMOVED + arthroscopic fluid, midline fixed in neutral;
@@ -89,16 +97,14 @@
 ## Proposed fixes (Session 4; status in the follow-up section above)
 A. PIN rotation ramp in rig_weights.py (30% at radial head → 100% at 120 mm), parameters fitted to Kamineni + Arrigoni.
 B. Flexion corrective shapes (planned after Session 5) also for median/radial nerves: targets Hackl 90 deg values.
+   + owner follow-up 5: median >= 6 mm from capsule; PIN crosses radial head midline and moves away in supination;
+   radial nerve off the capsule (>= 5 mm, Miller Table II). Re-run the Miller and Arrigoni rows after.
 C. Median nerve rest course ~5 mm closer to the coronoid in extension (Hackl); check brachialis thickness first.
 D. Calfee: settle the view from the PDF; then re-route the deep branch in the supinator only with a source.
 
 ## Open questions for the owner
 4 (answered by the PDF: fixed lateral view at 90°.) 5 (all 4 PDFs received.) 6 (answered: fix E applied.) 7 (3-D.)
-9 Arrigoni rows: OK to measure the PIN (deep branch) only, not trunk + branch? (done; turned pin_rh_sup to FAIL)
-10 Arrigoni absolute mm (fluid, capsule removed) as INFO only, order rows PASS/FAIL? Or should the VR also show
-  a distended (arthroscopy) state, with Arrigoni + Miller saline values as its targets?
-11 Add to fix B (corrective shapes at 90 deg): median ≥ 6 mm from capsule (Miller), PIN crosses the radial head
-  midline with rotation and moves AWAY in supination (Arrigoni), radial nerve not touching the capsule?
+9, 10, 11 answered (follow-up 5: PIN only; INFO only; added to fix B).
 8 PIN enters the supinator 14 mm below the RC joint in the atlas (Calfee implies ~21 mm): fix only with a source (TODO).
 
 ## Next

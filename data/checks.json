@@ -165,7 +165,7 @@
    "nerve": "PIN",
    "target": "radial_head_anterior",
    "how": "shortest distance from the PIN (deep branch) centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose. Until follow-up 4 the radial nerve trunk was included: 4.1 / 4.1 / 3.1 mm, all from the trunk end.",
-   "assumption": "Paper: capsule removed and joint under arthroscopic fluid, calliper to the nerve; median TED 65 mm (model 64.7, so mm compare directly). Model: dry, capsule intact. Miller 1995 Table I: saline moves the radial nerve 6-18 mm off the bone at 90 deg, so these absolute values are NOT targets for the dry model: INFO (follow-up 4 choice, owner to confirm). Only the order (rows below) is PASS/FAIL."
+   "assumption": "Paper: capsule removed and joint under arthroscopic fluid, calliper to the nerve; median TED 65 mm (model 64.7, so mm compare directly). Model: dry, capsule intact. Miller 1995 Table I: saline moves the radial nerve 6-18 mm off the bone at 90 deg, so these absolute values are NOT targets for the dry model: INFO (owner confirmed, follow-up 5: no distended arthroscopy state in the VR). Only the order (rows below) is PASS/FAIL."
   },
   {
    "id": "pin_rhd_neu",
@@ -182,7 +182,7 @@
    "nerve": "PIN",
    "target": "radial_head_anterior",
    "how": "shortest distance from the PIN (deep branch) centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose. Until follow-up 4 the radial nerve trunk was included: 4.1 / 4.1 / 3.1 mm, all from the trunk end.",
-   "assumption": "Paper: capsule removed and joint under arthroscopic fluid, calliper to the nerve; median TED 65 mm (model 64.7, so mm compare directly). Model: dry, capsule intact. Miller 1995 Table I: saline moves the radial nerve 6-18 mm off the bone at 90 deg, so these absolute values are NOT targets for the dry model: INFO (follow-up 4 choice, owner to confirm). Only the order (rows below) is PASS/FAIL."
+   "assumption": "Paper: capsule removed and joint under arthroscopic fluid, calliper to the nerve; median TED 65 mm (model 64.7, so mm compare directly). Model: dry, capsule intact. Miller 1995 Table I: saline moves the radial nerve 6-18 mm off the bone at 90 deg, so these absolute values are NOT targets for the dry model: INFO (owner confirmed, follow-up 5: no distended arthroscopy state in the VR). Only the order (rows below) is PASS/FAIL."
   },
   {
    "id": "pin_rhd_sup",
@@ -199,7 +199,7 @@
    "nerve": "PIN",
    "target": "radial_head_anterior",
    "how": "shortest distance from the PIN (deep branch) centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose. Until follow-up 4 the radial nerve trunk was included: 4.1 / 4.1 / 3.1 mm, all from the trunk end.",
-   "assumption": "Paper: capsule removed and joint under arthroscopic fluid, calliper to the nerve; median TED 65 mm (model 64.7, so mm compare directly). Model: dry, capsule intact. Miller 1995 Table I: saline moves the radial nerve 6-18 mm off the bone at 90 deg, so these absolute values are NOT targets for the dry model: INFO (follow-up 4 choice, owner to confirm). Only the order (rows below) is PASS/FAIL."
+   "assumption": "Paper: capsule removed and joint under arthroscopic fluid, calliper to the nerve; median TED 65 mm (model 64.7, so mm compare directly). Model: dry, capsule intact. Miller 1995 Table I: saline moves the radial nerve 6-18 mm off the bone at 90 deg, so these absolute values are NOT targets for the dry model: INFO (owner confirmed, follow-up 5: no distended arthroscopy state in the VR). Only the order (rows below) is PASS/FAIL."
   },
   {
    "id": "pin_rhd_sup_neu",
