@@ -5,86 +5,9 @@ Writes data/check_results.json and data/raw/check_report.txt. Measures are defin
 import os, sys, json
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import rig_axes
-from check_geom import Model, ROOT, Cyl, crossings, seg_dist, wrap
-from rgeom import unit, MM
-
-ROT = {'pronation': rig_axes.ROT_RANGE[0], 'neutral': 0, 'supination': rig_axes.ROT_RANGE[1]}
-# 'PIN' = Z-Anatomy 'Deep branch of radial nerve' (the trunk that passes through the supinator). Z-Anatomy's
-# 'Posterior interosseous nerve' object starts 27 mm below the radial head centre and runs deeper, beside it:
-# it is measured too ('PIN_deep', shown in the notes) but not used for PASS/FAIL.
-NERVES = {'PIN': ['Deep branch of radial nerve'], 'PIN_deep': ['Posterior interosseous nerve of forearm'],
-          'radial': ['Radial nerve', 'Deep branch of radial nerve'], 'median': ['Median nerve'],
-          'radial_trunk': ['Radial nerve']}
-
-
-def perp(v, a):
-    return v - np.outer(v @ a, a) if v.ndim > 1 else v - (v @ a) * a
-
-
-def taut(S, inner):
-    """Length of a taut string from S[0] to S[-1] lying over the surface points S (upper convex hull in the plane
-    of the chord and the outward direction, away from the point 'inner' on the axis)."""
-    u = unit(S[-1] - S[0]); w = unit(perp(S[len(S) // 2] - inner, u))
-    x, y = (S - S[0]) @ u, np.maximum((S - S[0]) @ w, 0)
-    hull = []
-    for p in sorted(zip(x, y)):
-        while len(hull) >= 2 and ((hull[-1][0] - hull[-2][0]) * (p[1] - hull[-2][1]) -
-                                  (hull[-1][1] - hull[-2][1]) * (p[0] - hull[-2][0])) >= 0:
-            hull.pop()
-        hull.append(p)
-    return float(np.linalg.norm(np.diff(np.array(hull), axis=0), axis=1).sum())
-
-
-def epistyloid(M, Ms, c, nerve=None):
-    """PIN crossing of a string from the lateral epicondyle to the radial styloid that lies on the muscle surface
-    (paper: string over the forearm contour, skin removed). The string winds evenly around the forearm rotation
-    axis (angle linear in height) over the radial side (the arc that does not pass over the ulna); its radius =
-    outer surface of the muscles. The PIN crosses where its angle around the axis equals the string's.
-    -> length of string from the epicondyle / TED."""
-    cy = Cyl(M, Ms)
-    (hL,), (tL,), _ = cy(M.point('lateral_epicondyle', Ms)); (hR,), (tR,), _ = cy(M.point('radial_styloid', Ms))
-    hu, tu, _ = cy(M.bone('ulna', Ms)); k = (hu > 40 * MM) & (hu < 120 * MM)
-    tu = np.degrees(np.arctan2(np.sin(np.radians(tu[k])).mean(), np.cos(np.radians(tu[k])).mean()))
-    D = float(wrap(tR - tL)); x = float(wrap(tu - tL))
-    if x * D > 0 and abs(x) < abs(D):
-        D -= 360 * np.sign(D)                                     # go round the other way, not over the ulna
-    line = lambda h: tL + D * (h - hL) / (hR - hL)
-    C, _ = M.chain(NERVES[nerve or c['nerve']], Ms)
-    hn, tn, rn = cy(C); s = wrap(tn - line(hn))
-    X = [i for i in range(len(C) - 1) if s[i] * s[i + 1] <= 0 and abs(s[i] - s[i + 1]) < 90]
-    if not X:
-        return None, 'no crossing'
-    i = X[0]; f = s[i] / (s[i] - s[i + 1]) if s[i] != s[i + 1] else 0
-    hc = hn[i] + f * (hn[i + 1] - hn[i])
-    hm, tm, rm = cy(M.tissue('muscles', Ms))
-    hs = np.arange(hL, hc, MM)
-    R = []
-    for h in hs:
-        m = (np.abs(hm - h) < 3 * MM) & (np.abs(wrap(tm - line(h))) < 10)
-        R.append(rm[m].max() if m.any() else np.nan)
-    R = np.array(R); R[np.isnan(R)] = np.interp(hs[np.isnan(R)], hs[~np.isnan(R)], R[~np.isnan(R)])
-    S = np.vstack([M.point('lateral_epicondyle', Ms), cy.point(hs, line(hs), R)])
-    L = taut(S, cy.point(np.array([hs.mean()]), line(np.array([hs.mean()])), np.zeros(1))[0])
-    note = '%.1f mm along the string (%.1f mm straight), PIN %.1f mm under it, %d crossing(s), string arc %.0f deg' % (
-        L / MM, np.linalg.norm(S[-1] - S[0]) / MM, (R[-1] - (rn[i] + f * (rn[i + 1] - rn[i]))) / MM, len(X), D)
-    if nerve is None and c['nerve'] == 'PIN':
-        alt = epistyloid(M, Ms, c, 'PIN_deep')[0]
-        note += '; Z-Anatomy PIN object: %s' % ('none' if alt is None else '%.2f TED' % alt)
-    return L / M.ted, note
-
-
-def rh_midline(M, Ms, c):
-    """Mean mediolateral offset (along the flexion axis, + = lateral) of the nerve from the radial head
-    midline (rotation axis), for nerve points level with the radial head (8 mm below to 5 mm above its centre)."""
-    o, r = M.rot_axis(Ms)
-    C, _ = M.chain(NERVES[c['nerve']], Ms)
-    h = (C - o) @ -r; rad = np.linalg.norm(perp(C - o, r), axis=1)
-    m = (h > -8 * MM) & (h < 5 * MM) & (rad < 25 * MM)
-    if not m.any():
-        return None, 'no nerve points level with the radial head'
-    return float(((C[m] - o) @ M.flex_axis).mean() / MM), '%d centre-line points' % m.sum()
-
+from check_geom import Model, ROOT, Cyl, crossings, seg_dist, slice_mesh, ROT, NERVES, perp
+from check_pin import PIN_MEASURES
+from rgeom import MM, xf
 
 def radial_head_anterior(M, Ms):
     """Most anterior point of the radial head (top 10 mm of the radius), anterior = the forearm's front (flexor)
@@ -96,27 +19,65 @@ def radial_head_anterior(M, Ms):
 
 
 def nerve_point(M, Ms, c):
-    """Shortest distance from the nerve centre line to a bony point (mm)."""
+    """Shortest (3-D) distance from the nerve centre line to a bony point (mm). The note adds the distance in a
+    sagittal view (plane perpendicular to the flexion axis; mediolateral offset ignored, nerve points within
+    20 mm to the side), as Hackl 2015 measured on sagittal images (open question for the owner)."""
     C, rad = M.chain(NERVES[c['nerve']], Ms)
     p = radial_head_anterior(M, Ms) if c['target'] == 'radial_head_anterior' else M.point(c['target'], Ms)
-    dd = seg_dist(C, p) / MM
-    return dd, 'to nerve surface %.1f mm (tube radius %.1f mm)' % (dd - rad / MM, rad / MM)
+    d3 = seg_dist(C, p) / MM
+    note = 'to nerve surface %.1f mm (tube radius %.1f mm)' % (d3 - rad / MM, rad / MM)
+    ml = (C - p) @ M.flex_axis; m = np.abs(ml) < 20 * MM
+    if m.sum() > 1:
+        Q = np.linalg.norm(perp(C - p, M.flex_axis), axis=1) + np.where(m, 0, 1)
+        k = np.argmin(Q)
+        note += '; sagittal view %.1f mm (nerve %.1f mm %s there)' % (Q[k] / MM, abs(ml[k]) / MM,
+                                                                       'lateral' if ml[k] > 0 else 'medial')
+    return d3, note
+
+
+def axial_cross(M, Ms, nerve):
+    """Hackl 2015: where the nerve crosses the axial plane through the flexion axis (perpendicular to the
+    humeral shaft), in front of the joint (0-35 mm anterior, within 20 mm of the articular edges).
+    -> (point or None, note)."""
+    C, _ = M.chain(NERVES[nerve], Ms)
+    E = M.articular_edges()
+    for p in crossings(C, (C - M.J) @ M.hum_up):
+        q = p - M.J; s = q @ M.flex_axis
+        if 0 < q @ M.ant < 35 * MM and E['medial_edge'] - 20 * MM < s < E['lateral_edge'] + 20 * MM:
+            return p, 'crosses the slice %.1f mm in front of the flexion axis' % (q @ M.ant / MM)
+    Q = C - M.J; k = np.argmin(np.linalg.norm(perp(Q, M.flex_axis), axis=1))
+    return None, 'does not cross the slice in front of the joint: closest to the flexion axis %.1f mm above the ' \
+        'slice (%.1f mm in front)' % (Q[k] @ M.hum_up / MM, Q[k] @ M.ant / MM)
 
 
 def ml_percent(M, Ms, c):
-    """Nerve mediolateral position where it crosses the humeral transverse plane through the flexion-axis
-    centre, as % of the capitellar width from its lateral edge ('capitellum'), of the trochlear width from its
-    medial edge ('trochlea'), or of the whole anterior articular width from the medial edge ('joint').
-    Nerve point = its closest point to the flexion axis (where it passes in front of the joint)."""
-    C, _ = M.chain(NERVES[c['nerve']], Ms)
-    Q = C - M.J; dist = np.linalg.norm(perp(Q, M.flex_axis), axis=1)
-    p = C[np.argmin(dist)]
+    """Hackl 2015: nerve position in the axial view through the flexion axis as % of the capitellar width from
+    its lateral edge ('capitellum') or of the trochlear width from its medial edge ('trochlea')."""
+    p, note = axial_cross(M, Ms, c['nerve'])
+    if p is None:
+        return None, note
     E = M.articular_edges(); s = (p - M.J) @ M.flex_axis
     v = {'capitellum': (E['lateral_edge'] - s) / E['capitellar_width'],
-         'trochlea': (s - E['medial_edge']) / E['trochlear_width'],
-         'joint': (s - E['medial_edge']) / (E['lateral_edge'] - E['medial_edge'])}[c['ref']] * 100
-    return float(v), 'nerve %.1f mm in front of the flexion axis; capitellar width %.1f, trochlear width %.1f mm' % (
-        dist.min() / MM, E['capitellar_width'] / MM, E['trochlear_width'] / MM)
+         'trochlea': (s - E['medial_edge']) / E['trochlear_width']}[c['ref']] * 100
+    return float(v), note
+
+
+def axial_ant(M, Ms, c):
+    """Hackl 2015 M2 / R2: distance from the nerve to the humeral outline (anterior trochlea / capitulum) in
+    the axial view through the flexion axis (mm)."""
+    p, note = axial_cross(M, Ms, c['nerve'])
+    if p is None:
+        return None, note
+    V, F = M.bones['humerus']
+    S = slice_mesh(xf(Ms['humerus'], V), F, M.J, M.hum_up).reshape(-1, 3)
+    return float(np.linalg.norm(S - p, axis=1).min() / MM), note
+
+
+def articular_width(M, Ms, c):
+    """Capitellar or trochlear width in the axial view (anterior articular surface along the flexion axis, mm)."""
+    E = M.articular_edges()
+    return float(E[c['ref'] + '_width'] / MM), 'lateral edge %.1f, groove %.1f, medial edge %.1f mm from the axis ' \
+        'centre' % (E['lateral_edge'] / MM, E['groove'] / MM, E['medial_edge'] / MM)
 
 
 def rotation_shift(M, Ms, c):
@@ -129,31 +90,8 @@ def rotation_shift(M, Ms, c):
     return float(np.linalg.norm(A[m] - B[m], axis=1).max() / MM), '%d points' % m.sum()
 
 
-def radius_midaxis(M, Ms, c):
-    """Distance (along the rotation axis) from the radiocapitellar joint (top of the radial head) to where the
-    PIN centre line crosses the dorsal mid-axis of the radius (Thompson approach). Mid-axis = long axis of the
-    radius 15-80 mm below its top. Dorsal = posterior in the atlas pose (anatomical position), carried with the
-    radius (PASS/FAIL). Note: the same with the view fixed to the ulna (the bone turns under the view)."""
-    o, r = M.rot_axis(Ms); V = M.bone('radius', Ms)
-    top = o - r * M.info['radial_head_level_below_top_mm'] * MM
-    h = (V - top) @ r; S = V[(h > 15 * MM) & (h < 80 * MM)]
-    cpt = S.mean(0); u = np.linalg.eigh(np.cov((S - cpt).T))[1][:, -1]; u = u if u @ r > 0 else -u
-    C, _ = M.chain(NERVES[c['nerve']], Ms)
-    R0 = M.rig['rotation']; Rr = Ms['radius'][:3, :3]
-    out = []
-    for vd in (Rr @ perp(-M.ant, unit(np.array(R0['axis']))), np.cross(r, M.flex_axis)):
-        vd = unit(perp(vd, u))
-        X = crossings(C, (C - cpt) @ np.cross(u, vd), depth=lambda p: (p - cpt) @ vd)
-        out.append([float((x - top) @ r / MM) for x in X])
-    fmt = lambda X: ', '.join('%.1f' % x for x in X) or 'none'
-    note = 'dorsal crossings (bone-fixed) %s; view fixed to ulna: %s' % (fmt(out[0]), fmt(out[1]))
-    if c['nerve'] == 'PIN':
-        note += '; Z-Anatomy PIN object: %s' % fmt([radius_midaxis(M, Ms, dict(c, nerve='PIN_deep'))[0] or 0])
-    return (out[0][0] if out[0] else None), note
-
-
-MEASURES = dict(epistyloid=epistyloid, rh_midline=rh_midline, nerve_point=nerve_point, ml_percent=ml_percent,
-                rotation_shift=rotation_shift, radius_midaxis=radius_midaxis)
+MEASURES = dict(nerve_point=nerve_point, ml_percent=ml_percent, axial_ant=axial_ant, articular_width=articular_width,
+                rotation_shift=rotation_shift, **PIN_MEASURES)
 
 
 def main():

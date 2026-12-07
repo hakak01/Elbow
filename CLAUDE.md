@@ -33,7 +33,8 @@
 - tools/opensim_axes.py — Holzbaur 2005 axis check (data/raw/opensim/: Arm26 + MyoArm downloads) → rig.json opensim_check
 - tools/check_rig.py — poses the rig, bone/tissue collision table → data/raw/check_rig.txt + rig.json collision_check
 - tools/check.py — Session 4 accuracy checks (~1 s, after build_rig.py): data/checks.json (definitions, pass ranges,
-  sources) → PASS/FAIL table, data/check_results.json, data/raw/check_report.txt. Geometry: tools/check_geom.py
+  sources) → PASS/FAIL table, data/check_results.json, data/raw/check_report.txt. PIN measures (Kamineni, Arrigoni,
+  Calfee lateral view + supinator SDF): tools/check_pin.py. Geometry: tools/check_geom.py
   (posed landmarks, nerve centre lines by Laplacian shrink of the tubes, Cyl = angle around the forearm axis).
   'PIN' = Z-Anatomy 'Deep branch of radial nerve' (its 'Posterior interosseous nerve' object runs deeper, from 27 mm).
 - tools/sections.py — check 5: 5 mm slices at 90° flexion → data/raw/sections_90.svg + .txt (nerve-bone distances)

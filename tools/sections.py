@@ -7,7 +7,7 @@ distance from each main nerve to bone in each slice).  Run:  python3 -I tools/se
 import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from check_geom import Model, ROOT, BONES
+from check_geom import Model, ROOT, BONES, slice_mesh
 from rgeom import MM, xf
 
 LEVELS = np.arange(40, -16, -5)                     # mm along the humeral shaft from the flexion-axis centre
@@ -20,21 +20,6 @@ MAIN = {'Median nerve': 'median', 'Radial nerve': 'radial', 'Deep branch of radi
         'Superficial branch of radial nerve': 'sup. radial', 'Ulnar nerve': 'ulnar',
         'Posterior interosseous nerve of forearm': 'PIN (Z-A)', 'Musculocutaneous nerve': 'musculocut.',
         'Lateral antebrachial cutaneous nerve': 'LABCN', 'Anterior interosseous nerve of forearm': 'AIN'}
-
-
-def slice_mesh(V, F, o, n):
-    """Segments where the plane (o, n) cuts triangles (V, F) -> (k, 2, 3)."""
-    d = (V - o) @ n; D = d[F]
-    s = np.sign(D); m = (s.min(1) < 0) & (s.max(1) > 0)
-    out = []
-    for T, dd in zip(F[m], D[m]):
-        pts = []
-        for a, b in ((0, 1), (1, 2), (2, 0)):
-            if dd[a] * dd[b] < 0:
-                f = dd[a] / (dd[a] - dd[b]); pts.append(V[T[a]] + f * (V[T[b]] - V[T[a]]))
-        if len(pts) == 2:
-            out.append(pts)
-    return np.array(out).reshape(-1, 2, 3)
 
 
 def main():

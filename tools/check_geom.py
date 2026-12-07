@@ -13,6 +13,13 @@ RAW = os.path.join(ROOT, 'data/raw')
 BONES = ('humerus', 'ulna', 'radius')
 BONE_OF = dict(coronoid_tip='ulna', olecranon_tip='ulna', ulnar_head_centre='ulna', ulnar_styloid='ulna',
                radial_head_centre='radius', radial_tuberosity='radius', radial_styloid='radius')
+ROT = {'pronation': rig_axes.ROT_RANGE[0], 'neutral': 0, 'supination': rig_axes.ROT_RANGE[1]}
+# 'PIN' = Z-Anatomy 'Deep branch of radial nerve' (the trunk that passes through the supinator). Z-Anatomy's
+# 'Posterior interosseous nerve' object starts 27 mm below the radial head centre and runs deeper, beside it:
+# it is measured too ('PIN_deep', shown in the notes) but not used for PASS/FAIL.
+NERVES = {'PIN': ['Deep branch of radial nerve'], 'PIN_deep': ['Posterior interosseous nerve of forearm'],
+          'radial': ['Radial nerve', 'Deep branch of radial nerve'], 'median': ['Median nerve'],
+          'radial_trunk': ['Radial nerve']}
 SMOOTH = 40                                   # Laplacian passes that shrink a nerve tube onto its centre line
 BIN = 1 * MM                                  # centre-line spacing (geodesic length along the tube)
 
@@ -150,6 +157,10 @@ def perp3(v, a):
     return v - (v @ a) * a
 
 
+def perp(v, a):
+    return v - np.outer(v @ a, a) if v.ndim > 1 else v - (v @ a) * a
+
+
 def crossings(C, s, depth=None):
     """Indices + fractions where the signed value s changes sign along polyline C (optionally only where
     depth > 0). -> list of points."""
@@ -174,3 +185,18 @@ def seg_dist(C, p):
 def plane_cross(C, o, n):
     """Points where polyline C crosses the plane (o, n)."""
     return crossings(C, (C - o) @ n)
+
+
+def slice_mesh(V, F, o, n):
+    """Segments where the plane (o, n) cuts triangles (V, F) -> (k, 2, 3)."""
+    d = (V - o) @ n; D = d[F]
+    s = np.sign(D); m = (s.min(1) < 0) & (s.max(1) > 0)
+    out = []
+    for T, dd in zip(F[m], D[m]):
+        pts = []
+        for a, b in ((0, 1), (1, 2), (2, 0)):
+            if dd[a] * dd[b] < 0:
+                f = dd[a] / (dd[a] - dd[b]); pts.append(V[T[a]] + f * (V[T[b]] - V[T[a]]))
+        if len(pts) == 2:
+            out.append(pts)
+    return np.array(out).reshape(-1, 2, 3)

@@ -1,4 +1,19 @@
-# PROGRESS (updated 2026-12-07, Session 4 + follow-up done)
+# PROGRESS (updated 2026-12-07, Session 4 + follow-ups done)
+
+## Session 4 follow-up 2 (owner PDFs: Calfee 2011, Hackl 2015 → data/upload/, not committed)
+- Checks rewritten to the papers' methods: 47 rows → 22 PASS, 19 FAIL, 5 INFO, 1 OWNER (rig unchanged).
+  Code split: tools/check_pin.py (PIN measures), check.py (Hackl + table), check_geom.py (ROT, NERVES, slice_mesh).
+- Calfee (90°, fixed lateral view, radial length 239 mm): sup 24.4 mm (17-45) PASS, neutral 31.4 (25-62) PASS,
+  pronation no crossing FAIL (PIN stays in front of the axis in the lateral view). Supinator exit 71.5 (38-78) PASS,
+  PIN inside supinator 61 mm straight (21-53) FAIL (model enters at 14 mm, paper ≈ 21 mm), keeps place 0.95 / 0.82 PASS.
+- Hackl (axial view through the motion axis; Table 1 ± 2 SD): extension fine (median 16% of trochlea, M2 7.3 mm;
+  radial 66% of capitellum; R2 9.6 mm (1.9-9.1) FAIL). At 90° NEITHER nerve reaches that slice: median stays 9 mm,
+  radial 15 mm above it (they cut the corner) → all 90° axial rows FAIL = targets for fix B. Widths 16.0 / 27.2 mm
+  (paper 16.1 / 26.6). M3/R3 = 3-D distance; note gives the sagittal-view distance too (median ext 9.7: fix C stays).
+- Proposed fix E (NOT applied, dry run only): PIN turns ~1/3 with the radius through the supinator (PIN_RAMP H1
+  120 → 400 mm: 30% at radial head, 35% at 70 mm). Result 25 PASS: Calfee pro 42.2, shifts 17.8 / 5.9 / 11.9 all PASS;
+  Kamineni pro 1.07, neutral 1.00 PASS; Arrigoni PASS; PIN keeps place 0.82 / 0.82. Moving the supinator with it
+  doubled supinator-radius overlap (21 → 42 vertices) → not proposed.
 
 ## Session 4 follow-up (owner: A yes, B yes, C yes, merge to main yes)
 - Fix A applied (tools/rig_weights.py PIN_RAMP; build_rig.py passes the atlas rotation axis): both PIN strands turn
@@ -49,9 +64,11 @@ C. Median nerve rest course ~5 mm closer to the coronoid in extension (Hackl); c
 D. Calfee: settle the view from the PDF; then re-route the deep branch in the supinator only with a source.
 
 ## Open questions for the owner
-4 Calfee view: dorsal midline of the bone (turns with it) or the surgeon's fixed view?
-5 Please put PDFs in data/upload/: Calfee 2011, Hackl 2015, Arrigoni 2019, Miller 1995.
+4 (answered by the PDF: fixed lateral view at 90°.) 5 Calfee + Hackl received; still wanted: Arrigoni 2019, Miller 1995.
+6 Fix E (PIN turns ~1/3 with the radius): apply?  7 Hackl M3/R3: 3-D distance (used) or sagittal-image distance?
+8 PIN enters the supinator 14 mm below the RC joint in the atlas (Calfee implies ~21 mm): fix only with a source (TODO).
 
 ## Next
+- If the owner says yes: fix E (rig_weights.PIN_RAMP H1 = 400) → build_rig → opensim_axes → check_rig → check.
 - Ligament session (free papers only) incl. fix C (capsule + MCL near the coronoid, then median nerve), then
   Session 5 (VR viewer), then corrective shapes (incl. fix B).

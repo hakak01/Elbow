@@ -2,7 +2,7 @@
  "_about": "Output of tools/check.py (Session 4); definitions and sources in data/checks.json.",
  "size_factors": {
   "ted": 0.9822,
-  "radial_length": 1.0
+  "radial_length": 1.0118
  },
  "results": [
   {
@@ -96,7 +96,7 @@
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "to nerve surface 2.1 mm (tube radius 2.0 mm)"
+   "note": "to nerve surface 2.1 mm (tube radius 2.0 mm); sagittal view 2.4 mm (nerve 3.8 mm lateral there)"
   },
   {
    "id": "pin_rhd_neu",
@@ -105,7 +105,7 @@
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "to nerve surface 2.1 mm (tube radius 2.0 mm)"
+   "note": "to nerve surface 2.1 mm (tube radius 2.0 mm); sagittal view 0.3 mm (nerve 8.3 mm medial there)"
   },
   {
    "id": "pin_rhd_sup",
@@ -114,7 +114,7 @@
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "to nerve surface 1.1 mm (tube radius 2.0 mm)"
+   "note": "to nerve surface 1.1 mm (tube radius 2.0 mm); sagittal view 2.1 mm (nerve 2.9 mm lateral there)"
   },
   {
    "id": "pin_rhd_sup_neu",
@@ -150,7 +150,7 @@
    ],
    "unit": "mm",
    "result": "FAIL",
-   "note": "model 10.7, x0.982 size; to nerve surface 9.1 mm (tube radius 1.5 mm)"
+   "note": "model 10.7, x0.982 size; to nerve surface 9.1 mm (tube radius 1.5 mm); sagittal view 9.7 mm (nerve 4.6 mm medial there)"
   },
   {
    "id": "med_cor_90",
@@ -162,7 +162,7 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "model 8.9, x0.982 size; to nerve surface 7.3 mm (tube radius 1.6 mm)"
+   "note": "model 8.9, x0.982 size; to nerve surface 7.3 mm (tube radius 1.6 mm); sagittal view 5.5 mm (nerve 12.1 mm medial there)"
   },
   {
    "id": "med_cor_diff",
@@ -186,7 +186,7 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "model 6.6, x0.982 size; to nerve surface 4.6 mm (tube radius 2.0 mm)"
+   "note": "model 6.6, x0.982 size; to nerve surface 4.6 mm (tube radius 2.0 mm); sagittal view 0.3 mm (nerve 8.3 mm medial there)"
   },
   {
    "id": "rad_rh_90",
@@ -198,7 +198,7 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "model 4.1, x0.982 size; to nerve surface 2.1 mm (tube radius 2.0 mm)"
+   "note": "model 4.1, x0.982 size; to nerve surface 2.1 mm (tube radius 2.0 mm); sagittal view 0.3 mm (nerve 8.3 mm medial there)"
   },
   {
    "id": "rad_rh_diff",
@@ -214,7 +214,7 @@
   },
   {
    "id": "rad_cap_ext",
-   "model": 71.871,
+   "model": 65.569,
    "expected": 68,
    "range": [
     34,
@@ -222,23 +222,23 @@
    ],
    "unit": "%",
    "result": "PASS",
-   "note": "nerve 19.7 mm in front of the flexion axis; capitellar width 16.3, trochlear width 27.7 mm"
+   "note": "crosses the slice 19.9 mm in front of the flexion axis"
   },
   {
    "id": "rad_cap_90",
-   "model": 71.871,
+   "model": null,
    "expected": 91,
    "range": [
     45,
     137
    ],
    "unit": "%",
-   "result": "PASS",
-   "note": "nerve 20.5 mm in front of the flexion axis; capitellar width 16.3, trochlear width 27.7 mm"
+   "result": "FAIL",
+   "note": "does not cross the slice in front of the joint: closest to the flexion axis 14.5 mm above the slice (14.1 mm in front)"
   },
   {
    "id": "rad_cap_diff",
-   "model": 0.0,
+   "model": null,
    "expected": "+23 (95% CI 5-41)",
    "range": [
     5,
@@ -250,62 +250,134 @@
   },
   {
    "id": "med_tro_ext",
-   "model": 12.129,
-   "expected": "no value in abstract",
-   "range": null,
+   "model": 15.843,
+   "expected": 22,
+   "range": [
+    -16,
+    60
+   ],
    "unit": "%",
-   "result": "INFO",
-   "note": "nerve 19.7 mm in front of the flexion axis; capitellar width 16.3, trochlear width 27.7 mm"
+   "result": "PASS",
+   "note": "crosses the slice 19.7 mm in front of the flexion axis"
   },
   {
    "id": "med_tro_90",
-   "model": 12.129,
-   "expected": "no value in abstract",
-   "range": null,
+   "model": null,
+   "expected": 17,
+   "range": [
+    -27,
+    61
+   ],
    "unit": "%",
-   "result": "INFO",
-   "note": "nerve 20.7 mm in front of the flexion axis; capitellar width 16.3, trochlear width 27.7 mm"
+   "result": "FAIL",
+   "note": "does not cross the slice in front of the joint: closest to the flexion axis 9.3 mm above the slice (19.2 mm in front)"
   },
   {
    "id": "med_tro_diff",
-   "model": -0.0,
-   "expected": "+5 (95% CI -13 to 22)",
+   "model": null,
+   "expected": "-5 (22% -> 17%; 95% CI of the change -22 to 13, not significant)",
    "range": [
-    -13,
-    22
+    -22,
+    13
    ],
    "unit": "%",
-   "result": "PASS",
+   "result": "FAIL",
    "note": ""
   },
   {
-   "id": "med_joint_ext",
-   "model": 7.634,
-   "expected": "0-25",
+   "id": "med_ant_ext",
+   "model": 7.262,
+   "expected": 4.8,
    "range": [
-    0,
-    25
+    1.8,
+    7.8
    ],
-   "unit": "% of joint width",
+   "unit": "mm",
    "result": "PASS",
-   "note": "nerve 19.7 mm in front of the flexion axis; capitellar width 16.3, trochlear width 27.7 mm"
+   "note": "model 7.4, x0.982 size; crosses the slice 19.7 mm in front of the flexion axis"
   },
   {
-   "id": "med_joint_90",
-   "model": 7.634,
-   "expected": "0-25",
+   "id": "med_ant_90",
+   "model": null,
+   "expected": 8.4,
    "range": [
-    0,
-    25
+    3.6,
+    13.2
    ],
-   "unit": "% of joint width",
-   "result": "PASS",
-   "note": "nerve 20.7 mm in front of the flexion axis; capitellar width 16.3, trochlear width 27.7 mm"
+   "unit": "mm",
+   "result": "FAIL",
+   "note": "does not cross the slice in front of the joint: closest to the flexion axis 9.3 mm above the slice (19.2 mm in front)"
+  },
+  {
+   "id": "med_ant_diff",
+   "model": null,
+   "expected": "+3.6 (95% CI 1.82-5.38)",
+   "range": [
+    1.82,
+    5.38
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "rad_ant_ext",
+   "model": 9.63,
+   "expected": 5.5,
+   "range": [
+    1.9,
+    9.1
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": "model 9.8, x0.982 size; crosses the slice 19.9 mm in front of the flexion axis"
+  },
+  {
+   "id": "rad_ant_90",
+   "model": null,
+   "expected": 10.8,
+   "range": [
+    4.4,
+    17.2
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": "does not cross the slice in front of the joint: closest to the flexion axis 14.5 mm above the slice (14.1 mm in front)"
+  },
+  {
+   "id": "rad_ant_diff",
+   "model": null,
+   "expected": "+5.3 (95% CI 2.99-7.61)",
+   "range": [
+    2.99,
+    7.61
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "cap_width",
+   "model": 16.028,
+   "expected": 16.1,
+   "range": null,
+   "unit": "mm",
+   "result": "INFO",
+   "note": "model 16.3, x0.982 size; lateral edge 17.6, groove 1.2, medial edge -26.5 mm from the axis centre"
+  },
+  {
+   "id": "tro_width",
+   "model": 27.223,
+   "expected": 26.6,
+   "range": null,
+   "unit": "mm",
+   "result": "INFO",
+   "note": "model 27.7, x0.982 size; lateral edge 17.6, groove 1.2, medial edge -26.5 mm from the axis centre"
   },
   {
    "id": "rot_med_ext",
    "model": 0.0,
-   "expected": "0",
+   "expected": "no change (paper: \"Forearm rotation did not influence the location of the median or radial nerves at the level of the distal humerus or at the level of the coronoid tip and the radial head\")",
    "range": [
     0,
     2.0
@@ -317,7 +389,7 @@
   {
    "id": "rot_med_90",
    "model": 0.0,
-   "expected": "0",
+   "expected": "no change (paper: \"Forearm rotation did not influence the location of the median or radial nerves at the level of the distal humerus or at the level of the coronoid tip and the radial head\")",
    "range": [
     0,
     2.0
@@ -329,7 +401,7 @@
   {
    "id": "rot_rad_ext",
    "model": 0.0,
-   "expected": "0",
+   "expected": "no change (paper: \"Forearm rotation did not influence the location of the median or radial nerves at the level of the distal humerus or at the level of the coronoid tip and the radial head\")",
    "range": [
     0,
     2.0
@@ -341,7 +413,7 @@
   {
    "id": "rot_rad_90",
    "model": 0.0,
-   "expected": "0",
+   "expected": "no change (paper: \"Forearm rotation did not influence the location of the median or radial nerves at the level of the distal humerus or at the level of the coronoid tip and the radial head\")",
    "range": [
     0,
     2.0
@@ -352,19 +424,19 @@
   },
   {
    "id": "pin_rad_sup",
-   "model": 64.55,
+   "model": 24.428,
    "expected": 32,
    "range": [
     17,
     45
    ],
    "unit": "mm",
-   "result": "FAIL",
-   "note": "model 64.6, x1.000 size; dorsal crossings (bone-fixed) 64.6, 64.6, 64.7; view fixed to ulna: 64.7, 64.7, 64.9; Z-Anatomy PIN object: 52.8"
+   "result": "PASS",
+   "note": "model 24.1, x1.012 size; centre crosses at 27.1 mm, 40 deg to the axis; radial styloid 6.8 mm anterior of the axis in this view"
   },
   {
    "id": "pin_rad_neu",
-   "model": 37.613,
+   "model": 31.378,
    "expected": 42,
    "range": [
     25,
@@ -372,11 +444,11 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "model 37.6, x1.000 size; dorsal crossings (bone-fixed) 37.6; view fixed to ulna: none; Z-Anatomy PIN object: 37.6"
+   "note": "model 31.0, x1.012 size; centre crosses at 35.9 mm, 22 deg to the axis; radial styloid 37.9 mm anterior of the axis in this view"
   },
   {
    "id": "pin_rad_pro",
-   "model": 24.829,
+   "model": null,
    "expected": 56,
    "range": [
     31,
@@ -384,19 +456,91 @@
    ],
    "unit": "mm",
    "result": "FAIL",
-   "note": "model 24.8, x1.000 size; dorsal crossings (bone-fixed) 24.8; view fixed to ulna: none; Z-Anatomy PIN object: 0.0"
+   "note": "no crossing on the lateral side (anterior offset 3.7..13.5 mm); radial styloid 3.1 mm anterior of the axis in this view"
   },
   {
    "id": "pin_rad_shift",
-   "model": -39.721,
-   "expected": "+21.3 +/- 8 (intact arms before osteotomy, n = 10)",
+   "model": null,
+   "expected": "+24 +/- 8 (20 arms)",
    "range": [
-    5.3,
-    37.3
+    8,
+    40
    ],
    "unit": "mm",
    "result": "FAIL",
    "note": ""
+  },
+  {
+   "id": "pin_rad_shift_ns",
+   "model": 6.95,
+   "expected": "+11 +/- 4",
+   "range": [
+    3,
+    19
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pin_rad_shift_pn",
+   "model": null,
+   "expected": "+13 +/- 7",
+   "range": [
+    -1,
+    27
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "pin_sup_exit",
+   "model": 71.535,
+   "expected": 58,
+   "range": [
+    38,
+    78
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "model 70.7, x1.012 size; enters 13.8 mm, leaves 70.7 mm below the joint; 60.4 mm straight, 75.2 mm along the nerve"
+  },
+  {
+   "id": "pin_sup_len",
+   "model": 61.133,
+   "expected": 37,
+   "range": [
+    21,
+    53
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": "model 60.4, x1.012 size; enters 13.8 mm, leaves 70.7 mm below the joint; 60.4 mm straight, 75.2 mm along the nerve"
+  },
+  {
+   "id": "pin_sup_keep_pro",
+   "model": 0.95,
+   "expected": "position within the supinator constant",
+   "range": [
+    0.8,
+    1.0
+   ],
+   "unit": "fraction",
+   "result": "PASS",
+   "note": "38 of 40 points still inside, 11 newly inside"
+  },
+  {
+   "id": "pin_sup_keep_sup",
+   "model": 0.825,
+   "expected": "position within the supinator constant",
+   "range": [
+    0.8,
+    1.0
+   ],
+   "unit": "fraction",
+   "result": "PASS",
+   "note": "33 of 40 points still inside, 0 newly inside"
   },
   {
    "id": "sections_90",

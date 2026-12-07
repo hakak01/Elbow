@@ -7,16 +7,16 @@
    "source": "wjo2017: mean transepicondylar distance of 63 cadaver elbows (used because Hackl 2015 gives no size in the abstract)"
   },
   "radial_length": {
-   "value": null,
+   "value": 239,
    "unit": "mm",
-   "source": "TODO calfee2011 mean radial length (full text). Model: radial head centre to styloid 236.2 mm."
+   "source": "calfee2011: mean radial length 23.9 +/- 1.9 cm (20 arms). Model: radial head centre to styloid 236.2 mm."
   }
  },
  "sources": {
   "wjo2017": "Kamineni S et al. Posterior interosseous nerve localization within the proximal forearm - a patient normalized parameter. World J Orthop 2017;8(4):310-316. PMID 28473958, PMC5396015, doi 10.5312/wjo.v8.i4.310. 63 arms (35 embalmed cadavers). FULL TEXT read (open).",
   "arrigoni2019": "Arrigoni P et al. The posterior interosseous nerve crosses the radial head midline and increases its distance from bony structures with supination of the forearm. J Shoulder Elbow Surg 2019;28(2):365-370. PMID 30392934, doi 10.1016/j.jse.2018.08.019. 10 fresh-frozen elbows, arthroscopic view. ABSTRACT only (paywalled).",
-  "hackl2015": "Hackl M et al. Elbow positioning and joint insufflation substantially influence median and radial nerve locations. Clin Orthop Relat Res 2015;473(11):3627-3634. PMID 26152782, PMC4586229, doi 10.1007/s11999-015-4442-3. 11 fresh-frozen elbows, radiopaque thread on the nerves, 3D scans. ABSTRACT only (PMC full text not reachable from the build machine).",
-  "calfee2011": "Calfee RP, Wilson JM, Wong AH. Variations in the anatomic relations of the posterior interosseous nerve associated with proximal forearm trauma. J Bone Joint Surg Am 2011;93(1):81-90. PMID 21209272, PMC3004093, doi 10.2106/JBJS.I.01242. 20 unembalmed arms, Thompson approach. ABSTRACT only.",
+  "hackl2015": "Hackl M et al. Elbow positioning and joint insufflation substantially influence median and radial nerve locations. Clin Orthop Relat Res 2015;473(11):3627-3634. PMID 26152782, PMC4586229, doi 10.1007/s11999-015-4442-3. 11 fresh-frozen elbows, radiopaque thread on the nerves, 3D scans. FULL TEXT read (owner's PDF in data/upload/). Thread (0.3 mm) sutured onto each nerve every 2 cm; 3-D x-ray scans in pronation, neutral and supination at extension and 90 deg (+ insufflation, not used). Axial view through the motion axis of the distal humerus (M1, M2, R1, R2, widths, %); sagittal views through the coronoid tip (M3, along the ulnar axis) and the radial head centre (R3). Table 1 = mean +/- SD.",
+  "calfee2011": "Calfee RP, Wilson JM, Wong AH. Variations in the anatomic relations of the posterior interosseous nerve associated with proximal forearm trauma. J Bone Joint Surg Am 2011;93(1):81-90. PMID 21209272, PMC3004093, doi 10.2106/JBJS.I.01242. 20 unembalmed arms, Thompson approach. FULL TEXT read (owner's PDF in data/upload/). Elbow at 90 deg throughout; radius long axis drawn from a K-wire in the capitellum to the radial styloid (supination), Lister's tubercle (neutral) or ulnar head (pronation), always seen from the lateral side; distance from the radiocapitellar joint to the proximal margin of the PIN where it crosses that axis. Mean radial length 23.9 +/- 1.9 cm.",
   "miller1995": "Miller CD, Jobe CM, Wright MH. Neuroanatomy in elbow arthroscopy. J Shoulder Elbow Surg 1995;4(3):168-174. PMID 7552673, doi 10.1016/s1058-2746(05)80047-3. 6 pairs of elbows frozen at 90 deg (1 pair in extension), 5 mm sections; one elbow of each pair filled with saline. Abstract: with insufflation in flexion, nerve-to-bone 12 mm (median), 6 mm (radial); capsule-to-nerve as narrow as 6 mm. Values without saline not in the abstract. ABSTRACT only.",
   "spec": "SPEC.md (owner), accuracy check 3, citing Hackl 2015; the Hackl abstract gives no rotation result."
  },
@@ -252,7 +252,7 @@
    "nerve": "median",
    "target": "coronoid_tip",
    "scale": "ted",
-   "assumption": "distance to the nerve centre line (paper: radiopaque thread on the nerve). Pass range = mean +/- 2 SD."
+   "assumption": "3-D distance to the nerve centre line (paper: \"closest distance\" of the thread on the nerve, read on a sagittal image along the bone axis; the note also gives the distance in that view, ignoring the side-to-side offset). Pass range = mean +/- 2 SD."
   },
   {
    "id": "med_cor_90",
@@ -272,7 +272,7 @@
    "nerve": "median",
    "target": "coronoid_tip",
    "scale": "ted",
-   "assumption": "distance to the nerve centre line (paper: radiopaque thread on the nerve). Pass range = mean +/- 2 SD."
+   "assumption": "3-D distance to the nerve centre line (paper: \"closest distance\" of the thread on the nerve, read on a sagittal image along the bone axis; the note also gives the distance in that view, ignoring the side-to-side offset). Pass range = mean +/- 2 SD."
   },
   {
    "id": "med_cor_diff",
@@ -309,7 +309,7 @@
    "nerve": "radial",
    "target": "radial_head_anterior",
    "scale": "ted",
-   "assumption": "distance to the nerve centre line (paper: radiopaque thread on the nerve). Pass range = mean +/- 2 SD.",
+   "assumption": "3-D distance to the nerve centre line (paper: \"closest distance\" of the thread on the nerve, read on a sagittal image along the bone axis; the note also gives the distance in that view, ignoring the side-to-side offset). Pass range = mean +/- 2 SD.",
    "how": "shortest distance from the nerve centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose"
   },
   {
@@ -330,7 +330,7 @@
    "nerve": "radial",
    "target": "radial_head_anterior",
    "scale": "ted",
-   "assumption": "distance to the nerve centre line (paper: radiopaque thread on the nerve). Pass range = mean +/- 2 SD.",
+   "assumption": "3-D distance to the nerve centre line (paper: \"closest distance\" of the thread on the nerve, read on a sagittal image along the bone axis; the note also gives the distance in that view, ignoring the side-to-side offset). Pass range = mean +/- 2 SD.",
    "how": "shortest distance from the nerve centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose"
   },
   {
@@ -367,7 +367,7 @@
    "source": "hackl2015",
    "nerve": "radial",
    "ref": "capitellum",
-   "assumption": "nerve position where it crosses the humeral transverse plane through the flexion-axis centre; capitellar width = lateral edge of the anterior articular surface to the capitulotrochlear groove (paper definition not in abstract)."
+   "assumption": "nerve position where it crosses the axial view through the flexion axis (perpendicular to the humeral shaft), 0-35 mm in front of the joint; widths = anterior articular surface along the flexion axis, split at the capitulotrochlear groove. No crossing = FAIL (note says where the nerve is). Pass range = mean +/- 2 SD."
   },
   {
    "id": "rad_cap_90",
@@ -386,7 +386,7 @@
    "source": "hackl2015",
    "nerve": "radial",
    "ref": "capitellum",
-   "assumption": "nerve position where it crosses the humeral transverse plane through the flexion-axis centre; capitellar width = lateral edge of the anterior articular surface to the capitulotrochlear groove (paper definition not in abstract)."
+   "assumption": "nerve position where it crosses the axial view through the flexion axis (perpendicular to the humeral shaft), 0-35 mm in front of the joint; widths = anterior articular surface along the flexion axis, split at the capitulotrochlear groove. No crossing = FAIL (note says where the nerve is). Pass range = mean +/- 2 SD."
   },
   {
    "id": "rad_cap_diff",
@@ -407,45 +407,51 @@
   },
   {
    "id": "med_tro_ext",
-   "label": "Median nerve, % trochlear width from medial edge, ext (info)",
+   "label": "Median nerve, % trochlear width from medial edge, ext",
    "measure": "ml_percent",
    "pose": [
     0,
     "neutral"
    ],
-   "expected": "no value in abstract",
-   "range": null,
+   "expected": 22,
+   "range": [
+    -16,
+    60
+   ],
    "unit": "%",
    "source": "hackl2015",
    "nerve": "median",
    "ref": "trochlea",
-   "assumption": "nerve position where it crosses the humeral transverse plane through the flexion-axis centre; capitellar width = lateral edge of the anterior articular surface to the capitulotrochlear groove (paper definition not in abstract)."
+   "assumption": "nerve position where it crosses the axial view through the flexion axis (perpendicular to the humeral shaft), 0-35 mm in front of the joint; widths = anterior articular surface along the flexion axis, split at the capitulotrochlear groove. No crossing = FAIL (note says where the nerve is). Pass range = mean +/- 2 SD."
   },
   {
    "id": "med_tro_90",
-   "label": "Median nerve, % trochlear width from medial edge, 90 (info)",
+   "label": "Median nerve, % trochlear width from medial edge, 90",
    "measure": "ml_percent",
    "pose": [
     90,
     "neutral"
    ],
-   "expected": "no value in abstract",
-   "range": null,
+   "expected": 17,
+   "range": [
+    -27,
+    61
+   ],
    "unit": "%",
    "source": "hackl2015",
    "nerve": "median",
    "ref": "trochlea",
-   "assumption": "nerve position where it crosses the humeral transverse plane through the flexion-axis centre; capitellar width = lateral edge of the anterior articular surface to the capitulotrochlear groove (paper definition not in abstract)."
+   "assumption": "nerve position where it crosses the axial view through the flexion axis (perpendicular to the humeral shaft), 0-35 mm in front of the joint; widths = anterior articular surface along the flexion axis, split at the capitulotrochlear groove. No crossing = FAIL (note says where the nerve is). Pass range = mean +/- 2 SD."
   },
   {
    "id": "med_tro_diff",
    "label": "Flexion does not move the median nerve sideways",
    "measure": "diff",
    "pose": null,
-   "expected": "+5 (95% CI -13 to 22)",
+   "expected": "-5 (22% -> 17%; 95% CI of the change -22 to 13, not significant)",
    "range": [
-    -13,
-    22
+    -22,
+    13
    ],
    "unit": "%",
    "source": "hackl2015",
@@ -455,42 +461,146 @@
    ]
   },
   {
-   "id": "med_joint_ext",
-   "label": "Median nerve in medial quarter of joint, ext",
-   "measure": "ml_percent",
+   "id": "med_ant_ext",
+   "label": "Median nerve to anterior trochlea (M2), ext",
    "pose": [
     0,
     "neutral"
    ],
-   "expected": "0-25",
+   "expected": 4.8,
    "range": [
-    0,
-    25
+    1.8,
+    7.8
    ],
-   "unit": "% of joint width",
-   "source": "hackl2015",
    "nerve": "median",
-   "ref": "joint",
-   "assumption": "nerve position where it crosses the humeral transverse plane through the flexion-axis centre; capitellar width = lateral edge of the anterior articular surface to the capitulotrochlear groove (paper definition not in abstract). \"Medial quarter of the joint\" is the abstract conclusion; joint width = medial trochlear edge to lateral capitellar edge."
+   "source": "hackl2015",
+   "unit": "mm",
+   "scale": "ted",
+   "measure": "axial_ant",
+   "assumption": "distance from the nerve centre line where it crosses the axial view through the flexion axis to the humeral outline in that view. Pass range = mean +/- 2 SD."
   },
   {
-   "id": "med_joint_90",
-   "label": "Median nerve in medial quarter of joint, 90",
-   "measure": "ml_percent",
+   "id": "med_ant_90",
+   "label": "Median nerve to anterior trochlea (M2), 90",
    "pose": [
     90,
     "neutral"
    ],
-   "expected": "0-25",
+   "expected": 8.4,
    "range": [
-    0,
-    25
+    3.6,
+    13.2
    ],
-   "unit": "% of joint width",
-   "source": "hackl2015",
    "nerve": "median",
-   "ref": "joint",
-   "assumption": "nerve position where it crosses the humeral transverse plane through the flexion-axis centre; capitellar width = lateral edge of the anterior articular surface to the capitulotrochlear groove (paper definition not in abstract). \"Medial quarter of the joint\" is the abstract conclusion; joint width = medial trochlear edge to lateral capitellar edge."
+   "source": "hackl2015",
+   "unit": "mm",
+   "scale": "ted",
+   "measure": "axial_ant",
+   "assumption": "distance from the nerve centre line where it crosses the axial view through the flexion axis to the humeral outline in that view. Pass range = mean +/- 2 SD."
+  },
+  {
+   "id": "med_ant_diff",
+   "label": "Median-trochlea distance grows with flexion",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+3.6 (95% CI 1.82-5.38)",
+   "range": [
+    1.82,
+    5.38
+   ],
+   "unit": "mm",
+   "source": "hackl2015",
+   "of": [
+    "med_ant_90",
+    "med_ant_ext"
+   ]
+  },
+  {
+   "id": "rad_ant_ext",
+   "label": "Radial nerve to anterior capitulum (R2), ext",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 5.5,
+   "range": [
+    1.9,
+    9.1
+   ],
+   "nerve": "radial",
+   "source": "hackl2015",
+   "unit": "mm",
+   "scale": "ted",
+   "measure": "axial_ant",
+   "assumption": "distance from the nerve centre line where it crosses the axial view through the flexion axis to the humeral outline in that view. Pass range = mean +/- 2 SD."
+  },
+  {
+   "id": "rad_ant_90",
+   "label": "Radial nerve to anterior capitulum (R2), 90",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": 10.8,
+   "range": [
+    4.4,
+    17.2
+   ],
+   "nerve": "radial",
+   "source": "hackl2015",
+   "unit": "mm",
+   "scale": "ted",
+   "measure": "axial_ant",
+   "assumption": "distance from the nerve centre line where it crosses the axial view through the flexion axis to the humeral outline in that view. Pass range = mean +/- 2 SD."
+  },
+  {
+   "id": "rad_ant_diff",
+   "label": "Radial-capitulum distance grows with flexion",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+5.3 (95% CI 2.99-7.61)",
+   "range": [
+    2.99,
+    7.61
+   ],
+   "unit": "mm",
+   "source": "hackl2015",
+   "of": [
+    "rad_ant_90",
+    "rad_ant_ext"
+   ]
+  },
+  {
+   "id": "cap_width",
+   "label": "Capitellar width (info)",
+   "expected": 16.1,
+   "ref": "capitellar",
+   "source": "hackl2015",
+   "unit": "mm",
+   "scale": "ted",
+   "measure": "articular_width",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "range": null,
+   "how": "anterior articular cartilage along the flexion axis, split at the capitulotrochlear groove (info: the paper gives means only)"
+  },
+  {
+   "id": "tro_width",
+   "label": "Trochlear width (info)",
+   "expected": 26.6,
+   "ref": "trochlear",
+   "source": "hackl2015",
+   "unit": "mm",
+   "scale": "ted",
+   "measure": "articular_width",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "range": null,
+   "how": "anterior articular cartilage along the flexion axis, split at the capitulotrochlear groove (info: the paper gives means only)"
   },
   {
    "id": "rot_med_ext",
@@ -500,15 +610,15 @@
     0,
     "pronation->supination"
    ],
-   "expected": "0",
+   "expected": "no change (paper: \"Forearm rotation did not influence the location of the median or radial nerves at the level of the distal humerus or at the level of the coronoid tip and the radial head\")",
    "range": [
     0,
     2.0
    ],
    "unit": "mm",
-   "source": "spec",
+   "source": "hackl2015",
    "nerve": "median",
-   "how": "largest movement of centre-line points within 15 mm of the joint level, full pronation vs full supination; 2 mm limit = Session 4 choice"
+   "how": "largest movement of centre-line points within 15 mm of the joint level, full pronation vs full supination; 2 mm limit = Session 4 choice (paper gives no number)"
   },
   {
    "id": "rot_med_90",
@@ -518,15 +628,15 @@
     90,
     "pronation->supination"
    ],
-   "expected": "0",
+   "expected": "no change (paper: \"Forearm rotation did not influence the location of the median or radial nerves at the level of the distal humerus or at the level of the coronoid tip and the radial head\")",
    "range": [
     0,
     2.0
    ],
    "unit": "mm",
-   "source": "spec",
+   "source": "hackl2015",
    "nerve": "median",
-   "how": "largest movement of centre-line points within 15 mm of the joint level, full pronation vs full supination; 2 mm limit = Session 4 choice"
+   "how": "largest movement of centre-line points within 15 mm of the joint level, full pronation vs full supination; 2 mm limit = Session 4 choice (paper gives no number)"
   },
   {
    "id": "rot_rad_ext",
@@ -536,15 +646,15 @@
     0,
     "pronation->supination"
    ],
-   "expected": "0",
+   "expected": "no change (paper: \"Forearm rotation did not influence the location of the median or radial nerves at the level of the distal humerus or at the level of the coronoid tip and the radial head\")",
    "range": [
     0,
     2.0
    ],
    "unit": "mm",
-   "source": "spec",
+   "source": "hackl2015",
    "nerve": "radial_trunk",
-   "how": "largest movement of centre-line points within 15 mm of the joint level, full pronation vs full supination; 2 mm limit = Session 4 choice"
+   "how": "largest movement of centre-line points within 15 mm of the joint level, full pronation vs full supination; 2 mm limit = Session 4 choice (paper gives no number)"
   },
   {
    "id": "rot_rad_90",
@@ -554,22 +664,22 @@
     90,
     "pronation->supination"
    ],
-   "expected": "0",
+   "expected": "no change (paper: \"Forearm rotation did not influence the location of the median or radial nerves at the level of the distal humerus or at the level of the coronoid tip and the radial head\")",
    "range": [
     0,
     2.0
    ],
    "unit": "mm",
-   "source": "spec",
+   "source": "hackl2015",
    "nerve": "radial_trunk",
-   "how": "largest movement of centre-line points within 15 mm of the joint level, full pronation vs full supination; 2 mm limit = Session 4 choice"
+   "how": "largest movement of centre-line points within 15 mm of the joint level, full pronation vs full supination; 2 mm limit = Session 4 choice (paper gives no number)"
   },
   {
    "id": "pin_rad_sup",
-   "label": "PIN crosses radius mid-axis (Thompson view)",
-   "measure": "radius_midaxis",
+   "label": "PIN crosses radius long axis, lateral view, 90",
+   "measure": "radius_lateral",
    "pose": [
-    0,
+    90,
     "supination"
    ],
    "expected": 32,
@@ -581,15 +691,15 @@
    "source": "calfee2011",
    "nerve": "PIN",
    "scale": "radial_length",
-   "how": "distance from the radiocapitellar joint (top of the radial head) along the forearm axis to where the PIN centre line crosses the mid-axis of the radius seen from dorsal (view fixed to the ulna); pass range = paper range",
-   "assumption": "elbow flexion not stated in the abstract: extension used. Radial length scaling TODO (paper mean radial length not in the abstract): factor 1 until then."
+   "how": "elbow 90 deg, fixed lateral view (ulna-fixed, looking along the flexion axis); radius long axis = forearm rotation axis in that view (paper: capitellum to radial styloid / Lister's tubercle / ulnar head); distance along it from the radiocapitellar joint (top of the radial head) to the proximal margin of the PIN where it crosses the axis on the lateral side. Pass range = paper range.",
+   "expected_note": "mean, mm (range of 20 arms)"
   },
   {
    "id": "pin_rad_neu",
-   "label": "PIN crosses radius mid-axis (Thompson view)",
-   "measure": "radius_midaxis",
+   "label": "PIN crosses radius long axis, lateral view, 90",
+   "measure": "radius_lateral",
    "pose": [
-    0,
+    90,
     "neutral"
    ],
    "expected": 42,
@@ -601,15 +711,15 @@
    "source": "calfee2011",
    "nerve": "PIN",
    "scale": "radial_length",
-   "how": "distance from the radiocapitellar joint (top of the radial head) along the forearm axis to where the PIN centre line crosses the mid-axis of the radius seen from dorsal (view fixed to the ulna); pass range = paper range",
-   "assumption": "elbow flexion not stated in the abstract: extension used. Radial length scaling TODO (paper mean radial length not in the abstract): factor 1 until then."
+   "how": "elbow 90 deg, fixed lateral view (ulna-fixed, looking along the flexion axis); radius long axis = forearm rotation axis in that view (paper: capitellum to radial styloid / Lister's tubercle / ulnar head); distance along it from the radiocapitellar joint (top of the radial head) to the proximal margin of the PIN where it crosses the axis on the lateral side. Pass range = paper range.",
+   "expected_note": "mean, mm (range of 20 arms)"
   },
   {
    "id": "pin_rad_pro",
-   "label": "PIN crosses radius mid-axis (Thompson view)",
-   "measure": "radius_midaxis",
+   "label": "PIN crosses radius long axis, lateral view, 90",
+   "measure": "radius_lateral",
    "pose": [
-    0,
+    90,
     "pronation"
    ],
    "expected": 56,
@@ -621,25 +731,138 @@
    "source": "calfee2011",
    "nerve": "PIN",
    "scale": "radial_length",
-   "how": "distance from the radiocapitellar joint (top of the radial head) along the forearm axis to where the PIN centre line crosses the mid-axis of the radius seen from dorsal (view fixed to the ulna); pass range = paper range",
-   "assumption": "elbow flexion not stated in the abstract: extension used. Radial length scaling TODO (paper mean radial length not in the abstract): factor 1 until then."
+   "how": "elbow 90 deg, fixed lateral view (ulna-fixed, looking along the flexion axis); radius long axis = forearm rotation axis in that view (paper: capitellum to radial styloid / Lister's tubercle / ulnar head); distance along it from the radiocapitellar joint (top of the radial head) to the proximal margin of the PIN where it crosses the axis on the lateral side. Pass range = paper range.",
+   "expected_note": "mean, mm (range of 20 arms)"
   },
   {
    "id": "pin_rad_shift",
-   "label": "PIN moves distally from supination to pronation",
+   "label": "PIN moves distally, supination -> pronation",
    "measure": "diff",
    "pose": null,
-   "expected": "+21.3 +/- 8 (intact arms before osteotomy, n = 10)",
+   "expected": "+24 +/- 8 (20 arms)",
    "range": [
-    5.3,
-    37.3
+    8,
+    40
    ],
    "unit": "mm",
    "source": "calfee2011",
    "of": [
     "pin_rad_pro",
     "pin_rad_sup"
-   ]
+   ],
+   "assumption": "pass range = mean +/- 2 SD of the paired change"
+  },
+  {
+   "id": "pin_rad_shift_ns",
+   "label": "PIN moves distally, supination -> neutral",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+11 +/- 4",
+   "range": [
+    3,
+    19
+   ],
+   "unit": "mm",
+   "source": "calfee2011",
+   "of": [
+    "pin_rad_neu",
+    "pin_rad_sup"
+   ],
+   "assumption": "pass range = mean +/- 2 SD of the paired change"
+  },
+  {
+   "id": "pin_rad_shift_pn",
+   "label": "PIN moves distally, neutral -> pronation",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+13 +/- 7",
+   "range": [
+    -1,
+    27
+   ],
+   "unit": "mm",
+   "source": "calfee2011",
+   "of": [
+    "pin_rad_pro",
+    "pin_rad_neu"
+   ],
+   "assumption": "pass range = mean +/- 2 SD of the paired change"
+  },
+  {
+   "id": "pin_sup_exit",
+   "label": "PIN leaves the supinator, below RC joint",
+   "measure": "supinator_course",
+   "what": "exit",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": 58,
+   "range": [
+    38,
+    78
+   ],
+   "source": "calfee2011",
+   "nerve": "PIN",
+   "unit": "mm",
+   "scale": "radial_length",
+   "how": "last PIN centre-line point inside the posed supinator mesh (signed distance < 0), distance along the forearm axis from the top of the radial head. Paper: 5.8 +/- 1.0 cm (24 +/- 4% of radial length). Pass range = mean +/- 2 SD."
+  },
+  {
+   "id": "pin_sup_len",
+   "label": "PIN length inside the supinator",
+   "measure": "supinator_course",
+   "what": "length",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": 37,
+   "range": [
+    21,
+    53
+   ],
+   "source": "calfee2011",
+   "nerve": "PIN",
+   "unit": "mm",
+   "scale": "radial_length",
+   "how": "straight distance from where the PIN centre line enters to where it leaves the posed supinator mesh (paper: sliding caliper). Paper: 3.7 +/- 0.8 cm. Pass range = mean +/- 2 SD."
+  },
+  {
+   "id": "pin_sup_keep_pro",
+   "label": "PIN keeps its place in the supinator, pronation",
+   "measure": "supinator_keep",
+   "pose": [
+    90,
+    "pronation"
+   ],
+   "expected": "position within the supinator constant",
+   "range": [
+    0.8,
+    1.0
+   ],
+   "unit": "fraction",
+   "source": "calfee2011",
+   "nerve": "PIN",
+   "how": "share of the PIN points inside the supinator at 90 deg neutral that are still inside in this rotation (paper, Discussion: \"the actual position of the PIN within the supinator has remained constant\"). 0.8 limit = Session 4 choice."
+  },
+  {
+   "id": "pin_sup_keep_sup",
+   "label": "PIN keeps its place in the supinator, supination",
+   "measure": "supinator_keep",
+   "pose": [
+    90,
+    "supination"
+   ],
+   "expected": "position within the supinator constant",
+   "range": [
+    0.8,
+    1.0
+   ],
+   "unit": "fraction",
+   "source": "calfee2011",
+   "nerve": "PIN",
+   "how": "share of the PIN points inside the supinator at 90 deg neutral that are still inside in this rotation (paper, Discussion: \"the actual position of the PIN within the supinator has remained constant\"). 0.8 limit = Session 4 choice."
   },
   {
    "id": "sections_90",
