@@ -13,9 +13,10 @@ from rgeom import SDF, xf, MM
 
 BONES = ('humerus', 'ulna', 'radius')
 DEPTH = 1.0                                         # mm
-POSES = [('rest (atlas)', None, None), ('extension, supination', 0, 90), ('extension, neutral', 0, 0),
-         ('90, pronation', 90, -90), ('90, neutral', 90, 0), ('90, supination', 90, 90),
-         ('140, pronation', 140, -90), ('140, neutral', 140, 0), ('140, supination', 140, 90)]
+PRO, SUP = rig_axes.ROT_RANGE
+POSES = [('rest (atlas)', None, None), ('extension, supination', 0, SUP), ('extension, neutral', 0, 0),
+         ('90, pronation', 90, PRO), ('90, neutral', 90, 0), ('90, supination', 90, SUP),
+         ('140, pronation', 140, PRO), ('140, neutral', 140, 0), ('140, supination', 140, SUP)]
 
 
 def inside(sdfs, Ms, Q):

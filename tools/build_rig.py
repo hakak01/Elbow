@@ -108,7 +108,7 @@ def main():
         definitions=dict(flexion='angle between humeral and ulnar shaft axes about the flexion axis; 0 = straight',
                          rotation='radial styloid position around the rotation axis; 0 = neutral (styloid towards '
                                   'the humeral shaft when the elbow is at 90 deg, thumb up); + supination, - pronation'),
-        ranges_source=dict(flexion='SPEC (0-140 deg)', rotation='PROVISIONAL: -90..+90 deg = pro_sup range of the Holzbaur 2005 model (MoBL-ARMS / MyoArm file); owner to confirm clinical limits'),
+        ranges_source=dict(flexion='SPEC (0-140 deg)', rotation='owner (orthopaedic surgeon), Session 3: pronation 80 deg, supination 85 deg. The atlas rest pose (86.5 deg) is 1.5 deg past full supination.'),
         scan_move=move, presets={'extension (anatomical position)': [0, ROT[1]], '90 pronation': [90, ROT[0]], '90 neutral': [90, 0],
                                  '90 supination': [90, ROT[1]]})
     json.dump(rig, open(os.path.join(DATA, 'rig.json'), 'w'), indent=1)

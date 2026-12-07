@@ -18,7 +18,7 @@ from rgeom import unit, rot, about, signed_angle, shaft_axis, D2R
 UP = np.array([0, 1., 0])
 FLEX_RANGE = [0, 140]                       # SPEC
 NTW = 6                                      # twist steps (5 extra joints per axis)
-ROT_RANGE = [-90, 90]                        # provisional = Holzbaur 2005 model pro_sup range; owner to confirm
+ROT_RANGE = [-80, 85]                        # owner (Session 3): full pronation 80, full supination 85
 
 
 def build(bones, P):

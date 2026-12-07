@@ -143,8 +143,8 @@
   ],
   "rest_deg": 86.51,
   "range_deg": [
-   -90,
-   90
+   -80,
+   85
   ]
  },
  "shafts": {
@@ -175,7 +175,7 @@
  },
  "ranges_source": {
   "flexion": "SPEC (0-140 deg)",
-  "rotation": "PROVISIONAL: -90..+90 deg = pro_sup range of the Holzbaur 2005 model (MoBL-ARMS / MyoArm file); owner to confirm clinical limits"
+  "rotation": "owner (orthopaedic surgeon), Session 3: pronation 80 deg, supination 85 deg. The atlas rest pose (86.5 deg) is 1.5 deg past full supination."
  },
  "scan_move": {
   "ulna": {
@@ -192,11 +192,11 @@
  "presets": {
   "extension (anatomical position)": [
    0,
-   90
+   85
   ],
   "90 pronation": [
    90,
-   -90
+   -80
   ],
   "90 neutral": [
    90,
@@ -204,7 +204,7 @@
   ],
   "90 supination": [
    90,
-   90
+   85
   ]
  },
  "opensim_check": {
@@ -269,7 +269,7 @@
    {
     "pose": "extension, supination",
     "flexion": 0,
-    "rotation": 90,
+    "rotation": 85,
     "bone_overlap_mm": {
      "ulna_in_humerus": 0.0,
      "radius_in_humerus": 0.0,
@@ -277,7 +277,7 @@
     },
     "radial_head_to_capitellum_surface_mm": 5.4,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 185,
+     "muscles": 178,
      "ligaments": 8,
      "nerves": 0,
      "vessels": 0
@@ -296,12 +296,12 @@
       13
      ],
      [
-      "Supinator",
-      12
-     ],
-     [
       "Extensor carpi radialis brevis",
       10
+     ],
+     [
+      "Extensor digitorum",
+      9
      ]
     ]
    },
@@ -347,39 +347,39 @@
    {
     "pose": "90, pronation",
     "flexion": 90,
-    "rotation": -90,
+    "rotation": -80,
     "bone_overlap_mm": {
      "ulna_in_humerus": 0.8,
      "radius_in_humerus": 0.0,
-     "radius_in_ulna": 1.0
+     "radius_in_ulna": 1.4
     },
-    "radial_head_to_capitellum_surface_mm": 4.8,
+    "radial_head_to_capitellum_surface_mm": 4.7,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 3022,
-     "ligaments": 109,
-     "nerves": 209,
-     "vessels": 640
+     "muscles": 2908,
+     "ligaments": 112,
+     "nerves": 327,
+     "vessels": 711
     },
     "worst": [
      [
       "Humero-ulnar head of flexor digitorum superficialis",
-      967
+      970
      ],
      [
       "Brachioradialis muscle",
-      486
+      500
      ],
      [
       "Superficial head of pronator teres",
-      186
+      193
      ],
      [
-      "Extensor digiti minimi",
-      173
+      "Superficial branch of radial nerve",
+      179
      ],
      [
-      "Extensor carpi radialis longus",
-      167
+      "Radial veins",
+      175
      ]
     ]
    },
@@ -425,7 +425,7 @@
    {
     "pose": "90, supination",
     "flexion": 90,
-    "rotation": 90,
+    "rotation": 85,
     "bone_overlap_mm": {
      "ulna_in_humerus": 0.8,
      "radius_in_humerus": 0.0,
@@ -433,15 +433,15 @@
     },
     "radial_head_to_capitellum_surface_mm": 5.4,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 107,
-     "ligaments": 95,
+     "muscles": 106,
+     "ligaments": 94,
      "nerves": 0,
      "vessels": 0
     },
     "worst": [
      [
       "Articular capsule of elbow joint",
-      91
+      90
      ],
      [
       "Ulnar head of flexor carpi ulnaris",
@@ -457,30 +457,30 @@
      ],
      [
       "Brachioradialis muscle",
-      13
+      11
      ]
     ]
    },
    {
     "pose": "140, pronation",
     "flexion": 140,
-    "rotation": -90,
+    "rotation": -80,
     "bone_overlap_mm": {
      "ulna_in_humerus": 0.5,
      "radius_in_humerus": 0.0,
-     "radius_in_ulna": 1.0
+     "radius_in_ulna": 1.4
     },
-    "radial_head_to_capitellum_surface_mm": 4.8,
+    "radial_head_to_capitellum_surface_mm": 4.7,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 3837,
-     "ligaments": 202,
-     "nerves": 633,
-     "vessels": 1264
+     "muscles": 3767,
+     "ligaments": 203,
+     "nerves": 756,
+     "vessels": 1337
     },
     "worst": [
      [
       "Humero-ulnar head of flexor digitorum superficialis",
-      989
+      997
      ],
      [
       "Brachialis muscle",
@@ -492,11 +492,11 @@
      ],
      [
       "Median cubital vein",
-      218
+      214
      ],
      [
       "Superficial head of pronator teres",
-      194
+      213
      ]
     ]
    },
@@ -542,7 +542,7 @@
    {
     "pose": "140, supination",
     "flexion": 140,
-    "rotation": 90,
+    "rotation": 85,
     "bone_overlap_mm": {
      "ulna_in_humerus": 0.5,
      "radius_in_humerus": 0.0,
@@ -550,15 +550,15 @@
     },
     "radial_head_to_capitellum_surface_mm": 5.4,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 1093,
+     "muscles": 1097,
      "ligaments": 184,
-     "nerves": 410,
-     "vessels": 622
+     "nerves": 409,
+     "vessels": 620
     },
     "worst": [
      [
       "Brachialis muscle",
-      623
+      621
      ],
      [
       "Median cubital vein",
@@ -566,15 +566,15 @@
      ],
      [
       "Long head of biceps brachii",
-      167
+      169
+     ],
+     [
+      "Brachioradialis muscle",
+      152
      ],
      [
       "Brachial artery",
       142
-     ],
-     [
-      "Brachioradialis muscle",
-      141
      ]
     ]
    }
