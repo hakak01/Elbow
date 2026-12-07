@@ -59,7 +59,9 @@ LEVEL = {'Median nerve': (-5, 12, U), 'Ulnar nerve': (-20, 10, U), 'Radial nerve
          'Superficial branch of radial nerve': (-28, 12, R, U)}
 # PIN: share of the forearm rotation = L0 + (1 - L0) * smoothstep(H0, H1, h), h = mm along the rotation axis below
 # the radial head centre (weights ulna 1 - share, radius share -> the rot1..5 twist joints turn it part way).
-PIN_RAMP = dict(names=('Deep branch of radial nerve', 'Posterior interosseous nerve of forearm'), L0=0.3, H0=10, H1=120)
+# Fix E (owner, Session 4 follow-up 3): H1 120 -> 400 mm, so the PIN turns only ~30-35% with the radius through
+# the supinator (35% at 70 mm). Fits Calfee 2011 + Kamineni 2017 better (checks 22 -> 25 PASS).
+PIN_RAMP = dict(names=('Deep branch of radial nerve', 'Posterior interosseous nerve of forearm'), L0=0.3, H0=10, H1=400)
 DEFAULT_LEVEL = (0, 12, None)
 SIGMA = 6 * MM
 
