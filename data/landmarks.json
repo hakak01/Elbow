@@ -1,5 +1,5 @@
 {
- "_about": "Bone landmarks measured on the full (uncropped) bones: BodyParts3D right humerus/radius/ulna ICP-fitted to Z-Anatomy, atlas pose. Built by tools/landmarks.py (Session 2).",
+ "_about": "Bone landmarks on the full (uncropped) bones in the RIG REST POSE (Session 3): BodyParts3D humerus ICP-fitted to Z-Anatomy; radius and ulna moved to their BodyParts3D scan position relative to the humerus (owner, Session 3). Built by tools/build_rig.py + landmarks.py.",
  "frame": "model frame = glTF/three.js: metres, +x towards the patient's left, +y up, +z anterior (= Z-Anatomy x, z, -y). Right arm: lateral is -x.",
  "crop_band_model_y": [
   0.9748,
@@ -26,6 +26,90 @@
    1.10674,
    -0.03492
   ],
+  "radial_head_centre": [
+   -0.23775,
+   1.09071,
+   -0.03335
+  ],
+  "radial_tuberosity": [
+   -0.24194,
+   1.06328,
+   -0.01342
+  ],
+  "radial_styloid": [
+   -0.28514,
+   0.864,
+   0.01309
+  ],
+  "ulnar_head_centre": [
+   -0.24655,
+   0.87502,
+   0.01025
+  ],
+  "coronoid_tip": [
+   -0.21812,
+   1.0952,
+   -0.0235
+  ],
+  "olecranon_tip": [
+   -0.21205,
+   1.11391,
+   -0.04911
+  ],
+  "ulnar_styloid": [
+   -0.2438,
+   0.86326,
+   0.0078
+  ]
+ },
+ "method": {
+  "lateral_epicondyle": "most lateral point of the distal 70 mm of the humerus, across the shaft axis",
+  "medial_epicondyle": "most medial point of the distal 70 mm of the humerus, across the shaft axis",
+  "capitellum_centre": "least-squares sphere fit to the capitellum articular surface (lateral to the capitulotrochlear groove)",
+  "trochlea_centre": "centre of a circle fitted to the trochlear groove (5 mm band at the deepest point), in the plane normal to the capitellum-trochlea axis",
+  "radial_head_centre": "centre of circles fitted to exact cross-sections of the radial head at its widest level (radius >= 97% of max), perpendicular to the head-neck axis",
+  "radial_tuberosity": "apex: point farthest from the proximal shaft axis between the neck and 40 mm below the head",
+  "radial_styloid": "most distal point of the radius along its long (PCA) axis",
+  "ulnar_head_centre": "least-squares sphere fit to the distal ulna articular surface (pole + seat)",
+  "coronoid_tip": "most anterior point of the proximal 40 mm of the ulna (anterior = atlas -y, made perpendicular to the ulnar axis)",
+  "olecranon_tip": "most proximal point of the ulna along its long axis",
+  "ulnar_styloid": "most distal point of the ulna along its long axis"
+ },
+ "checks": {
+  "transepicondylar_mm": 64.74,
+  "capitellum_radius_mm": 10.79,
+  "capitellum_fit_residual_mm": 0.21,
+  "trochlear_groove_radius_mm": 8.5,
+  "trochlear_groove_fit_residual_mm": 0.2,
+  "flexion_axis_vs_transepicondylar_deg": 0.6,
+  "capitellum_to_trochlea_centre_mm": 21.82,
+  "radial_head_radius_mm": 10.96,
+  "radial_head_sections": 6,
+  "radial_head_level_below_top_mm": 4.75,
+  "radial_neck_radius_mm": 7.35,
+  "radial_neck_level_below_top_mm": 18.5,
+  "radial_fovea_sphere_radius_mm": 13.99,
+  "radial_length_head_to_styloid_mm": 236.22,
+  "ulnar_head_sphere_radius_mm": 8.12,
+  "ulnar_head_fit_residual_mm": 0.85,
+  "olecranon_to_coronoid_tip_mm": 32.3,
+  "radial_head_to_capitellum_centre_mm": 19.12,
+  "radial_fovea_centre_to_capitellum_centre_mm": 3.31,
+  "rotation_axis_vs_humeral_shaft_deg": 20.59
+ },
+ "scan_move": {
+  "ulna": {
+   "rotation_deg": 0.96,
+   "mean_mm": 4.26,
+   "max_mm": 4.74
+  },
+  "radius": {
+   "rotation_deg": 0.35,
+   "mean_mm": 5.93,
+   "max_mm": 6.14
+  }
+ },
+ "atlas_pose_points": {
   "radial_head_centre": [
    -0.23874,
    1.08564,
@@ -61,40 +145,5 @@
    0.85978,
    0.01099
   ]
- },
- "method": {
-  "lateral_epicondyle": "most lateral point of the distal 70 mm of the humerus, across the shaft axis",
-  "medial_epicondyle": "most medial point of the distal 70 mm of the humerus, across the shaft axis",
-  "capitellum_centre": "least-squares sphere fit to the capitellum articular surface (lateral to the capitulotrochlear groove)",
-  "trochlea_centre": "centre of a circle fitted to the trochlear groove (5 mm band at the deepest point), in the plane normal to the capitellum-trochlea axis",
-  "radial_head_centre": "centre of circles fitted to exact cross-sections of the radial head at its widest level (radius >= 97% of max), perpendicular to the head-neck axis",
-  "radial_tuberosity": "apex: point farthest from the proximal shaft axis between the neck and 40 mm below the head",
-  "radial_styloid": "most distal point of the radius along its long (PCA) axis",
-  "ulnar_head_centre": "least-squares sphere fit to the distal ulna articular surface (pole + seat)",
-  "coronoid_tip": "most anterior point of the proximal 40 mm of the ulna (anterior = atlas -y, made perpendicular to the ulnar axis)",
-  "olecranon_tip": "most proximal point of the ulna along its long axis",
-  "ulnar_styloid": "most distal point of the ulna along its long axis"
- },
- "checks": {
-  "transepicondylar_mm": 64.74,
-  "capitellum_radius_mm": 10.79,
-  "capitellum_fit_residual_mm": 0.21,
-  "trochlear_groove_radius_mm": 8.5,
-  "trochlear_groove_fit_residual_mm": 0.2,
-  "flexion_axis_vs_transepicondylar_deg": 0.6,
-  "capitellum_to_trochlea_centre_mm": 21.82,
-  "radial_head_radius_mm": 10.96,
-  "radial_head_sections": 6,
-  "radial_head_level_below_top_mm": 4.75,
-  "radial_neck_radius_mm": 7.35,
-  "radial_neck_level_below_top_mm": 18.5,
-  "radial_fovea_sphere_radius_mm": 13.99,
-  "radial_length_head_to_styloid_mm": 236.22,
-  "ulnar_head_sphere_radius_mm": 8.12,
-  "ulnar_head_fit_residual_mm": 0.85,
-  "olecranon_to_coronoid_tip_mm": 32.3,
-  "radial_head_to_capitellum_centre_mm": 24.65,
-  "radial_fovea_centre_to_capitellum_centre_mm": 8.65,
-  "rotation_axis_vs_humeral_shaft_deg": 20.83
  }
 }

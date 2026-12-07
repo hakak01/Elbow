@@ -6,3 +6,10 @@
 
 The 3D models in this repository (`models/`) are derived from the above and are licensed **CC BY-SA 4.0**.
 Structures built by this project (marked approximate) are also CC BY-SA 4.0; their attachment-point sources are listed in data/structures.json.
+
+## Joint axis cross-check (numbers only, no files redistributed)
+- Holzbaur KR, Murray WM, Delp SL. A model of the upper extremity for simulating musculoskeletal surgery and analyzing
+  neuromuscular control. Ann Biomed Eng 2005;33(6):829–840. Axis values read from two public copies: OpenSim
+  `arm26.osim` + bone meshes (github.com/opensim-org/opensim-models, CC BY 3.0, "adapted from a model originally created
+  by Kate Holzbaur") and MyoArm `myoarm_r_chain.xml` (github.com/MyoHub/myo_sim, Apache-2.0, converted from MoBL-ARMS).
+  Used only to compute the comparison numbers in data/rig.json (`opensim_check`).

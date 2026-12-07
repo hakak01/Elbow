@@ -197,16 +197,16 @@ METHOD = {
     'ulnar_styloid': 'most distal point of the ulna along its long axis'}
 
 
-def write(lm, path, band):
+def write(lm, path, band, about=None, extra=None):
     out = dict(
-        _about='Bone landmarks measured on the full (uncropped) bones: BodyParts3D right humerus/radius/ulna '
+        _about=about or 'Bone landmarks measured on the full (uncropped) bones: BodyParts3D right humerus/radius/ulna '
                'ICP-fitted to Z-Anatomy, atlas pose. Built by tools/landmarks.py (Session 2).',
         frame='model frame = glTF/three.js: metres, +x towards the patient\'s left, +y up, +z anterior '
               '(= Z-Anatomy x, z, -y). Right arm: lateral is -x.',
         crop_band_model_y=[round(band[0], 4), round(band[1], 4)],
         points={k: to_model(v) for k, v in lm['points'].items()},
         method={k: METHOD[k] for k in lm['points']},
-        checks=lm['checks'])
+        checks=lm['checks'], **(extra or {}))
     json.dump(out, open(path, 'w'), indent=1)
 
 

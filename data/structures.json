@@ -71,7 +71,11 @@
    ],
    "triangles": 576,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 0.73,
+    "radius": 0.27,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   }
   },
   {
    "id": "abductor_pollicis_longus_origin",
@@ -90,7 +94,10 @@
    ],
    "triangles": 1044,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "radius": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "abductor_pollicis_longus",
@@ -110,7 +117,11 @@
    ],
    "triangles": 756,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.12,
+    "radius": 0.88,
+    "rule": "radius -> forearm, switch at 0.50"
+   },
    "cut_caps": 85
   },
   {
@@ -130,7 +141,10 @@
    ],
    "triangles": 432,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "anconeus_muscle_origin",
@@ -149,7 +163,10 @@
    ],
    "triangles": 524,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "anconeus_muscle",
@@ -171,7 +188,11 @@
    ],
    "triangles": 1442,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 0.17,
+    "ulna": 0.83,
+    "rule": "humerus -> ulna, switch at 0.30"
+   }
   },
   {
    "id": "annular_ligament_of_radius",
@@ -192,7 +213,10 @@
    ],
    "triangles": 376,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 1.0,
+    "rule": "rigid"
+   }
   },
   {
    "id": "antebrachial_fascia",
@@ -211,7 +235,12 @@
    ],
    "triangles": 3106,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 0.17,
+    "ulna": 0.51,
+    "radius": 0.32,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   }
   },
   {
    "id": "anterior_branch_of_medial_antebrachial_cutaneous_nerve",
@@ -232,7 +261,12 @@
    ],
    "triangles": 1282,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.48,
+    "ulna": 0.35,
+    "radius": 0.18,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 22
   },
   {
@@ -254,7 +288,11 @@
    ],
    "triangles": 730,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.46,
+    "radius": 0.54,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 22
   },
   {
@@ -276,7 +314,11 @@
    ],
    "triangles": 6912,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.64,
+    "ulna": 0.36,
+    "rule": "band between 2 bones"
+   },
    "smoothed_max_mm": 0.3
   },
   {
@@ -298,7 +340,12 @@
    ],
    "triangles": 2618,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.53,
+    "ulna": 0.45,
+    "radius": 0.03,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 46
   },
   {
@@ -318,7 +365,10 @@
    ],
    "triangles": 420,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "radius": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "bicipitoradial_bursa",
@@ -337,7 +387,10 @@
    ],
    "triangles": 1472,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "radius": 1.0,
+    "rule": "rigid"
+   }
   },
   {
    "id": "brachial_artery",
@@ -358,7 +411,11 @@
    ],
    "triangles": 1714,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.91,
+    "ulna": 0.09,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 22
   },
   {
@@ -378,7 +435,10 @@
    ],
    "triangles": 2290,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   }
   },
   {
    "id": "brachial_veins",
@@ -397,7 +457,12 @@
    ],
    "triangles": 1738,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.8,
+    "ulna": 0.18,
+    "radius": 0.01,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 22
   },
   {
@@ -417,7 +482,10 @@
    ],
    "triangles": 1020,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "brachialis_muscle_origin",
@@ -436,7 +504,10 @@
    ],
    "triangles": 2090,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "brachialis_muscle",
@@ -458,7 +529,11 @@
    ],
    "triangles": 13336,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.72,
+    "ulna": 0.28,
+    "rule": "humerus -> ulna, switch at 0.37"
+   },
    "smoothed_max_mm": 0.3,
    "cut_caps": 117
   },
@@ -479,7 +554,10 @@
    ],
    "triangles": 504,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "brachioradialis_muscle",
@@ -501,7 +579,11 @@
    ],
    "triangles": 6064,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.3,
+    "radius": 0.7,
+    "rule": "humerus -> radius, switch at 0.29"
+   },
    "cut_caps": 110
   },
   {
@@ -523,7 +605,12 @@
    ],
    "triangles": 2762,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.47,
+    "ulna": 0.14,
+    "radius": 0.39,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 48
   },
   {
@@ -543,7 +630,10 @@
    ],
    "triangles": 656,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "common_flexor_tendon_origin",
@@ -562,7 +652,10 @@
    ],
    "triangles": 688,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "common_interosseous_artery",
@@ -581,7 +674,11 @@
    ],
    "triangles": 288,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 0.19,
+    "radius": 0.81,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   }
   },
   {
    "id": "deep_brachial_artery",
@@ -600,7 +697,10 @@
    ],
    "triangles": 790,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 30
   },
   {
@@ -622,7 +722,11 @@
    ],
    "triangles": 1258,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.15,
+    "radius": 0.85,
+    "rule": "ulna above -28 mm, radius below"
+   },
    "cut_caps": 22
   },
   {
@@ -645,7 +749,11 @@
    ],
    "triangles": 1114,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 0.38,
+    "radius": 0.62,
+    "rule": "ulna -> radius, switch at 0.50"
+   }
   },
   {
    "id": "extensor_carpi_radialis_brevis",
@@ -667,7 +775,12 @@
    ],
    "triangles": 2034,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.17,
+    "ulna": 0.16,
+    "radius": 0.67,
+    "rule": "humerus -> forearm, switch at 0.13"
+   },
    "cut_caps": 122
   },
   {
@@ -687,7 +800,10 @@
    ],
    "triangles": 1020,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "extensor_carpi_radialis_longus",
@@ -709,7 +825,12 @@
    ],
    "triangles": 2698,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.31,
+    "ulna": 0.07,
+    "radius": 0.61,
+    "rule": "humerus -> forearm, switch at 0.14"
+   },
    "cut_caps": 63
   },
   {
@@ -729,7 +850,10 @@
    ],
    "triangles": 124,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "extensor_digiti_minimi",
@@ -749,7 +873,12 @@
    ],
    "triangles": 924,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.1,
+    "ulna": 0.49,
+    "radius": 0.41,
+    "rule": "humerus -> forearm, switch at 0.13"
+   },
    "cut_caps": 49
   },
   {
@@ -772,7 +901,12 @@
    ],
    "triangles": 1742,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.14,
+    "ulna": 0.37,
+    "radius": 0.49,
+    "rule": "humerus -> forearm, switch at 0.13"
+   },
    "cut_caps": 106
   },
   {
@@ -792,7 +926,10 @@
    ],
    "triangles": 98,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "extensor_pollicis_longus",
@@ -812,7 +949,11 @@
    ],
    "triangles": 100,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.99,
+    "radius": 0.01,
+    "rule": "ulna -> forearm, switch at 0.50"
+   },
    "cut_caps": 25
   },
   {
@@ -835,7 +976,12 @@
    ],
    "triangles": 4528,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.22,
+    "ulna": 0.43,
+    "radius": 0.35,
+    "rule": "humerus -> forearm, switch at 0.18"
+   },
    "smoothed_max_mm": 0.3,
    "cut_caps": 78
   },
@@ -859,7 +1005,11 @@
    ],
    "triangles": 2004,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.75,
+    "radius": 0.25,
+    "rule": "ulna -> forearm, switch at 0.50"
+   },
    "cut_caps": 160
   },
   {
@@ -879,7 +1029,10 @@
    ],
    "triangles": 804,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "radius": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "flexor_pollicis_longus_origin_1",
@@ -898,7 +1051,10 @@
    ],
    "triangles": 611,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "radius": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "flexor_pollicis_longus_origin",
@@ -917,7 +1073,10 @@
    ],
    "triangles": 224,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "flexor_pollicis_longus",
@@ -937,7 +1096,10 @@
    ],
    "triangles": 390,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "radius": 1.0,
+    "rule": "radius+ulna -> forearm, switch at 0.50"
+   },
    "cut_caps": 54
   },
   {
@@ -960,7 +1122,12 @@
    ],
    "triangles": 2048,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.1,
+    "ulna": 0.78,
+    "radius": 0.12,
+    "rule": "humerus -> forearm, switch at 0.13"
+   },
    "smoothed_max_mm": 0.3,
    "cut_caps": 39
   },
@@ -984,7 +1151,12 @@
    ],
    "triangles": 9400,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.25,
+    "ulna": 0.69,
+    "radius": 0.06,
+    "rule": "humerus -> forearm, switch at 0.19"
+   },
    "smoothed_max_mm": 0.3,
    "cut_caps": 107
   },
@@ -1008,7 +1180,12 @@
    ],
    "triangles": 21408,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.23,
+    "ulna": 0.55,
+    "radius": 0.22,
+    "rule": "humerus -> forearm, switch at 0.19"
+   },
    "smoothed_max_mm": 0.3,
    "cut_caps": 204
   },
@@ -1032,7 +1209,10 @@
    ],
    "triangles": 7738,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "rigid"
+   },
    "fit": {
     "mean_mm": 1.21,
     "max_mm": 3.45,
@@ -1057,7 +1237,10 @@
    ],
    "triangles": 576,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   }
   },
   {
    "id": "inferior_ulnar_collateral_artery",
@@ -1076,7 +1259,11 @@
    ],
    "triangles": 1440,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 0.66,
+    "ulna": 0.34,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   }
   },
   {
    "id": "interosseous_membrane_of_forearm",
@@ -1095,7 +1282,11 @@
    ],
    "triangles": 850,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 0.56,
+    "radius": 0.44,
+    "rule": "band between 2 bones"
+   }
   },
   {
    "id": "lateral_antebrachial_cutaneous_nerve",
@@ -1116,7 +1307,11 @@
    ],
    "triangles": 1450,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.31,
+    "radius": 0.69,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 22
   },
   {
@@ -1136,7 +1331,10 @@
    ],
    "triangles": 118,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "lateral_head_of_triceps_brachii",
@@ -1158,7 +1356,11 @@
    ],
    "triangles": 9488,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.9,
+    "ulna": 0.1,
+    "rule": "humerus -> ulna, switch at 0.88"
+   },
    "smoothed_max_mm": 0.3,
    "cut_caps": 131
   },
@@ -1179,7 +1381,10 @@
    ],
    "triangles": 155,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "rigid"
+   }
   },
   {
    "id": "long_head_of_biceps_brachii",
@@ -1201,7 +1406,11 @@
    ],
    "triangles": 8440,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.8,
+    "radius": 0.2,
+    "rule": "humerus -> radius, switch at 0.79"
+   },
    "smoothed_max_mm": 0.3,
    "cut_caps": 130
   },
@@ -1225,7 +1434,11 @@
    ],
    "triangles": 9232,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.8,
+    "ulna": 0.2,
+    "rule": "humerus -> ulna, switch at 0.88"
+   },
    "smoothed_max_mm": 0.3,
    "cut_caps": 152
   },
@@ -1248,7 +1461,10 @@
    ],
    "triangles": 826,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 22
   },
   {
@@ -1268,7 +1484,10 @@
    ],
    "triangles": 386,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 26
   },
   {
@@ -1288,7 +1507,10 @@
    ],
    "triangles": 1158,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "medial_head_of_triceps_brachii",
@@ -1310,7 +1532,11 @@
    ],
    "triangles": 9632,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.79,
+    "ulna": 0.21,
+    "rule": "humerus -> ulna, switch at 0.60"
+   },
    "smoothed_max_mm": 0.3,
    "cut_caps": 78
   },
@@ -1331,7 +1557,10 @@
    ],
    "triangles": 282,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "rigid"
+   }
   },
   {
    "id": "median_antebrachial_vein",
@@ -1350,7 +1579,11 @@
    ],
    "triangles": 2546,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.7,
+    "radius": 0.3,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 44
   },
   {
@@ -1372,7 +1605,12 @@
    ],
    "triangles": 1728,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 0.34,
+    "ulna": 0.43,
+    "radius": 0.23,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   }
   },
   {
    "id": "median_nerve",
@@ -1393,7 +1631,11 @@
    ],
    "triangles": 3380,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.45,
+    "ulna": 0.55,
+    "rule": "humerus above -5 mm, ulna below"
+   },
    "cut_caps": 44
   },
   {
@@ -1413,7 +1655,10 @@
    ],
    "triangles": 864,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   }
   },
   {
    "id": "muscular_branches_of_median_nerve",
@@ -1432,7 +1677,11 @@
    ],
    "triangles": 1152,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 0.43,
+    "radius": 0.57,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   }
   },
   {
    "id": "muscular_branches_of_radial_nerve",
@@ -1451,7 +1700,11 @@
    ],
    "triangles": 2592,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 0.75,
+    "ulna": 0.25,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   }
   },
   {
    "id": "muscular_branches_of_ulnar_nerve",
@@ -1470,7 +1723,11 @@
    ],
    "triangles": 576,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 0.93,
+    "radius": 0.07,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   }
   },
   {
    "id": "musculocutaneous_nerve",
@@ -1489,7 +1746,11 @@
    ],
    "triangles": 1018,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.87,
+    "ulna": 0.13,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 22
   },
   {
@@ -1509,7 +1770,11 @@
    ],
    "triangles": 12,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 0.47,
+    "radius": 0.53,
+    "rule": "band between 2 bones"
+   }
   },
   {
    "id": "palmaris_longus_muscle",
@@ -1531,7 +1796,12 @@
    ],
    "triangles": 1442,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.26,
+    "ulna": 0.52,
+    "radius": 0.23,
+    "rule": "humerus -> forearm, switch at 0.18"
+   },
    "cut_caps": 31
   },
   {
@@ -1553,7 +1823,12 @@
    ],
    "triangles": 2050,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.06,
+    "ulna": 0.68,
+    "radius": 0.26,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 22
   },
   {
@@ -1575,7 +1850,12 @@
    ],
    "triangles": 2050,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.31,
+    "ulna": 0.67,
+    "radius": 0.02,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 22
   },
   {
@@ -1597,7 +1877,10 @@
    ],
    "triangles": 1258,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "radius": 1.0,
+    "rule": "rigid"
+   },
    "cut_caps": 22
   },
   {
@@ -1617,7 +1900,10 @@
    ],
    "triangles": 304,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "radius": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "quadrate_ligament",
@@ -1636,7 +1922,11 @@
    ],
    "triangles": 12,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 0.49,
+    "radius": 0.51,
+    "rule": "band between 2 bones"
+   }
   },
   {
    "id": "radial_artery",
@@ -1657,7 +1947,11 @@
    ],
    "triangles": 1114,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.19,
+    "radius": 0.81,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 22
   },
   {
@@ -1677,7 +1971,12 @@
    ],
    "triangles": 2592,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 0.55,
+    "ulna": 0.25,
+    "radius": 0.2,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   }
   },
   {
    "id": "radial_collateral_ligament",
@@ -1698,7 +1997,11 @@
    ],
    "triangles": 384,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.57,
+    "ulna": 0.43,
+    "rule": "band between 2 bones"
+   },
    "smoothed_max_mm": 0.3
   },
   {
@@ -1721,7 +2024,11 @@
    ],
    "triangles": 3008,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.12,
+    "radius": 0.88,
+    "rule": "radius -> forearm, switch at 0.50"
+   },
    "smoothed_max_mm": 0.3,
    "cut_caps": 70
   },
@@ -1744,7 +2051,11 @@
    ],
    "triangles": 1378,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.85,
+    "ulna": 0.15,
+    "rule": "humerus above 0 mm, ulna below"
+   },
    "cut_caps": 22
   },
   {
@@ -1767,7 +2078,11 @@
    ],
    "triangles": 6592,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.99,
+    "radius": 0.01,
+    "rule": "humerus -> radius, switch at 0.79"
+   },
    "smoothed_max_mm": 0.3,
    "cut_caps": 141
   },
@@ -1788,7 +2103,11 @@
    ],
    "triangles": 560,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.34,
+    "radius": 0.66,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 24
   },
   {
@@ -1808,7 +2127,10 @@
    ],
    "triangles": 320,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "radial_veins",
@@ -1827,7 +2149,11 @@
    ],
    "triangles": 1114,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.09,
+    "radius": 0.91,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 22
   },
   {
@@ -1850,7 +2176,10 @@
    ],
    "triangles": 1430,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "radius": 1.0,
+    "rule": "rigid"
+   },
    "fit": {
     "mean_mm": 0.94,
     "max_mm": 3.97,
@@ -1875,7 +2204,12 @@
    ],
    "triangles": 1728,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 0.08,
+    "ulna": 0.57,
+    "radius": 0.35,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   }
   },
   {
    "id": "subtendinous_bursa_of_triceps_brachii_muscle",
@@ -1894,7 +2228,11 @@
    ],
    "triangles": 1472,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 0.4,
+    "ulna": 0.6,
+    "rule": "band between 2 bones"
+   }
   },
   {
    "id": "superficial_branch_of_radial_nerve",
@@ -1915,7 +2253,11 @@
    ],
    "triangles": 1090,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.14,
+    "radius": 0.86,
+    "rule": "ulna above -28 mm, radius below"
+   },
    "cut_caps": 22
   },
   {
@@ -1938,7 +2280,11 @@
    ],
    "triangles": 2562,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.16,
+    "radius": 0.84,
+    "rule": "humerus -> radius, switch at 0.21"
+   },
    "cut_caps": 10
   },
   {
@@ -1958,7 +2304,11 @@
    ],
    "triangles": 1728,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "humerus": 0.73,
+    "ulna": 0.27,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   }
   },
   {
    "id": "supinator_insertion",
@@ -1977,7 +2327,10 @@
    ],
    "triangles": 1320,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "radius": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "supinator_origin",
@@ -1996,7 +2349,10 @@
    ],
    "triangles": 484,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "supinator",
@@ -2018,7 +2374,11 @@
    ],
    "triangles": 2754,
    "visible": true,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 0.16,
+    "radius": 0.84,
+    "rule": "origin footprints -> radius within 10 mm"
+   }
   },
   {
    "id": "triceps_brachii_muscle_insertion",
@@ -2037,7 +2397,10 @@
    ],
    "triangles": 904,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "ulna",
@@ -2059,7 +2422,10 @@
    ],
    "triangles": 2422,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 1.0,
+    "rule": "rigid"
+   },
    "fit": {
     "mean_mm": 0.75,
     "max_mm": 4.3,
@@ -2086,7 +2452,11 @@
    ],
    "triangles": 1186,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.49,
+    "radius": 0.51,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 22
   },
   {
@@ -2110,7 +2480,11 @@
    ],
    "triangles": 608,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.47,
+    "ulna": 0.53,
+    "rule": "band between 2 bones"
+   },
    "note": "one atlas object for the whole MCL; anterior, posterior and transverse bundles not separated",
    "smoothed_max_mm": 0.3
   },
@@ -2134,7 +2508,11 @@
    ],
    "triangles": 1160,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.98,
+    "radius": 0.02,
+    "rule": "ulna -> forearm, switch at 0.50"
+   },
    "smoothed_max_mm": 0.3,
    "cut_caps": 38
   },
@@ -2155,7 +2533,10 @@
    ],
    "triangles": 2317,
    "visible": false,
-   "moves_with": null
+   "moves_with": {
+    "ulna": 1.0,
+    "rule": "rigid (nearest bone)"
+   }
   },
   {
    "id": "ulnar_head_of_flexor_carpi_ulnaris",
@@ -2177,7 +2558,11 @@
    ],
    "triangles": 4424,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.99,
+    "radius": 0.01,
+    "rule": "ulna -> forearm, switch at 0.50"
+   },
    "smoothed_max_mm": 0.3,
    "cut_caps": 74
   },
@@ -2200,7 +2585,11 @@
    ],
    "triangles": 1316,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "humerus": 0.53,
+    "ulna": 0.47,
+    "rule": "humerus above -20 mm, ulna below"
+   },
    "cut_caps": 44
   },
   {
@@ -2220,7 +2609,11 @@
    ],
    "triangles": 898,
    "visible": true,
-   "moves_with": null,
+   "moves_with": {
+    "ulna": 0.34,
+    "radius": 0.66,
+    "rule": "humerus above 0 mm, nearest forearm bone below"
+   },
    "cut_caps": 22
   },
   {

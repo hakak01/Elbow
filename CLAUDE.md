@@ -25,6 +25,14 @@
   models/*.glb (meshopt), data/raw/models_raw/*.glb (uncompressed, for Python tools), data/landmarks.json, data/structures.json
 - tools/ecfg.py (what goes in, groups, materials, colours), landmarks.py (fits; runs alone on data/raw/bones_full.npz),
   crop.py (cut + caps), structures.py; from Shoul3er-vr: boneswap.py, subdiv.py, glbio.py
-- data/needed.json (SPEC list + name patterns), landmarks.json, structures.json
+- tools/build_rig.py — Session 3 (~10 s, run AFTER build_models.py, which rewrites landmarks.json and unskinned models):
+  scanpose.py (forearm → BodyParts3D scan position), rig_axes.py (axes, angle definitions, pose(), twist weights),
+  rig_weights.py (who follows which bone), rgeom.py (SDF, rotations), glbskin.py (from Shoul3er-vr + new rest positions)
+  → skinned models/*.glb, data/rig.json, data/landmarks.json (rig rest pose), data/raw/{bones_rig,rig_rest}.npz,
+  data/raw/landmarks_atlas.json (Session 2 landmarks, read by build_rig.py on reruns)
+- tools/opensim_axes.py — Holzbaur 2005 axis check (data/raw/opensim/: Arm26 + MyoArm downloads) → rig.json opensim_check
+- tools/check_rig.py — poses the rig, bone/tissue collision table → data/raw/check_rig.txt + rig.json collision_check
+- data/needed.json (SPEC list + name patterns), landmarks.json, structures.json (moves_with = mean skin weights), rig.json
 - Frames: atlas = metres, +z up, +y posterior; model/glTF = (atlas x, z, -y): +y up, +z anterior; right arm lateral = -x
+- Rig angles: flexion + = flexion (0 = straight); rotation + = supination, 0 = thumb up at 90° (radial styloid method)
 - data/upload/ = owner's PDFs (git-ignored, never commit). Planned: data/checks.json, src/*.js, index.html
