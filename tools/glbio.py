@@ -90,6 +90,11 @@ def append(path, objects, colours, drop=()):
     j['nodes'] = [j['nodes'][i] for i in keep]
     for sc in j['scenes']:
         sc['nodes'] = [remap[i] for i in sc['nodes'] if i in remap]
+    used = sorted({nd['mesh'] for nd in j['nodes'] if 'mesh' in nd})       # drop meshes no node uses any more
+    j['meshes'] = [j['meshes'][i] for i in used]
+    for nd in j['nodes']:
+        if 'mesh' in nd:
+            nd['mesh'] = used.index(nd['mesh'])
     def add(arr, target, typ):
         arr = np.ascontiguousarray(arr)
         while len(blob) % 4:
