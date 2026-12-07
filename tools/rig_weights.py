@@ -48,6 +48,8 @@ RIGID = {'Medial intermuscular septum of arm': H, 'Lateral intermuscular septum 
          'Annular ligament of radius': U}
 BAND = {'Articular capsule of elbow joint': (H, U), 'Subtendinous bursa of triceps brachii muscle': (H, U), 'Radial collateral ligament': (H, U),
         'Ulnar collateral ligament': (H, U), 'Quadrate ligament': (U, R),
+        'Anterior bundle of ulnar collateral ligament': (H, U), 'Posterior bundle of ulnar collateral ligament': (H, U),
+        'Lateral ulnar collateral ligament': (H, U),
         'Interosseous membrane of forearm': (U, R), 'Oblique cord': (U, R)}
 # nerves/vessels: (switch height mm below the elbow centre, half band mm, forearm bone or None = nearest)
 # (switch mm below the elbow centre, half band mm, bone below (None = nearest forearm bone), bone above = humerus)

@@ -1,0 +1,175 @@
+{
+ "_about": "Ligament session: landmarks and footprint centres in the RIG REST POSE (model frame, metres: +x patient left, +y up, +z anterior). Built by tools/build_ligaments.py (tools/ligfoot.py, band.py). Measuring pose of Bernholt and Camp = full extension + supination (flexion 0, rotation 85).",
+ "sources": {
+  "camp2018": "Camp CL et al. Orthop J Sports Med 2018;6(3):2325967118762751 (PMC5888833), CT-digitised, 10 elbows",
+  "frangiamore2018": "Frangiamore SJ et al. Am J Sports Med 2018;46(3):687-694, numbers as quoted by Labott JR et al. World J Orthop 2018;9(6):78-84 (PMC6033709)",
+  "labott2018": "Labott JR et al. World J Orthop 2018;9(6):78-84 (PMC6033709), review",
+  "bernholt2020": "Bernholt DL et al. Orthop J Sports Med 2020;8(10):2325967120961373 (PMC7607793), 10 elbows, extension + supination",
+  "weber2009": "Weber MF et al. Skeletal Radiol 2009;38(1):61-67 (abstract): AB flush with the articular margin in 63.6%",
+  "saengsirinavin2022": "Saengsirinavin P et al. Indian J Orthop 2022;56(8):1417-1423 (PMC9283635, abstract): AB width 6.23 mm, 56 elbows",
+  "ciccotti2014": "Ciccotti MG et al. Am J Sports Med 2014;42(3):544-551 (PMC4131844): AB thickness 4.82 mm (ultrasound, non-dominant arm, 368 men)",
+  "fukai2022": "Fukai A et al. J Bone Joint Surg Am 2022;104(15):1370-1379 (abstract): lateral capsulo-aponeurotic membrane 4.8 +/- 1.2 mm, posterior humeroradial capsule 2.5 +/- 0.9 mm (micro-CT)",
+  "grays": "Gray's Anatomy 42nd ed. (2020), elbow joint: posterior band of the UCL to the medial side of the olecranon (textbook; owner to confirm)"
+ },
+ "landmarks": {
+  "sublime_tubercle": [
+   -0.20403,
+   1.08486,
+   -0.0345
+  ],
+  "ulnar_margin_at_sublime": [
+   -0.20395,
+   1.08574,
+   -0.03515
+  ],
+  "trochlear_margin": [
+   -0.20389,
+   1.0949,
+   -0.02363
+  ],
+  "supinator_tubercle": [
+   -0.23118,
+   1.06713,
+   -0.04048
+  ]
+ },
+ "landmark_bone": {
+  "sublime_tubercle": "ulna",
+  "ulnar_margin_at_sublime": "ulna",
+  "trochlear_margin": "humerus",
+  "supinator_tubercle": "ulna"
+ },
+ "landmark_method": {
+  "sublime_tubercle": "most medial point of the proximal ulna (cross-sections 5 mm above to 25 mm below the coronoid tip, medial = humeral medial made perpendicular to the ulnar axis)",
+  "ulnar_margin_at_sublime": "nearest proximal articular (cartilage) point of the ulna",
+  "trochlear_margin": "most medial point of the distal humeral articular cartilage (Camp does not define it)",
+  "supinator_tubercle": "point of the supinator crest (most lateral points of the ulnar cross-sections below the radial notch) 26.8 mm distal to the radiocapitellar joint line in extension (Bernholt); the bone mesh shows no separate bump there",
+  "rc_joint_line": "level along the humeral shaft halfway between the lowest capitellar cartilage point and the highest radial head point, in extension"
+ },
+ "footprints": {
+  "ab_origin": {
+   "point": [
+    -0.18978,
+    1.10233,
+    -0.03329
+   ],
+   "bone": "humerus"
+  },
+  "pb_origin": {
+   "point": [
+    -0.18915,
+    1.10208,
+    -0.03918
+   ],
+   "bone": "humerus"
+  },
+  "ab_insertion_apparent": {
+   "point": [
+    -0.20403,
+    1.08486,
+    -0.0345
+   ],
+   "bone": "ulna"
+  },
+  "lucl_origin": {
+   "point": [
+    -0.24526,
+    1.10751,
+    -0.03823
+   ],
+   "bone": "humerus"
+  },
+  "rcl_origin": {
+   "point": [
+    -0.24571,
+    1.1109,
+    -0.03845
+   ],
+   "bone": "humerus"
+  },
+  "lucl_insertion": {
+   "point": [
+    -0.23034,
+    1.06959,
+    -0.03871
+   ],
+   "bone": "ulna"
+  },
+  "pb_insertion": {
+   "point": [
+    -0.20387,
+    1.10322,
+    -0.04774
+   ],
+   "bone": "ulna"
+  },
+  "ab_insertion_centroid": {
+   "point": [
+    -0.21076,
+    1.07586,
+    -0.03259
+   ],
+   "bone": "ulna"
+  },
+  "ab_insertion_distal_end": {
+   "point": [
+    -0.21532,
+    1.06301,
+    -0.03539
+   ],
+   "bone": "ulna"
+  }
+ },
+ "bands": [
+  {
+   "name": "Anterior bundle of ulnar collateral ligament",
+   "sources": [
+    "camp2018",
+    "frangiamore2018",
+    "labott2018",
+    "saengsirinavin2022",
+    "ciccotti2014",
+    "weber2009"
+   ],
+   "how": "origin: medial epicondyle apex + 8.5 mm distal + 7.8 mm anterior, onto the bone (Frangiamore); insertion: from the articular margin above the sublime tubercle apex 29.7 mm down the medial ulnar ridge (Camp), width 9.4 -> 3.2 mm (area 187.6 mm2), thickness 4.8 -> 1.0 mm; origin width 6.4 mm (area 32.3 mm2), mid-substance 6.2 mm (Saengsirinavin), thickness 4.8 mm (Ciccotti US)"
+  },
+  {
+   "name": "Posterior bundle of ulnar collateral ligament",
+   "sources": [
+    "camp2018",
+    "grays",
+    "fukai2022"
+   ],
+   "how": "origin: 5.4 mm posterior of the AB origin centre (Camp; text says \"PB insertion\", read as PB origin: owner to confirm); insertion: medial edge of the olecranon articular surface (Gray's) at 16.4 mm from the origin in extension (Camp Table 3); widths from the footprint areas 25.9 / 15.8 mm2; thickness 2.5 mm = posterior capsule (Fukai), PROVISIONAL: no free source for PB thickness"
+  },
+  {
+   "name": "Lateral ulnar collateral ligament",
+   "sources": [
+    "bernholt2020",
+    "fukai2022"
+   ],
+   "how": "origin: lateral epicondyle + 7.1 mm anterior + 9.8 mm distal + 2.4 mm medial (Bernholt, extension, humeral frame); insertion: supinator tubercle (crest point 26.8 mm below the radiocapitellar joint line) + 1.4 mm anterior + 2.4 mm proximal + 1.2 mm medial; widths from the footprint areas 16.6 / 13.6 mm2; thickness 4.8 mm = capsulo-aponeurotic membrane (Fukai)"
+  },
+  {
+   "name": "Radial collateral ligament",
+   "sources": [
+    "bernholt2020",
+    "fukai2022"
+   ],
+   "how": "origin: lateral epicondyle + 6.6 mm anterior + 5.6 mm distal + 1.6 mm medial (Bernholt); distal end blends into the annular ligament (Bernholt, qualitative): most lateral point of the atlas annular ligament; width 7.5 mm from the footprint area 44.3 mm2; thickness 4.8 mm (Fukai)"
+  }
+ ],
+ "todo": [
+  "MCL transverse bundle (Cooper): Camp gives areas and the insertion 7.4 mm from the AB insertion centre, but no origin position in the free text -> needs a source (owner)",
+  "Accessory lateral collateral ligament: Martin 1958 (open, PMC1245018) is a scan without text here, Barnes 2018 paywalled -> needs a source (owner)"
+ ],
+ "measures": {
+  "sublime_tubercle_to_articular_margin_mm": 1.1,
+  "ab_origin_to_medial_epicondyle_mm": 9.59,
+  "ab_origin_to_trochlear_margin_mm": 18.64,
+  "pb_origin_to_ab_origin_mm": 5.93,
+  "ab_centroid_to_sublime_apex_mm": 11.4,
+  "rc_gap_extension_mm": 2.04,
+  "lateral_epicondyle_above_rc_line_mm": 17.1
+ }
+}

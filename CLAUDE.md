@@ -30,6 +30,13 @@
   rig_weights.py (who follows which bone), rgeom.py (SDF, rotations), glbskin.py (from Shoul3er-vr + new rest positions)
   → skinned models/*.glb, data/rig.json, data/landmarks.json (rig rest pose), data/raw/{bones_rig,rig_rest}.npz,
   data/raw/landmarks_atlas.json (Session 2 landmarks, read by build_rig.py on reruns)
+- tools/build_ligaments.py — ligament session (~3 s, run AFTER build_models.py and BEFORE build_rig.py): MCL anterior +
+  posterior bundles, RCL, LUCL as bands between published footprints. ligfoot.py (landmarks: sublime/supinator tubercle,
+  RC joint line; footprint centres; sources), band.py (band mesh laid over bone, taut from the ligament side).
+  Bands are laid in the rig rest pose, moved back to the atlas pose with rig_weights band weights, appended to
+  data/raw/models_raw/ligaments.glb (glbio.append) -> data/ligaments.json + structures.json entries.
+  ecfg.REPLACED leaves out the atlas 'Ulnar collateral ligament' and 'Radial collateral ligament'.
+  Full rebuild order: build_models -> build_ligaments -> build_rig -> opensim_axes -> check_rig -> check -> sections
 - tools/opensim_axes.py — Holzbaur 2005 axis check (data/raw/opensim/: Arm26 + MyoArm downloads) → rig.json opensim_check
 - tools/check_rig.py — poses the rig, bone/tissue collision table → data/raw/check_rig.txt + rig.json collision_check
 - tools/check.py — Session 4 accuracy checks (~4 s, after build_rig.py): data/checks.json (definitions, pass ranges,
@@ -37,9 +44,11 @@
   Calfee lateral view + supinator SDF): tools/check_pin.py. Miller 1995 slices (nerve-capsule/bone in 1 mm slices,
   median of the 5 possible 5 mm grids): tools/check_miller.py. Geometry: tools/check_geom.py
   (posed landmarks, nerve centre lines by Laplacian shrink of the tubes, Cyl = angle around the forearm axis).
+  Ligament rows (lig_*): tools/check_lig.py (footprints from data/ligaments.json, posed with the rig).
   'PIN' = Z-Anatomy 'Deep branch of radial nerve' (its 'Posterior interosseous nerve' object runs deeper, from 27 mm).
 - tools/sections.py — check 5: 5 mm slices at 90° flexion → data/raw/sections_90.svg + .txt (nerve-bone distances)
-- data/needed.json (SPEC list + name patterns), landmarks.json, structures.json (moves_with = mean skin weights), rig.json
+- data/needed.json (SPEC list + name patterns), landmarks.json, structures.json (moves_with = mean skin weights), rig.json,
+  ligaments.json (ligament landmarks + footprints, rest pose)
 - Frames: atlas = metres, +z up, +y posterior; model/glTF = (atlas x, z, -y): +y up, +z anterior; right arm lateral = -x
 - Rig angles: flexion + = flexion (0 = straight); rotation + = supination, 0 = thumb up at 90° (radial styloid method)
 - data/upload/ = owner's PDFs (git-ignored, never commit). Planned: src/*.js, index.html

@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_geom import Model, ROOT, Cyl, crossings, seg_dist, slice_mesh, ROT, NERVES, perp
 from check_pin import PIN_MEASURES
 from check_miller import MILLER_MEASURES
+from check_lig import LIG_MEASURES
 from rgeom import MM, xf
 
 def radial_head_anterior(M, Ms):
@@ -92,7 +93,7 @@ def rotation_shift(M, Ms, c):
 
 
 MEASURES = dict(nerve_point=nerve_point, ml_percent=ml_percent, axial_ant=axial_ant, articular_width=articular_width,
-                rotation_shift=rotation_shift, **PIN_MEASURES, **MILLER_MEASURES)
+                rotation_shift=rotation_shift, **PIN_MEASURES, **MILLER_MEASURES, **LIG_MEASURES)
 
 
 def main():

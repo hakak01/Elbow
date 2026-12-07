@@ -17,7 +17,23 @@ All checked in PubMed on 2026-12-07. **Open** = free full text (PubMed Central);
 | Radial recurrent artery (leash of Henry) | Zeltser DW, Strauch RJ. J Shoulder Elbow Surg 2016;25(2):283–288. PMID 26620279, doi 10.1016/j.jse.2015.08.042 (17 arms: crosses volar to the biceps tendon 4 mm proximal and 15.4 mm volar to the tuberosity). Yamaguchi K et al. J Bone Joint Surg Am 1997;79(11):1653–1662. PMID 9384425, doi 10.2106/00004623-199711000-00007 (lateral arcade: joins the radial collateral a.). | Owner |
 | Textbooks (to settle conflicts) | Morrey's The Elbow and Its Disorders, 5th ed. (Elsevier 2018), anatomy chapter. Gray's Anatomy, 42nd ed. (Elsevier 2020), elbow and cubital fossa. | Owner |
 
-## How they will be used (next ligament session)
+## Used in the ligament session (2026-12-07; free texts only; numbers in data/ligaments.json, tools/ligfoot.py)
+Built: MCL anterior + posterior bundles (Camp 2018, Frangiamore via Labott, Saengsirinavin abstract, Weber abstract),
+RCL + LUCL (Bernholt 2020). Thickness: Ciccotti MG et al. Am J Sports Med 2014;42(3):544-551, PMC4131844 (AB 4.82 mm,
+ultrasound, non-dominant arms); Fukai A et al. J Bone Joint Surg Am 2022;104(15):1370-1379, PMID 35594488 (abstract:
+lateral capsulo-aponeurotic membrane 4.8 +/- 1.2 mm, anterior / posterior humeroradial capsule 1.3 / 2.5 mm).
+Not built (no free source with positions): MCL transverse bundle, accessory LCL. Camp 2019 (LUCL/RCL, owner PDF)
+would allow a CT-based cross-check of the Bernholt footprints.
+
+Fix C sources (capsule and brachialis on the coronoid; proposal in PROGRESS.md, not applied):
+| Item | Source | Access |
+|---|---|---|
+| Capsule 2.36 +/- 0.39 mm, brachialis 10.13 +/- 1.6 mm below the coronoid tip (histology, n = 8) | Ablove RH et al. Clin Orthop Relat Res 2006;449:259-261. PMID 16672900, doi 10.1097/01.blo.0000218729.59838.bc | abstract |
+| Capsule 5.9 mm, brachialis 12.1 mm below the tip; AB flush with the margin in 63.6% | Weber MF et al. Skeletal Radiol 2009;38(1):61-67. PMID 18704400, doi 10.1007/s00256-008-0556-y | abstract |
+| Capsule attachment ~5-6 mm below the tip (incl. 2 mm cartilage), 6 / 12 mm long; capsule 1.7 / 2.6 mm thick at the tip | Shimura H et al. J Shoulder Elbow Surg 2016;25(9):1517-1522, PMID 27039672; Nimura A et al. JSES Int 2024;8(3):654-660, PMC11064712 | abstract; review open |
+| Brachialis >= 4 mm thick at the joint line (lateral, radial nerve) | Omid R et al. Arthroscopy 2012;28(12):1800-1804. PMID 23079289 | abstract |
+
+## How they were planned (Session 2 note)
 1. Mark the needed bony landmarks on the BodyParts3D bones: supinator crest apex / tubercle, sublime tubercle,
    capitellar articular margin, radiocapitellar and ulnohumeral joint lines (plus the ones in data/landmarks.json).
 2. Place each footprint centre by the published mm distances (mean values), scaled by transepicondylar width

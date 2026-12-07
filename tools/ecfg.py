@@ -22,6 +22,8 @@ EXTRAS = {
               r'Muscular branches of (median|radial|ulnar) nerve|Musculocutaneous nerve)\.r$',
 }
 ATTACH = re.compile(r'\.[oe]\d*r$')          # footprint suffixes .or .er .o1r ...
+# Ligament session: replaced by bands between published footprints (tools/build_ligaments.py)
+REPLACED = re.compile(r'^(Ulnar collateral ligament|Radial collateral ligament)\.r$')
 # Coarse in the atlas (INVENTORY.md): one Loop subdivision, shape change <= 0.3 mm (owner: yes, Session 2)
 SMOOTH = re.compile(r'^((Long|Short) head of biceps brachii|Brachialis muscle|(Long|Lateral|Medial) head of '
                     r'triceps brachii|(Humeral|Ulnar) head of extensor carpi ulnaris|Flexor carpi radialis|'
@@ -46,7 +48,7 @@ def spec_items():
 
 def classify(name, system):
     """-> (group, [SPEC names]) or None. name = atlas object name."""
-    if not name.endswith('r'):
+    if not name.endswith('r') or REPLACED.search(name):
         return None
     hits = [(g, it['name']) for g, it in spec_items() if re.search(it['match'], name, re.I)
             and name.endswith('.r')]

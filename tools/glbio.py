@@ -77,3 +77,52 @@ def write(path, objects):
         fh.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(blob)))
         fh.write(struct.pack('<II', len(js), 0x4E4F534A)); fh.write(js)
         fh.write(struct.pack('<II', len(blob), 0x004E4942)); fh.write(bytes(blob))
+
+
+def append(path, objects, colours, drop=()):
+    """Add mesh nodes to an existing uncompressed GLB in place (Elbow ligament session); nodes named in drop are
+    removed first. objects: list of (name, verts, faces, material name); a new material gets colours[name]."""
+    b = open(path, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]
+    j = json.loads(b[20:20 + n]); blob = bytearray(b[20 + n + 8:])
+    keep = [i for i, nd in enumerate(j['nodes']) if nd.get('name') not in drop and nd.get('name') not in
+            [o[0] for o in objects]]
+    remap = {old: new for new, old in enumerate(keep)}
+    j['nodes'] = [j['nodes'][i] for i in keep]
+    for sc in j['scenes']:
+        sc['nodes'] = [remap[i] for i in sc['nodes'] if i in remap]
+    def add(arr, target, typ):
+        arr = np.ascontiguousarray(arr)
+        while len(blob) % 4:
+            blob.append(0)
+        j['bufferViews'].append(dict(buffer=0, byteOffset=len(blob), byteLength=arr.nbytes, target=target))
+        blob.extend(arr.tobytes())
+        a = dict(bufferView=len(j['bufferViews']) - 1, componentType=5126 if arr.dtype == np.float32 else 5125,
+                 count=len(arr) if typ == 'VEC3' else arr.size, type=typ)
+        if typ == 'VEC3':
+            a['min'] = arr.min(0).tolist(); a['max'] = arr.max(0).tolist()
+        j['accessors'].append(a)
+        return len(j['accessors']) - 1
+    names = [m['name'] for m in j['materials']]
+    for name, v, f, mat in objects:
+        if mat not in names:
+            hexc = colours[mat]; rgb = [int(hexc[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+            j['materials'].append(dict(name=mat, pbrMetallicRoughness=dict(baseColorFactor=lin + [1],
+                                                                          metallicFactor=0, roughnessFactor=0.65)))
+            names.append(mat)
+        v = np.asarray(v, np.float32); f = np.asarray(f, np.uint32)
+        prim = dict(attributes=dict(POSITION=add(v, 34962, 'VEC3'),
+                                    NORMAL=add(vertex_normals(v.astype(float), f.astype(np.int64)).astype(np.float32),
+                                               34962, 'VEC3')),
+                    indices=add(f.reshape(-1), 34963, 'SCALAR'), material=names.index(mat))
+        j['meshes'].append(dict(name=name, primitives=[prim]))
+        j['nodes'].append(dict(name=name, mesh=len(j['meshes']) - 1))
+        j['scenes'][j.get('scene', 0)]['nodes'].append(len(j['nodes']) - 1)
+    while len(blob) % 4:
+        blob.append(0)
+    j['buffers'] = [dict(byteLength=len(blob))]
+    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
+    with open(path, 'wb') as fh:
+        fh.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(blob)))
+        fh.write(struct.pack('<II', len(js), 0x4E4F534A)); fh.write(js)
+        fh.write(struct.pack('<II', len(blob), 0x004E4942)); fh.write(bytes(blob))

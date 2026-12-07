@@ -356,7 +356,7 @@
     "radial_head_to_capitellum_surface_mm": 4.7,
     "tissue_vertices_newly_in_bone": {
      "muscles": 2908,
-     "ligaments": 112,
+     "ligaments": 108,
      "nerves": 327,
      "vessels": 711
     },
@@ -395,7 +395,7 @@
     "radial_head_to_capitellum_surface_mm": 4.9,
     "tissue_vertices_newly_in_bone": {
      "muscles": 1215,
-     "ligaments": 93,
+     "ligaments": 89,
      "nerves": 129,
      "vessels": 313
     },
@@ -434,7 +434,7 @@
     "radial_head_to_capitellum_surface_mm": 5.4,
     "tissue_vertices_newly_in_bone": {
      "muscles": 106,
-     "ligaments": 94,
+     "ligaments": 90,
      "nerves": 0,
      "vessels": 0
     },
@@ -473,7 +473,7 @@
     "radial_head_to_capitellum_surface_mm": 4.7,
     "tissue_vertices_newly_in_bone": {
      "muscles": 3767,
-     "ligaments": 203,
+     "ligaments": 165,
      "nerves": 756,
      "vessels": 1337
     },
@@ -512,7 +512,7 @@
     "radial_head_to_capitellum_surface_mm": 4.9,
     "tissue_vertices_newly_in_bone": {
      "muscles": 2548,
-     "ligaments": 191,
+     "ligaments": 153,
      "nerves": 543,
      "vessels": 932
     },
@@ -551,7 +551,7 @@
     "radial_head_to_capitellum_surface_mm": 5.4,
     "tissue_vertices_newly_in_bone": {
      "muscles": 1097,
-     "ligaments": 184,
+     "ligaments": 146,
      "nerves": 409,
      "vessels": 620
     },
@@ -579,6 +579,6 @@
     ]
    }
   ],
-  "tissue_vertices_in_bone_at_rest": 2364
+  "tissue_vertices_in_bone_at_rest": 2359
  }
 }

@@ -18,7 +18,11 @@
   "hackl2015": "Hackl M et al. Elbow positioning and joint insufflation substantially influence median and radial nerve locations. Clin Orthop Relat Res 2015;473(11):3627-3634. PMID 26152782, PMC4586229, doi 10.1007/s11999-015-4442-3. 11 fresh-frozen elbows, radiopaque thread on the nerves, 3D scans. FULL TEXT read (owner's PDF in data/upload/). Thread (0.3 mm) sutured onto each nerve every 2 cm; 3-D x-ray scans in pronation, neutral and supination at extension and 90 deg (+ insufflation, not used). Axial view through the motion axis of the distal humerus (M1, M2, R1, R2, widths, %); sagittal views through the coronoid tip (M3, along the ulnar axis) and the radial head centre (R3). Table 1 = mean +/- SD.",
   "calfee2011": "Calfee RP, Wilson JM, Wong AH. Variations in the anatomic relations of the posterior interosseous nerve associated with proximal forearm trauma. J Bone Joint Surg Am 2011;93(1):81-90. PMID 21209272, PMC3004093, doi 10.2106/JBJS.I.01242. 20 unembalmed arms, Thompson approach. FULL TEXT read (owner's PDF in data/upload/). Elbow at 90 deg throughout; radius long axis drawn from a K-wire in the capitellum to the radial styloid (supination), Lister's tubercle (neutral) or ulnar head (pronation), always seen from the lateral side; distance from the radiocapitellar joint to the proximal margin of the PIN where it crosses that axis. Mean radial length 23.9 +/- 1.9 cm.",
   "miller1995": "Miller CD, Jobe CM, Wright MH. Neuroanatomy in elbow arthroscopy. J Shoulder Elbow Surg 1995;4(3):168-174. PMID 7552673, doi 10.1016/s1058-2746(05)80047-3. FULL TEXT (owner PDF, scanned, data/upload/miller1995.pdf). 7 pairs of fresh-frozen elbows; RIGHT elbow of each pair injected with 20 ml saline; 6 pairs refrozen at 90 deg, 1 pair in extension; planed every 5 mm perpendicular to the humeral long axis; in-plane distance from median, radial, ulnar nerve to the closest bone and capsule (Fig. 4: >= true shortest distance). Rotation not varied. LEFT (no saline) elbows at 90 deg, Table I (level where saline moved the nerve most) bone: radial 12,10,15,9,10,7; ulnar 1,10,3,2,9,6; median 12,18,15,15,10,9 mm; capsule: radial 7,8,12,9,8,6; ulnar 8,0,1,2,5,11; median 11,16,16,13,9,6. Table II (narrowest nerve-capsule on any section) left: radial 5,5,10,9,8,6; ulnar 4,0,1,1,1,6; median 6,13,13,13,9,6; extension right/left: radial 3/4, ulnar 2/3, median 2/4. OCR numbers checked against the text averages (7.75 / 1.75 / 11 mm narrowest in flexion). Text: radial nerve ~3 mm closer to bone and capsule than median; extension brings nerves to bone (median 5 vs 13 mm). Paper inconsistency: text says saline added 6 mm (radial) and 1 mm (ulnar) to nerve-bone distance, Table I pairs give 11.0 and 3.7 mm (median 11.3, text 12).",
-  "spec": "SPEC.md (owner), accuracy check 3, citing Hackl 2015; the Hackl abstract gives no rotation result."
+  "spec": "SPEC.md (owner), accuracy check 3, citing Hackl 2015; the Hackl abstract gives no rotation result.",
+  "camp2018": "Camp CL, Fu M, Jahandar H, et al. Quantitative anatomic analysis of the medial ulnar collateral ligament complex of the elbow. Orthop J Sports Med 2018;6(3):2325967118762751. PMID 29637082, PMC5888833, doi 10.1177/2325967118762751. FULL TEXT read (open). 10 elbows, CT-digitised, full supination; mean +/- SD. AB origin-ME apex 11.7 +/- 1.4, origin-trochlear margin 13.9 +/- 1.7, AB origin-\"PB insertion\" 5.4 +/- 0.9, sublime apex-ulnar margin 5.9 +/- 1.7, AB insertion centroid 7.6 +/- 2.4 distal to the apex; Table 3 origin-insertion: AB (apparent) 20.3 +/- 2.6 (0 deg), 22.6 +/- 2.3 (90), change 2.3 (95% CI 0.01-4.59); AB (centroid) 27.2 +/- 4.3, 29.5 +/- 4.3, change 2.2 (1.23-3.21); PB 16.4 +/- 2.2, 16.0 +/- 1.8, change -0.4 (-1.50 to 2.30).",
+  "bernholt2020": "Bernholt DL, Lacheta L, Goldenberg BT, et al. Quantitative and qualitative analyses of the lateral ligamentous complex and extensor tendon origins of the elbow. Orthop J Sports Med 2020;8(10):2325967120961373. PMID 33195726, PMC7607793, doi 10.1177/2325967120961373. FULL TEXT read (open). 10 male elbows, full extension + supination, mean (95% CI of the mean). Pass range = mean +/- 2 SD with SD = CI half-width x sqrt(10) / 2.262.",
+  "frangiamore2018": "Frangiamore SJ et al. Am J Sports Med 2018;46(3):687-694. PMID 29266961 (paywalled): AB origin 8.5 mm distal, 7.8 mm \"lateral (anterior)\" to the medial epicondyle, as quoted by Labott JR et al. World J Orthop 2018;9(6):78-84, PMC6033709 (open). Used to PLACE the AB origin.",
+  "weber2009": "Weber MF et al. Skeletal Radiol 2009;38(1):61-67. PMID 18704400, doi 10.1007/s00256-008-0556-y (abstract): AB attachment flush with the articular margin in 63.6% of 11 elbows."
  },
  "checks": [
   {
@@ -1094,6 +1098,350 @@
     "mil_cap_med_90",
     "mil_cap_med_0"
    ]
+  },
+  {
+   "id": "lig_ab_org_me",
+   "label": "AB origin - medial epicondyle apex",
+   "measure": "lig_static",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 11.7,
+   "range": [
+    8.9,
+    14.5
+   ],
+   "unit": "mm",
+   "source": "camp2018",
+   "how": "3-D distance on the humerus; origin placed by Frangiamore (8.5 distal, 7.8 anterior), so Camp is an independent check",
+   "key": "ab_origin_to_medial_epicondyle_mm"
+  },
+  {
+   "id": "lig_ab_org_tm",
+   "label": "AB origin - trochlear margin",
+   "measure": "lig_static",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 13.9,
+   "range": [
+    10.5,
+    17.3
+   ],
+   "unit": "mm",
+   "source": "camp2018",
+   "how": "trochlear margin = most medial point of the distal humeral cartilage (Camp does not define the point)",
+   "key": "ab_origin_to_trochlear_margin_mm"
+  },
+  {
+   "id": "lig_pb_org_ab",
+   "label": "PB origin - AB origin",
+   "measure": "lig_static",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 5.4,
+   "range": null,
+   "unit": "mm",
+   "source": "camp2018",
+   "how": "placed 5.4 mm posterior, then onto the bone (construction; Camp text says \"PB insertion\")",
+   "key": "pb_origin_to_ab_origin_mm"
+  },
+  {
+   "id": "lig_sublime",
+   "label": "Sublime tubercle apex - ulnar articular margin",
+   "measure": "lig_static",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 5.9,
+   "range": [
+    2.5,
+    9.3
+   ],
+   "unit": "mm",
+   "source": "camp2018",
+   "how": "apex = most medial point of the proximal ulna; margin = nearest ulnar cartilage point. Weber 2009: flush with the margin in 64%",
+   "key": "sublime_tubercle_to_articular_margin_mm"
+  },
+  {
+   "id": "lig_ab_centroid",
+   "label": "AB insertion centroid below sublime apex",
+   "measure": "lig_static",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 7.6,
+   "range": [
+    2.8,
+    12.4
+   ],
+   "unit": "mm",
+   "source": "camp2018",
+   "how": "centroid of the built tapered footprint (29.7 mm long, 9.4 -> 3.2 mm wide) along the medial ridge",
+   "key": "ab_centroid_to_sublime_apex_mm"
+  },
+  {
+   "id": "lig_ab_len0",
+   "label": "AB length (origin - sublime apex)",
+   "measure": "lig_len",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 20.3,
+   "range": [
+    15.1,
+    25.5
+   ],
+   "unit": "mm",
+   "source": "camp2018",
+   "how": "straight distance between footprint centres",
+   "from": "ab_origin",
+   "to": "ab_insertion_apparent"
+  },
+  {
+   "id": "lig_ab_len90",
+   "label": "AB length (origin - sublime apex)",
+   "measure": "lig_len",
+   "pose": [
+    90,
+    "supination"
+   ],
+   "expected": 22.6,
+   "range": [
+    18.0,
+    27.2
+   ],
+   "unit": "mm",
+   "source": "camp2018",
+   "how": "straight distance between footprint centres",
+   "from": "ab_origin",
+   "to": "ab_insertion_apparent"
+  },
+  {
+   "id": "lig_ab_dlen",
+   "label": "AB lengthens 0 -> 90 deg",
+   "measure": "diff",
+   "pose": [
+    90,
+    "supination"
+   ],
+   "expected": 2.3,
+   "range": [
+    0.01,
+    4.59
+   ],
+   "unit": "mm",
+   "source": "camp2018",
+   "how": "90 minus 0 deg (paper 95% CI)",
+   "of": [
+    "lig_ab_len90",
+    "lig_ab_len0"
+   ]
+  },
+  {
+   "id": "lig_abc_len0",
+   "label": "AB length (origin - insertion centroid)",
+   "measure": "lig_len",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 27.2,
+   "range": [
+    18.6,
+    35.8
+   ],
+   "unit": "mm",
+   "source": "camp2018",
+   "how": "straight distance between footprint centres",
+   "from": "ab_origin",
+   "to": "ab_insertion_centroid"
+  },
+  {
+   "id": "lig_abc_len90",
+   "label": "AB length (origin - insertion centroid)",
+   "measure": "lig_len",
+   "pose": [
+    90,
+    "supination"
+   ],
+   "expected": 29.5,
+   "range": [
+    20.9,
+    38.1
+   ],
+   "unit": "mm",
+   "source": "camp2018",
+   "how": "straight distance between footprint centres",
+   "from": "ab_origin",
+   "to": "ab_insertion_centroid"
+  },
+  {
+   "id": "lig_abc_dlen",
+   "label": "AB (centroid) lengthens 0 -> 90 deg",
+   "measure": "diff",
+   "pose": [
+    90,
+    "supination"
+   ],
+   "expected": 2.2,
+   "range": [
+    1.23,
+    3.21
+   ],
+   "unit": "mm",
+   "source": "camp2018",
+   "how": "90 minus 0 deg (paper 95% CI)",
+   "of": [
+    "lig_abc_len90",
+    "lig_abc_len0"
+   ]
+  },
+  {
+   "id": "lig_pb_len0",
+   "label": "PB length",
+   "measure": "lig_len",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 16.4,
+   "range": null,
+   "unit": "mm",
+   "source": "camp2018",
+   "how": "insertion chosen on the olecranon edge so that this is 16.4 +/- 1 mm (construction)",
+   "from": "pb_origin",
+   "to": "pb_insertion"
+  },
+  {
+   "id": "lig_pb_len90",
+   "label": "PB length",
+   "measure": "lig_len",
+   "pose": [
+    90,
+    "supination"
+   ],
+   "expected": 16.0,
+   "range": [
+    12.4,
+    19.6
+   ],
+   "unit": "mm",
+   "source": "camp2018",
+   "how": "among the edge points with 16.4 +/- 1 mm at 0 deg, the insertion is the one closest to 16.0 mm here",
+   "from": "pb_origin",
+   "to": "pb_insertion"
+  },
+  {
+   "id": "lig_pb_dlen",
+   "label": "PB isometric 0 -> 90 deg",
+   "measure": "diff",
+   "pose": [
+    90,
+    "supination"
+   ],
+   "expected": -0.4,
+   "range": [
+    -1.5,
+    2.3
+   ],
+   "unit": "mm",
+   "source": "camp2018",
+   "how": "90 minus 0 deg (paper 95% CI). Morrey & An 1985 (as cited by Camp): PB lengthens with flexion",
+   "of": [
+    "lig_pb_len90",
+    "lig_pb_len0"
+   ]
+  },
+  {
+   "id": "lig_le_rc",
+   "label": "Lateral epicondyle above RC joint line",
+   "measure": "lig_static",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 20.8,
+   "range": [
+    15.2,
+    26.4
+   ],
+   "unit": "mm",
+   "source": "bernholt2020",
+   "how": "RC joint line = level halfway between lowest capitellar cartilage and highest radial head point, extension",
+   "key": "lateral_epicondyle_above_rc_line_mm"
+  },
+  {
+   "id": "lig_lucl_org_rc",
+   "label": "LUCL origin above RC joint line",
+   "measure": "lig_level",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 8.6,
+   "range": [
+    5.5,
+    11.7
+   ],
+   "unit": "mm",
+   "source": "bernholt2020",
+   "how": "origin placed from the lateral epicondyle (Bernholt offsets); the joint line is independent",
+   "point": "lucl_origin"
+  },
+  {
+   "id": "lig_rcl_org_rc",
+   "label": "RCL origin above RC joint line",
+   "measure": "lig_level",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 12.7,
+   "range": [
+    9.1,
+    16.3
+   ],
+   "unit": "mm",
+   "source": "bernholt2020",
+   "how": "as above",
+   "point": "rcl_origin"
+  },
+  {
+   "id": "lig_lucl_ins_rc",
+   "label": "LUCL insertion below RC joint line",
+   "measure": "lig_level",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": -24.4,
+   "range": null,
+   "unit": "mm",
+   "source": "bernholt2020",
+   "how": "construction: tubercle 26.8 mm below the line + 2.4 mm proximal",
+   "point": "lucl_insertion"
+  },
+  {
+   "id": "lig_annular",
+   "label": "Annular ligament centre above supinator tubercle",
+   "measure": "annular_level",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 17.3,
+   "range": null,
+   "unit": "mm",
+   "source": "bernholt2020",
+   "how": "atlas annular ligament (not rebuilt); paper gives no spread"
   },
   {
    "id": "sections_90",

@@ -13,8 +13,8 @@
   },
   "ligaments": {
    "path": "models/ligaments.glb",
-   "triangles": 9154,
-   "mb": 0.07
+   "triangles": 17154,
+   "mb": 0.06
   },
   "muscles": {
    "path": "models/muscles.glb",
@@ -52,7 +52,7 @@
   "origin": "#e08a2c",
   "insertion": "#3c64c8"
  },
- "total_triangles": 227779,
+ "total_triangles": 235779,
  "structures": [
   {
    "id": "ulnar_recurrent_artery",
@@ -1980,32 +1980,6 @@
    }
   },
   {
-   "id": "radial_collateral_ligament",
-   "name": "Radial collateral ligament",
-   "group": "ligaments",
-   "file": "models/ligaments.glb",
-   "node": "Radial collateral ligament",
-   "atlas": "Radial collateral ligament.r",
-   "kind": "mesh",
-   "spec": [
-    "Radial collateral ligament"
-   ],
-   "extra": false,
-   "status": "smoothed",
-   "source": "Z-Anatomy",
-   "materials": [
-    "ligament"
-   ],
-   "triangles": 384,
-   "visible": true,
-   "moves_with": {
-    "humerus": 0.57,
-    "ulna": 0.43,
-    "rule": "band between 2 bones"
-   },
-   "smoothed_max_mm": 0.3
-  },
-  {
    "id": "radial_head_of_flexor_digitorum_superficialis",
    "name": "Radial head of flexor digitorum superficialis",
    "group": "muscles",
@@ -2461,35 +2435,6 @@
    "cut_caps": 22
   },
   {
-   "id": "ulnar_collateral_ligament",
-   "name": "Ulnar collateral ligament",
-   "group": "ligaments",
-   "file": "models/ligaments.glb",
-   "node": "Ulnar collateral ligament",
-   "atlas": "Ulnar collateral ligament.r",
-   "kind": "mesh",
-   "spec": [
-    "MCL anterior bundle",
-    "MCL posterior bundle",
-    "MCL transverse bundle"
-   ],
-   "extra": false,
-   "status": "partial",
-   "source": "Z-Anatomy",
-   "materials": [
-    "ligament"
-   ],
-   "triangles": 608,
-   "visible": true,
-   "moves_with": {
-    "humerus": 0.47,
-    "ulna": 0.53,
-    "rule": "band between 2 bones"
-   },
-   "note": "one atlas object for the whole MCL; anterior, posterior and transverse bundles not separated",
-   "smoothed_max_mm": 0.3
-  },
-  {
    "id": "ulnar_head_of_extensor_carpi_ulnaris",
    "name": "Ulnar head of extensor carpi ulnaris",
    "group": "muscles",
@@ -2618,20 +2563,6 @@
    "cut_caps": 22
   },
   {
-   "id": "lateral_ulnar_collateral_ligament_lucl",
-   "name": "Lateral ulnar collateral ligament (LUCL)",
-   "group": "ligaments",
-   "file": null,
-   "node": null,
-   "atlas": null,
-   "spec": [
-    "Lateral ulnar collateral ligament (LUCL)"
-   ],
-   "extra": false,
-   "status": "missing",
-   "todo": "build as a band/tube between published attachment points (sources: owner, Session 2 question 3)"
-  },
-  {
    "id": "accessory_lateral_collateral_ligament",
    "name": "Accessory lateral collateral ligament",
    "group": "ligaments",
@@ -2672,6 +2603,124 @@
    "extra": false,
    "status": "missing",
    "todo": "build as a band/tube between published attachment points (sources: owner, Session 2 question 3)"
+  },
+  {
+   "id": "anterior_bundle_of_ulnar_collateral_ligament",
+   "name": "Anterior bundle of ulnar collateral ligament",
+   "group": "ligaments",
+   "file": "models/ligaments.glb",
+   "node": "Anterior bundle of ulnar collateral ligament",
+   "atlas": null,
+   "kind": "band",
+   "spec": [
+    "MCL anterior bundle"
+   ],
+   "extra": false,
+   "status": "built",
+   "source": "built from papers: camp2018, frangiamore2018, labott2018, saengsirinavin2022, ciccotti2014, weber2009",
+   "materials": [
+    "ligament"
+   ],
+   "triangles": 3232,
+   "visible": true,
+   "moves_with": {
+    "humerus": 0.38,
+    "ulna": 0.62,
+    "rule": "band between 2 bones"
+   },
+   "how": "origin: medial epicondyle apex + 8.5 mm distal + 7.8 mm anterior, onto the bone (Frangiamore); insertion: from the articular margin above the sublime tubercle apex 29.7 mm down the medial ulnar ridge (Camp), width 9.4 -> 3.2 mm (area 187.6 mm2), thickness 4.8 -> 1.0 mm; origin width 6.4 mm (area 32.3 mm2), mid-substance 6.2 mm (Saengsirinavin), thickness 4.8 mm (Ciccotti US)"
+  },
+  {
+   "id": "posterior_bundle_of_ulnar_collateral_ligament",
+   "name": "Posterior bundle of ulnar collateral ligament",
+   "group": "ligaments",
+   "file": "models/ligaments.glb",
+   "node": "Posterior bundle of ulnar collateral ligament",
+   "atlas": null,
+   "kind": "band",
+   "spec": [
+    "MCL posterior bundle"
+   ],
+   "extra": false,
+   "status": "built",
+   "source": "built from papers: camp2018, grays, fukai2022",
+   "materials": [
+    "ligament"
+   ],
+   "triangles": 1184,
+   "visible": true,
+   "moves_with": {
+    "humerus": 0.82,
+    "ulna": 0.18,
+    "rule": "band between 2 bones"
+   },
+   "how": "origin: 5.4 mm posterior of the AB origin centre (Camp; text says \"PB insertion\", read as PB origin: owner to confirm); insertion: medial edge of the olecranon articular surface (Gray's) at 16.4 mm from the origin in extension (Camp Table 3); widths from the footprint areas 25.9 / 15.8 mm2; thickness 2.5 mm = posterior capsule (Fukai), PROVISIONAL: no free source for PB thickness"
+  },
+  {
+   "id": "lateral_ulnar_collateral_ligament",
+   "name": "Lateral ulnar collateral ligament",
+   "group": "ligaments",
+   "file": "models/ligaments.glb",
+   "node": "Lateral ulnar collateral ligament",
+   "atlas": null,
+   "kind": "band",
+   "spec": [
+    "Lateral ulnar collateral ligament (LUCL)"
+   ],
+   "extra": false,
+   "status": "built",
+   "source": "built from papers: bernholt2020, fukai2022",
+   "materials": [
+    "ligament"
+   ],
+   "triangles": 3328,
+   "visible": true,
+   "moves_with": {
+    "humerus": 0.26,
+    "ulna": 0.74,
+    "rule": "band between 2 bones"
+   },
+   "how": "origin: lateral epicondyle + 7.1 mm anterior + 9.8 mm distal + 2.4 mm medial (Bernholt, extension, humeral frame); insertion: supinator tubercle (crest point 26.8 mm below the radiocapitellar joint line) + 1.4 mm anterior + 2.4 mm proximal + 1.2 mm medial; widths from the footprint areas 16.6 / 13.6 mm2; thickness 4.8 mm = capsulo-aponeurotic membrane (Fukai)"
+  },
+  {
+   "id": "radial_collateral_ligament",
+   "name": "Radial collateral ligament",
+   "group": "ligaments",
+   "file": "models/ligaments.glb",
+   "node": "Radial collateral ligament",
+   "atlas": null,
+   "kind": "band",
+   "spec": [
+    "Radial collateral ligament"
+   ],
+   "extra": false,
+   "status": "built",
+   "source": "built from papers: bernholt2020, fukai2022",
+   "materials": [
+    "ligament"
+   ],
+   "triangles": 1248,
+   "visible": true,
+   "moves_with": {
+    "humerus": 0.65,
+    "ulna": 0.35,
+    "rule": "band between 2 bones"
+   },
+   "how": "origin: lateral epicondyle + 6.6 mm anterior + 5.6 mm distal + 1.6 mm medial (Bernholt); distal end blends into the annular ligament (Bernholt, qualitative): most lateral point of the atlas annular ligament; width 7.5 mm from the footprint area 44.3 mm2; thickness 4.8 mm (Fukai)"
+  },
+  {
+   "id": "mcl_transverse_bundle",
+   "name": "MCL transverse bundle",
+   "group": "ligaments",
+   "file": null,
+   "node": null,
+   "atlas": null,
+   "spec": [
+    "MCL transverse bundle"
+   ],
+   "extra": false,
+   "status": "todo",
+   "todo": "MCL transverse bundle (Cooper): Camp gives areas and the insertion 7.4 mm from the AB insertion centre, but no origin position in the free text -> needs a source (owner)"
   }
  ]
 }

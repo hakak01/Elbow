@@ -1,4 +1,45 @@
-# PROGRESS (updated 2026-12-07, Session 4 + follow-ups done)
+# PROGRESS (updated 2026-12-07, ligament session done; fix C measured, waiting for the owner)
+
+## Ligament session (free papers only; nothing else in the rig changed)
+- Built 4 bands between published footprints (tools/build_ligaments.py -> ligfoot.py, band.py), replacing the atlas
+  'Ulnar collateral ligament' (one sheet that lay IN FRONT of the coronoid) and 'Radial collateral ligament':
+  MCL anterior bundle (AB), MCL posterior bundle (PB), radial collateral ligament (RCL), LUCL (was missing).
+  Sources: Camp 2018 + Bernholt 2020 (open full texts), Frangiamore 2018 (numbers via Labott 2018, open),
+  Saengsirinavin 2022, Weber 2009, Fukai 2022 (abstracts), Ciccotti 2014 (open), Gray's (PB on the olecranon).
+- Footprints (rig rest pose) + method of every point: data/ligaments.json. New landmarks: sublime tubercle (most
+  medial point of the proximal ulna), supinator tubercle (= crest point 26.8 mm below the radiocapitellar joint line,
+  Bernholt; the bone mesh has no visible bump), RC joint line (extension), trochlear margin.
+- Placement (mm, extension + supination as in the papers): AB origin = medial epicondyle + 8.5 distal + 7.8 anterior;
+  AB insertion from the articular margin 29.7 mm down the medial ulnar ridge, width 9.4 -> 3.2 (area 187.6 mm2);
+  PB origin 5.4 posterior of the AB origin, insertion on the medial olecranon edge 16.4 +/- 1 from it; LUCL origin
+  = lateral epicondyle + 7.1 ant + 9.8 distal + 2.4 medial, insertion = tubercle + 1.4 ant + 2.4 prox + 1.2 medial;
+  RCL origin = lateral epicondyle + 6.6 ant + 5.6 distal + 1.6 medial, distal end on the annular ligament.
+  Widths from footprint areas; thickness AB 4.8 (Ciccotti US), RCL/LUCL 4.8 (Fukai), PB 2.5 (PROVISIONAL, no source).
+- Bands wrap over bone like a taut string from the ligament side; LUCL/RCL also clear the radial head in every
+  rotation. No band vertex > 1 mm in bone in the 9 test poses, except PB at 140 deg (8 vertices, 1.6 mm).
+  Lengths along the band: AB 50.0 mm origin -> distal tip (Farrow 51.7-53.9, via Labott), LUCL 51.5, RCL 19.3,
+  PB 18.1. +8.7k triangles (scene 235.8k). Collision table: ligament counts fell (140 pronation 203 -> 165).
+- Checks: 19 new rows (lig_*): 11 PASS, 4 FAIL, 4 INFO. Totals 79 rows: 41 PASS, 25 FAIL, 12 INFO, 1 OWNER
+  (the 60 old rows unchanged: 30 / 21 / 8 / 1).
+  PASS: AB origin-medial epicondyle 9.6 (Camp 11.7 +/- 1.4); AB length 22.1 -> 25.2 mm at 0 -> 90 deg (20.3 / 22.6),
+  change +3.1 (CI 0.01-4.59); to the insertion centroid 33.3 -> 36.4, +3.1 (1.23-3.21); centroid 11.4 below the
+  apex (7.6 +/- 2.4); lateral epicondyle 17.1 above the RC line (20.8); LUCL / RCL origins 8.8 / 12.0 above it (8.6 / 12.7).
+  FAIL: AB origin-trochlear margin 18.6 (13.9 +/- 1.7; Camp does not say which margin point); sublime apex 1.1 mm
+  from the cartilage (5.9 +/- 1.7; Weber: flush with the margin in 64%); PB 17.3 -> 21.7 mm, +4.3 (Camp -0.4,
+  CI -1.5..2.3: isometric; Morrey & An 1985 found it lengthens).
+  INFO (by construction): PB origin-AB origin 5.9; PB length 0 deg; LUCL insertion 24.6 below the RC line;
+  atlas annular ligament centre 17.0 above the tubercle (Bernholt 17.3).
+- Not built (TODO, need sources): MCL transverse bundle (no origin position in free text), accessory LCL.
+
+## Fix C (measured, NOT applied: owner decision needed, question 16)
+- With the atlas UCL sheet gone, the line coronoid tip -> median nerve (extension, 10.7 mm to the nerve centre)
+  crosses: brachialis 1.5-4.1 mm, capsule 4.9-5.4 mm, then ~4 mm of empty space. At 90 deg: 8.9 mm, brachialis only.
+- Wrong layer order in the atlas: brachialis reaches the ulna 5.2 mm from the coronoid tip, the capsule 8.2 mm.
+  Papers: capsule 2.36 +/- 0.39 mm below the tip (Ablove 2006, histology, n = 8), 5.9 (Weber 2009), ~5-6 incl.
+  cartilage (Shimura 2016 / Nimura 2024, n = 17); brachialis 10.13 +/- 1.6 (Ablove), 12.1 (Weber). Capsule
+  thickness at the tip 1.7 / 2.6 mm (Shimura, 2 samples); anterior humeroradial capsule 1.3 +/- 0.4 (Fukai).
+- Dry run (not saved): median nerve 2 / 4 mm towards the tip (smooth, 15 mm wide): Hackl extension 10.5 -> 8.7 / 7.0
+  (5.4, pass 2.8-8.0), 90 deg 8.8 -> 7.2 / 5.8 (9.1, pass 4.5-13.7), Miller rows unchanged. 4 mm touches the capsule.
 
 ## Session 4 follow-up 5 (owner answers to questions 9-11; nothing rebuilt, checks still 30 / 21 / 8 / 1)
 - Q9 yes: Arrigoni rows measure the PIN (deep branch) only (kept; pin_rh_sup stays FAIL).
@@ -103,10 +144,19 @@ C. Median nerve rest course ~5 mm closer to the coronoid in extension (Hackl); c
 D. Calfee: settle the view from the PDF; then re-route the deep branch in the supinator only with a source.
 
 ## Open questions for the owner
-4 (answered by the PDF: fixed lateral view at 90°.) 5 (all 4 PDFs received.) 6 (answered: fix E applied.) 7 (3-D.)
-9, 10, 11 answered (follow-up 5: PIN only; INFO only; added to fix B).
-8 PIN enters the supinator 14 mm below the RC joint in the atlas (Calfee implies ~21 mm): fix only with a source (TODO).
+4-11 answered (see the follow-up sections). 8 still open: PIN enters the supinator 14 mm below the RC joint in the
+atlas (Calfee implies ~21 mm): fix only with a source (TODO).
+12. Camp 2018 says "AB origin 5.4 mm from the centre of the PB INSERTION"; I read it as PB ORIGIN (the PB insertion is
+    16 mm away on the olecranon). OK?
+13. Frangiamore (via Labott): "7.8 mm lateral (anterior)" to the medial epicondyle: used as ANTERIOR. OK?
+14. PB lengthens 4.3 mm from 0 to 90 deg (Camp: isometric; Morrey & An: lengthens). Keep it, or can you upload a
+    paper with the PB origin position (Morrey & An 1985, or Camp 2018 Fig. 3)? Same for the transverse bundle.
+15. Accessory LCL: upload Barnes 2018 or Martin 1958 (PDF) if you want it built.
+16. Fix C: A) next session rebuild the capsule near the coronoid (attach it X mm below the tip, deep to the
+    brachialis), move the brachialis insertion edge down to ~10-12 mm, then move the median nerve towards the tip;
+    B) only move the nerve now (3.5 mm); C) wait and do it with fix B (flexion shapes). If A: which capsule number,
+    Ablove 2.4 mm (histology) or Weber 5.9 / Shimura ~5 mm?
+17. Merge this session to main?
 
 ## Next
-- Ligament session (free papers only) incl. fix C (capsule + MCL near the coronoid, then median nerve), then
-  Session 5 (VR viewer), then corrective shapes (incl. fix B).
+- Owner answers 12-17 -> fix C; then Session 5 (VR viewer), then corrective shapes (fix B).

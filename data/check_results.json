@@ -690,6 +690,222 @@
    "note": ""
   },
   {
+   "id": "lig_ab_org_me",
+   "model": 9.59,
+   "expected": 11.7,
+   "range": [
+    8.9,
+    14.5
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "lig_ab_org_tm",
+   "model": 18.64,
+   "expected": 13.9,
+   "range": [
+    10.5,
+    17.3
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "lig_pb_org_ab",
+   "model": 5.93,
+   "expected": 5.4,
+   "range": null,
+   "unit": "mm",
+   "result": "INFO",
+   "note": ""
+  },
+  {
+   "id": "lig_sublime",
+   "model": 1.1,
+   "expected": 5.9,
+   "range": [
+    2.5,
+    9.3
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "lig_ab_centroid",
+   "model": 11.4,
+   "expected": 7.6,
+   "range": [
+    2.8,
+    12.4
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "lig_ab_len0",
+   "model": 22.144,
+   "expected": 20.3,
+   "range": [
+    15.1,
+    25.5
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "lig_ab_len90",
+   "model": 25.227,
+   "expected": 22.6,
+   "range": [
+    18.0,
+    27.2
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "lig_ab_dlen",
+   "model": 3.083,
+   "expected": 2.3,
+   "range": [
+    0.01,
+    4.59
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "lig_abc_len0",
+   "model": 33.319,
+   "expected": 27.2,
+   "range": [
+    18.6,
+    35.8
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "lig_abc_len90",
+   "model": 36.4,
+   "expected": 29.5,
+   "range": [
+    20.9,
+    38.1
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "lig_abc_dlen",
+   "model": 3.082,
+   "expected": 2.2,
+   "range": [
+    1.23,
+    3.21
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "lig_pb_len0",
+   "model": 17.335,
+   "expected": 16.4,
+   "range": null,
+   "unit": "mm",
+   "result": "INFO",
+   "note": ""
+  },
+  {
+   "id": "lig_pb_len90",
+   "model": 21.649,
+   "expected": 16.0,
+   "range": [
+    12.4,
+    19.6
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "lig_pb_dlen",
+   "model": 4.314,
+   "expected": -0.4,
+   "range": [
+    -1.5,
+    2.3
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "lig_le_rc",
+   "model": 17.1,
+   "expected": 20.8,
+   "range": [
+    15.2,
+    26.4
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "lig_lucl_org_rc",
+   "model": 8.792,
+   "expected": 8.6,
+   "range": [
+    5.5,
+    11.7
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "lig_rcl_org_rc",
+   "model": 12.033,
+   "expected": 12.7,
+   "range": [
+    9.1,
+    16.3
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "lig_lucl_ins_rc",
+   "model": -24.588,
+   "expected": -24.4,
+   "range": null,
+   "unit": "mm",
+   "result": "INFO",
+   "note": ""
+  },
+  {
+   "id": "lig_annular",
+   "model": 17.045,
+   "expected": 17.3,
+   "range": null,
+   "unit": "mm",
+   "result": "INFO",
+   "note": "centre = mean of the atlas mesh vertices"
+  },
+  {
    "id": "sections_90",
    "model": null,
    "expected": "compare with Miller 1995 Figs. 2-3 (numbers: mil_* rows)",
