@@ -67,59 +67,59 @@
   },
   {
    "id": "pin_rh_pro",
-   "model": -1.384,
-   "expected": "medial (< 0)",
+   "model": -10.92,
+   "expected": "medial (10/10 elbows)",
    "range": [
     null,
     0
    ],
    "unit": "mm, + lateral",
    "result": "PASS",
-   "note": "30 centre-line points"
+   "note": "10 centre-line points"
   },
   {
    "id": "pin_rh_sup",
-   "model": 1.86,
-   "expected": "lateral (> 0)",
+   "model": -1.188,
+   "expected": "lateral (10/10 elbows)",
    "range": [
     0,
     null
    ],
    "unit": "mm, + lateral",
-   "result": "PASS",
-   "note": "30 centre-line points"
+   "result": "FAIL",
+   "note": "10 centre-line points"
   },
   {
    "id": "pin_rhd_pro",
-   "model": 4.132,
-   "expected": "no value in abstract",
+   "model": 10.002,
+   "expected": "paper 8.4 +/- 2.0 mm = 0.14 +/- 0.04 TED (fluid, no capsule)",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "to nerve surface 2.1 mm (tube radius 2.0 mm); sagittal view 2.4 mm (nerve 3.8 mm lateral there)"
+   "note": "to nerve surface 8.1 mm (tube radius 1.9 mm); sagittal view 3.8 mm (nerve 11.0 mm medial there)"
   },
   {
    "id": "pin_rhd_neu",
-   "model": 4.092,
-   "expected": "no value in abstract",
+   "model": 6.57,
+   "expected": "paper 11.3 +/- 3.4 mm = 0.18 +/- 0.06 TED (fluid, no capsule)",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "to nerve surface 2.1 mm (tube radius 2.0 mm); sagittal view 0.3 mm (nerve 8.3 mm medial there)"
+   "note": "to nerve surface 4.7 mm (tube radius 1.9 mm); sagittal view 0.3 mm (nerve 8.3 mm medial there)"
   },
   {
    "id": "pin_rhd_sup",
-   "model": 3.104,
-   "expected": "no value in abstract",
+   "model": 4.971,
+   "expected": "paper 15.7 +/- 5.2 mm = 0.25 +/- 0.08 TED (fluid, no capsule)",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "to nerve surface 1.1 mm (tube radius 2.0 mm); sagittal view 2.1 mm (nerve 2.9 mm lateral there)"
+   "note": "to nerve surface 3.1 mm (tube radius 1.9 mm); sagittal view 3.9 mm (nerve 3.6 mm medial there)"
   },
   {
    "id": "pin_rhd_sup_neu",
-   "model": -0.987,
-   "expected": "> 0",
+   "model": -1.599,
+   "expected": "> 0 (paper +4.4 mm, P <= .01)",
    "range": [
     0,
     null
@@ -130,8 +130,20 @@
   },
   {
    "id": "pin_rhd_sup_pro",
-   "model": -1.028,
-   "expected": "> 0",
+   "model": -5.032,
+   "expected": "> 0 (paper +7.3 mm, P <= .001)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "pin_rhd_neu_pro",
+   "model": -3.432,
+   "expected": "> 0 (paper +2.9 mm, P <= .01)",
    "range": [
     0,
     null
@@ -543,9 +555,144 @@
    "note": "32 of 39 points still inside, 1 newly inside"
   },
   {
+   "id": "mil_cap_rad_90",
+   "model": 10.096,
+   "expected": "7.2 mm (5-10; 6 elbows, Table II)",
+   "range": [
+    5,
+    10
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": "5 mm grid starts: 10.1@+15 0.0@+11 0.8@+12 11.5@+13 11.0@+14; 1 mm slices: 0.0 at +11; level:mm +25:26.3 +20:22.9 +15:10.1 +10:15.3 +5:19.8 +0:25.2 -5:37.3 -10:69.9"
+  },
+  {
+   "id": "mil_cap_uln_90",
+   "model": 5.296,
+   "expected": "2.2 mm (0-6; 6 elbows, Table II)",
+   "range": [
+    0,
+    6
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "5 mm grid starts: 5.3@+0 5.2@+1 5.3@+2 5.4@+3 5.4@-1; 1 mm slices: 5.2 at +1; level:mm +25:29.9 +20:24.4 +15:19.0 +10:13.8 +5:6.2 +0:5.3 -5:6.5 -10:9.5 -15:15.2 -20:45.2"
+  },
+  {
+   "id": "mil_cap_med_90",
+   "model": 2.58,
+   "expected": "10.0 mm (6-13; 6 elbows, Table II)",
+   "range": [
+    6,
+    13
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": "5 mm grid starts: 2.1@+5 1.8@+6 2.6@+7 4.9@+8 7.2@+9; 1 mm slices: 1.8 at +6; level:mm +25:21.0 +20:16.3 +15:11.3 +10:7.9 +5:2.1"
+  },
+  {
+   "id": "mil_bone_rad_90",
+   "model": 11.247,
+   "expected": "10.5 mm (7-15; 6 elbows, Table I)",
+   "range": [
+    7,
+    15
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "at +17 mm; capsule-level slices every 5 mm, level:mm +25:25.1 +20:24.2 +15:12.7 +10:11.7 +5:3.6 +0:3.0 -5:6.1 -10:8.9"
+  },
+  {
+   "id": "mil_bone_uln_90",
+   "model": 9.892,
+   "expected": "5.2 mm (1-10; 6 elbows, Table I)",
+   "range": [
+    1,
+    10
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "at +21 mm; capsule-level slices every 5 mm, level:mm +25:13.1 +20:8.9 +15:4.5 +10:2.9 +5:2.9 +0:5.9 -5:17.2 -10:18.0 -15:20.4 -20:20.0"
+  },
+  {
+   "id": "mil_bone_med_90",
+   "model": 17.607,
+   "expected": "13.2 mm (9-18; 6 elbows, Table I)",
+   "range": [
+    9,
+    18
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "at +20 mm; capsule-level slices every 5 mm, level:mm +25:20.4 +20:17.6 +15:14.5 +10:11.6 +5:1.0"
+  },
+  {
+   "id": "mil_cap_med_rad",
+   "model": -7.515,
+   "expected": "> 0 (paper about 3 mm; no-saline means 10.0 - 7.2)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "mil_cap_rad_0",
+   "model": 0.579,
+   "expected": "3-4 mm (1 pair, Table II)",
+   "range": null,
+   "unit": "mm",
+   "result": "INFO",
+   "note": "5 mm grid starts: 0.6@-10 0.5@-9 1.3@-3 0.1@-17 0.6@-6; 1 mm slices: 0.1 at -17; level:mm +25:26.1 +20:22.4 +15:18.6 +10:13.8 +5:7.8 +0:2.6 -5:0.8 -10:0.6 -15:1.8 -20:10.6"
+  },
+  {
+   "id": "mil_cap_uln_0",
+   "model": 5.185,
+   "expected": "2-3 mm (1 pair, Table II)",
+   "range": null,
+   "unit": "mm",
+   "result": "INFO",
+   "note": "5 mm grid starts: 5.2@+0 5.2@+1 5.2@+2 5.3@+3 5.2@-1; 1 mm slices: 5.2 at +1; level:mm +25:30.1 +20:21.9 +15:16.5 +10:11.8 +5:6.1 +0:5.2 -5:6.7 -10:10.0 -15:15.5 -20:25.7"
+  },
+  {
+   "id": "mil_cap_med_0",
+   "model": 1.948,
+   "expected": "2-4 mm (1 pair, Table II)",
+   "range": null,
+   "unit": "mm",
+   "result": "INFO",
+   "note": "5 mm grid starts: 1.9@-5 1.9@-4 1.9@-3 2.1@-2 2.2@-6; 1 mm slices: 1.9 at -4; level:mm +25:20.7 +20:15.8 +15:12.2 +10:9.0 +5:5.3 +0:2.8 -5:1.9 -10:3.4 -15:4.4 -20:11.4"
+  },
+  {
+   "id": "mil_cap_rad_flex",
+   "model": 9.517,
+   "expected": "> 0 (paper: 7.2 mm at 90 deg vs 3-4 mm straight)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "mil_cap_med_flex",
+   "model": 0.633,
+   "expected": "> 0 (paper: 10.0 mm at 90 deg vs 2-4 mm straight)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": ""
+  },
+  {
    "id": "sections_90",
    "model": null,
-   "expected": "compare with Miller 1995 figures",
+   "expected": "compare with Miller 1995 Figs. 2-3 (numbers: mil_* rows)",
    "range": null,
    "unit": "-",
    "result": "OWNER",

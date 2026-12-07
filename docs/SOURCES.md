@@ -30,12 +30,13 @@ All checked in PubMed on 2026-12-07. **Open** = free full text (PubMed Central);
 ## Accuracy-check sources (Session 4, used in data/checks.json)
 Checked in PubMed on 2026-12-07. The PubMed Central web pages are blocked from the build machine, so only the
 Kamineni full text could be read (through the PubMed tool). Hackl and Calfee: full text read from the owner's
-PDFs (data/upload/, not committed) on 2026-12-07. Arrigoni and Miller: abstracts only.
+PDFs (data/upload/, not committed) on 2026-12-07. Arrigoni and Miller: full text from the owner's PDFs, 2026-12-07
+(follow-up 4; Miller is a scan: its OCR numbers were checked against the averages in its text).
 
 | Check | Source | Access | Needed from the full text |
 |---|---|---|---|
 | 1 PIN on the epicondyle-styloid line | Kamineni S et al. World J Orthop 2017;8(4):310-316. PMID 28473958, PMC5396015, doi 10.5312/wjo.v8.i4.310 | Full text read | elbow flexion used (not stated) |
-| 2 PIN vs radial head midline | Arrigoni P et al. J Shoulder Elbow Surg 2019;28(2):365-370. PMID 30392934, doi 10.1016/j.jse.2018.08.019 | Owner (PDF) | elbow flexion; PIN-radial head distances (mm) per rotation |
+| 2 PIN vs radial head midline | Arrigoni P et al. J Shoulder Elbow Surg 2019;28(2):365-370. PMID 30392934, doi 10.1016/j.jse.2018.08.019 | Full text read (owner PDF) | done: 90° flexion, forearm hanging, midline fixed in neutral, capsule removed + arthroscopic fluid; PIN-radial head 8.4 / 11.3 / 15.7 mm (pro / neutral / sup, n = 9), all pairs differ |
 | 3 Median/radial nerve at the joint | Hackl M et al. Clin Orthop Relat Res 2015;473(11):3627-3634. PMID 26152782, PMC4586229, doi 10.1007/s11999-015-4442-3 | Full text read (owner PDF) | done: axial view through the motion axis (%, M2, R2, widths), sagittal views (M3, R3), Table 1 mean ± SD; rotation has no effect |
 | 4 PIN crossing the radius (Thompson) | Calfee RP, Wilson JM, Wong AH. J Bone Joint Surg Am 2011;93(1):81-90. PMID 21209272, PMC3004093, doi 10.2106/JBJS.I.01242 | Full text read (owner PDF) | done: 90° flexion, fixed lateral view, radial length 23.9 cm, supinator exit 5.8 cm and length 3.7 cm, rotation shifts ± SD |
-| 5 Cross-sections at 90 deg | Miller CD, Jobe CM, Wright MH. J Shoulder Elbow Surg 1995;4(3):168-174. PMID 7552673, doi 10.1016/s1058-2746(05)80047-3 | Owner (PDF) | figures + nerve-bone distances without saline |
+| 5 Cross-sections at 90 deg | Miller CD, Jobe CM, Wright MH. J Shoulder Elbow Surg 1995;4(3):168-174. PMID 7552673, doi 10.1016/s1058-2746(05)80047-3 | Full text read (owner PDF) | done: slices perpendicular to the humerus; Table I (nerve-bone, nerve-capsule) and Table II (narrowest nerve-capsule) per elbow, left elbows = no saline; rotation not varied |

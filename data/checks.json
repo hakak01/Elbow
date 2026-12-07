@@ -14,10 +14,10 @@
  },
  "sources": {
   "wjo2017": "Kamineni S et al. Posterior interosseous nerve localization within the proximal forearm - a patient normalized parameter. World J Orthop 2017;8(4):310-316. PMID 28473958, PMC5396015, doi 10.5312/wjo.v8.i4.310. 63 arms (35 embalmed cadavers). FULL TEXT read (open).",
-  "arrigoni2019": "Arrigoni P et al. The posterior interosseous nerve crosses the radial head midline and increases its distance from bony structures with supination of the forearm. J Shoulder Elbow Surg 2019;28(2):365-370. PMID 30392934, doi 10.1016/j.jse.2018.08.019. 10 fresh-frozen elbows, arthroscopic view. ABSTRACT only (paywalled).",
+  "arrigoni2019": "Arrigoni P, Cucchi D, Menon A, et al. The posterior interosseous nerve crosses the radial head midline and increases its distance from bony structures with supination of the forearm. J Shoulder Elbow Surg 2019;28(2):365-370. PMID 30392934, doi 10.1016/j.jse.2018.08.019. FULL TEXT (owner PDF, data/upload/arrigoni2019.pdf). 10 fresh-frozen elbows (age 77.9 +/- 7.4), lateral decubitus, elbow 90 deg, forearm hanging free; arthroscopy with ANTERIOR CAPSULECTOMY, then: probe from the midlateral portal marks the anterior-posterior axis of the radial head in NEUTRAL and is held fixed; PIN medial of it in full pronation, lateral in full supination in 10/10. Calliper from the midlateral portal: shortest distance PIN to the most anterior part of the radial head, n = 9 (1 outlier removed): pronation 8.4 +/- 2.0 mm (0.14 +/- 0.04 TED), neutral 11.3 +/- 3.4 (0.18 +/- 0.06), supination 15.7 +/- 5.2 (0.25 +/- 0.08); all pairs differ (Tukey: sup-pro P <= .001, sup-neu P <= .01, neu-pro P <= .01). Median TED 65 mm (IQR 58.5-68.0).",
   "hackl2015": "Hackl M et al. Elbow positioning and joint insufflation substantially influence median and radial nerve locations. Clin Orthop Relat Res 2015;473(11):3627-3634. PMID 26152782, PMC4586229, doi 10.1007/s11999-015-4442-3. 11 fresh-frozen elbows, radiopaque thread on the nerves, 3D scans. FULL TEXT read (owner's PDF in data/upload/). Thread (0.3 mm) sutured onto each nerve every 2 cm; 3-D x-ray scans in pronation, neutral and supination at extension and 90 deg (+ insufflation, not used). Axial view through the motion axis of the distal humerus (M1, M2, R1, R2, widths, %); sagittal views through the coronoid tip (M3, along the ulnar axis) and the radial head centre (R3). Table 1 = mean +/- SD.",
   "calfee2011": "Calfee RP, Wilson JM, Wong AH. Variations in the anatomic relations of the posterior interosseous nerve associated with proximal forearm trauma. J Bone Joint Surg Am 2011;93(1):81-90. PMID 21209272, PMC3004093, doi 10.2106/JBJS.I.01242. 20 unembalmed arms, Thompson approach. FULL TEXT read (owner's PDF in data/upload/). Elbow at 90 deg throughout; radius long axis drawn from a K-wire in the capitellum to the radial styloid (supination), Lister's tubercle (neutral) or ulnar head (pronation), always seen from the lateral side; distance from the radiocapitellar joint to the proximal margin of the PIN where it crosses that axis. Mean radial length 23.9 +/- 1.9 cm.",
-  "miller1995": "Miller CD, Jobe CM, Wright MH. Neuroanatomy in elbow arthroscopy. J Shoulder Elbow Surg 1995;4(3):168-174. PMID 7552673, doi 10.1016/s1058-2746(05)80047-3. 6 pairs of elbows frozen at 90 deg (1 pair in extension), 5 mm sections; one elbow of each pair filled with saline. Abstract: with insufflation in flexion, nerve-to-bone 12 mm (median), 6 mm (radial); capsule-to-nerve as narrow as 6 mm. Values without saline not in the abstract. ABSTRACT only.",
+  "miller1995": "Miller CD, Jobe CM, Wright MH. Neuroanatomy in elbow arthroscopy. J Shoulder Elbow Surg 1995;4(3):168-174. PMID 7552673, doi 10.1016/s1058-2746(05)80047-3. FULL TEXT (owner PDF, scanned, data/upload/miller1995.pdf). 7 pairs of fresh-frozen elbows; RIGHT elbow of each pair injected with 20 ml saline; 6 pairs refrozen at 90 deg, 1 pair in extension; planed every 5 mm perpendicular to the humeral long axis; in-plane distance from median, radial, ulnar nerve to the closest bone and capsule (Fig. 4: >= true shortest distance). Rotation not varied. LEFT (no saline) elbows at 90 deg, Table I (level where saline moved the nerve most) bone: radial 12,10,15,9,10,7; ulnar 1,10,3,2,9,6; median 12,18,15,15,10,9 mm; capsule: radial 7,8,12,9,8,6; ulnar 8,0,1,2,5,11; median 11,16,16,13,9,6. Table II (narrowest nerve-capsule on any section) left: radial 5,5,10,9,8,6; ulnar 4,0,1,1,1,6; median 6,13,13,13,9,6; extension right/left: radial 3/4, ulnar 2/3, median 2/4. OCR numbers checked against the text averages (7.75 / 1.75 / 11 mm narrowest in flexion). Text: radial nerve ~3 mm closer to bone and capsule than median; extension brings nerves to bone (median 5 vs 13 mm). Paper inconsistency: text says saline added 6 mm (radial) and 1 mm (ulnar) to nerve-bone distance, Table I pairs give 11.0 and 3.7 mm (median 11.3, text 12).",
   "spec": "SPEC.md (owner), accuracy check 3, citing Hackl 2015; the Hackl abstract gives no rotation result."
  },
  "checks": [
@@ -120,16 +120,16 @@
     90,
     "pronation"
    ],
-   "expected": "medial (< 0)",
+   "expected": "medial (10/10 elbows)",
    "range": [
     null,
     0
    ],
    "unit": "mm, + lateral",
    "source": "arrigoni2019",
-   "nerve": "radial",
-   "how": "mean mediolateral offset (along the flexion axis) of radial nerve + deep branch centre-line points level with the radial head, from the radial head midline",
-   "assumption": "elbow flexion not stated in the abstract: 90 deg used (arthroscopy position)."
+   "nerve": "PIN",
+   "how": "mean mediolateral offset (along the flexion axis) of PIN (deep branch) centre-line points level with the radial head, from the radial head midline (rotation axis). Until follow-up 4 the radial nerve trunk was averaged in (trunk does not turn: +3.4 mm in every rotation).",
+   "assumption": "Full text: elbow 90 deg, forearm hanging free; midline = anterior-posterior axis of the radial head marked in neutral by a probe held fixed in space (model: rotation axis, fixed). Paper: capsule removed, joint under arthroscopic fluid; model: dry, capsule intact."
   },
   {
    "id": "pin_rh_sup",
@@ -139,15 +139,16 @@
     90,
     "supination"
    ],
-   "expected": "lateral (> 0)",
+   "expected": "lateral (10/10 elbows)",
    "range": [
     0,
     null
    ],
    "unit": "mm, + lateral",
    "source": "arrigoni2019",
-   "nerve": "radial",
-   "assumption": "elbow flexion not stated in the abstract: 90 deg used (arthroscopy position)."
+   "nerve": "PIN",
+   "assumption": "Full text: elbow 90 deg, forearm hanging free; midline = anterior-posterior axis of the radial head marked in neutral by a probe held fixed in space (model: rotation axis, fixed). Paper: capsule removed, joint under arthroscopic fluid; model: dry, capsule intact.",
+   "how": "mean mediolateral offset (along the flexion axis) of PIN (deep branch) centre-line points level with the radial head, from the radial head midline (rotation axis). Until follow-up 4 the radial nerve trunk was averaged in (trunk does not turn: +3.4 mm in every rotation)."
   },
   {
    "id": "pin_rhd_pro",
@@ -157,14 +158,14 @@
     90,
     "pronation"
    ],
-   "expected": "no value in abstract",
+   "expected": "paper 8.4 +/- 2.0 mm = 0.14 +/- 0.04 TED (fluid, no capsule)",
    "range": null,
    "unit": "mm",
    "source": "arrigoni2019",
-   "nerve": "radial",
+   "nerve": "PIN",
    "target": "radial_head_anterior",
-   "how": "shortest distance from the nerve centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose",
-   "assumption": "elbow flexion not stated in the abstract: 90 deg used (arthroscopy position)."
+   "how": "shortest distance from the PIN (deep branch) centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose. Until follow-up 4 the radial nerve trunk was included: 4.1 / 4.1 / 3.1 mm, all from the trunk end.",
+   "assumption": "Paper: capsule removed and joint under arthroscopic fluid, calliper to the nerve; median TED 65 mm (model 64.7, so mm compare directly). Model: dry, capsule intact. Miller 1995 Table I: saline moves the radial nerve 6-18 mm off the bone at 90 deg, so these absolute values are NOT targets for the dry model: INFO (follow-up 4 choice, owner to confirm). Only the order (rows below) is PASS/FAIL."
   },
   {
    "id": "pin_rhd_neu",
@@ -174,14 +175,14 @@
     90,
     "neutral"
    ],
-   "expected": "no value in abstract",
+   "expected": "paper 11.3 +/- 3.4 mm = 0.18 +/- 0.06 TED (fluid, no capsule)",
    "range": null,
    "unit": "mm",
    "source": "arrigoni2019",
-   "nerve": "radial",
+   "nerve": "PIN",
    "target": "radial_head_anterior",
-   "how": "shortest distance from the nerve centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose",
-   "assumption": "elbow flexion not stated in the abstract: 90 deg used (arthroscopy position)."
+   "how": "shortest distance from the PIN (deep branch) centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose. Until follow-up 4 the radial nerve trunk was included: 4.1 / 4.1 / 3.1 mm, all from the trunk end.",
+   "assumption": "Paper: capsule removed and joint under arthroscopic fluid, calliper to the nerve; median TED 65 mm (model 64.7, so mm compare directly). Model: dry, capsule intact. Miller 1995 Table I: saline moves the radial nerve 6-18 mm off the bone at 90 deg, so these absolute values are NOT targets for the dry model: INFO (follow-up 4 choice, owner to confirm). Only the order (rows below) is PASS/FAIL."
   },
   {
    "id": "pin_rhd_sup",
@@ -191,21 +192,21 @@
     90,
     "supination"
    ],
-   "expected": "no value in abstract",
+   "expected": "paper 15.7 +/- 5.2 mm = 0.25 +/- 0.08 TED (fluid, no capsule)",
    "range": null,
    "unit": "mm",
    "source": "arrigoni2019",
-   "nerve": "radial",
+   "nerve": "PIN",
    "target": "radial_head_anterior",
-   "how": "shortest distance from the nerve centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose",
-   "assumption": "elbow flexion not stated in the abstract: 90 deg used (arthroscopy position)."
+   "how": "shortest distance from the PIN (deep branch) centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose. Until follow-up 4 the radial nerve trunk was included: 4.1 / 4.1 / 3.1 mm, all from the trunk end.",
+   "assumption": "Paper: capsule removed and joint under arthroscopic fluid, calliper to the nerve; median TED 65 mm (model 64.7, so mm compare directly). Model: dry, capsule intact. Miller 1995 Table I: saline moves the radial nerve 6-18 mm off the bone at 90 deg, so these absolute values are NOT targets for the dry model: INFO (follow-up 4 choice, owner to confirm). Only the order (rows below) is PASS/FAIL."
   },
   {
    "id": "pin_rhd_sup_neu",
    "label": "PIN farther from radial head: sup > neutral",
    "measure": "diff",
    "pose": null,
-   "expected": "> 0",
+   "expected": "> 0 (paper +4.4 mm, P <= .01)",
    "range": [
     0,
     null
@@ -222,7 +223,7 @@
    "label": "PIN farther from radial head: sup > pronation",
    "measure": "diff",
    "pose": null,
-   "expected": "> 0",
+   "expected": "> 0 (paper +7.3 mm, P <= .001)",
    "range": [
     0,
     null
@@ -231,6 +232,23 @@
    "source": "arrigoni2019",
    "of": [
     "pin_rhd_sup",
+    "pin_rhd_pro"
+   ]
+  },
+  {
+   "id": "pin_rhd_neu_pro",
+   "label": "PIN farther from radial head: neutral > pronation",
+   "measure": "diff",
+   "pose": null,
+   "expected": "> 0 (paper +2.9 mm, P <= .01)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "source": "arrigoni2019",
+   "of": [
+    "pin_rhd_neu",
     "pin_rhd_pro"
    ]
   },
@@ -865,6 +883,219 @@
    "how": "share of the PIN points inside the supinator at 90 deg neutral that are still inside in this rotation (paper, Discussion: \"the actual position of the PIN within the supinator has remained constant\"). 0.8 limit = Session 4 choice."
   },
   {
+   "id": "mil_cap_rad_90",
+   "label": "Radial nerve to capsule, narrowest slice",
+   "measure": "miller_capsule",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": "7.2 mm (5-10; 6 elbows, Table II)",
+   "range": [
+    5,
+    10
+   ],
+   "unit": "mm",
+   "source": "miller1995",
+   "nerve": "radial",
+   "how": "tools/check_miller.py: narrowest in-plane distance from the nerve outline to the capsule outline over all slices",
+   "assumption": "Forearm rotation not stated (paper did not vary it): neutral used. Paper values = the 6 LEFT elbows (no saline) at 90 deg; pass range = their min-max. In-plane distances (5 mm slices perpendicular to the humeral shaft, from the flexion-axis centre) can only be >= the 3-D distance (paper Fig. 4)."
+  },
+  {
+   "id": "mil_cap_uln_90",
+   "label": "Ulnar nerve to capsule, narrowest slice",
+   "measure": "miller_capsule",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": "2.2 mm (0-6; 6 elbows, Table II)",
+   "range": [
+    0,
+    6
+   ],
+   "unit": "mm",
+   "source": "miller1995",
+   "nerve": "ulnar",
+   "how": "tools/check_miller.py: narrowest in-plane distance from the nerve outline to the capsule outline over all slices",
+   "assumption": "Forearm rotation not stated (paper did not vary it): neutral used. Paper values = the 6 LEFT elbows (no saline) at 90 deg; pass range = their min-max. In-plane distances (5 mm slices perpendicular to the humeral shaft, from the flexion-axis centre) can only be >= the 3-D distance (paper Fig. 4)."
+  },
+  {
+   "id": "mil_cap_med_90",
+   "label": "Median nerve to capsule, narrowest slice",
+   "measure": "miller_capsule",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": "10.0 mm (6-13; 6 elbows, Table II)",
+   "range": [
+    6,
+    13
+   ],
+   "unit": "mm",
+   "source": "miller1995",
+   "nerve": "median",
+   "how": "tools/check_miller.py: narrowest in-plane distance from the nerve outline to the capsule outline over all slices",
+   "assumption": "Forearm rotation not stated (paper did not vary it): neutral used. Paper values = the 6 LEFT elbows (no saline) at 90 deg; pass range = their min-max. In-plane distances (5 mm slices perpendicular to the humeral shaft, from the flexion-axis centre) can only be >= the 3-D distance (paper Fig. 4)."
+  },
+  {
+   "id": "mil_bone_rad_90",
+   "label": "Radial nerve to bone at the paper level",
+   "measure": "miller_bone",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": "10.5 mm (7-15; 6 elbows, Table I)",
+   "range": [
+    7,
+    15
+   ],
+   "unit": "mm",
+   "source": "miller1995",
+   "nerve": "radial",
+   "how": "tools/check_miller.py: in-plane nerve-to-bone distance (humerus, ulna, radius). The paper's level (where saline moved the nerve most) is not given in mm: PASS if any slice that also cuts the capsule lies in the paper range; the value shown is the slice closest to it (all slices in the note).",
+   "assumption": "Forearm rotation not stated (paper did not vary it): neutral used. Paper values = the 6 LEFT elbows (no saline) at 90 deg; pass range = their min-max. In-plane distances (5 mm slices perpendicular to the humeral shaft, from the flexion-axis centre) can only be >= the 3-D distance (paper Fig. 4)."
+  },
+  {
+   "id": "mil_bone_uln_90",
+   "label": "Ulnar nerve to bone at the paper level",
+   "measure": "miller_bone",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": "5.2 mm (1-10; 6 elbows, Table I)",
+   "range": [
+    1,
+    10
+   ],
+   "unit": "mm",
+   "source": "miller1995",
+   "nerve": "ulnar",
+   "how": "tools/check_miller.py: in-plane nerve-to-bone distance (humerus, ulna, radius). The paper's level (where saline moved the nerve most) is not given in mm: PASS if any slice that also cuts the capsule lies in the paper range; the value shown is the slice closest to it (all slices in the note).",
+   "assumption": "Forearm rotation not stated (paper did not vary it): neutral used. Paper values = the 6 LEFT elbows (no saline) at 90 deg; pass range = their min-max. In-plane distances (5 mm slices perpendicular to the humeral shaft, from the flexion-axis centre) can only be >= the 3-D distance (paper Fig. 4)."
+  },
+  {
+   "id": "mil_bone_med_90",
+   "label": "Median nerve to bone at the paper level",
+   "measure": "miller_bone",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": "13.2 mm (9-18; 6 elbows, Table I)",
+   "range": [
+    9,
+    18
+   ],
+   "unit": "mm",
+   "source": "miller1995",
+   "nerve": "median",
+   "how": "tools/check_miller.py: in-plane nerve-to-bone distance (humerus, ulna, radius). The paper's level (where saline moved the nerve most) is not given in mm: PASS if any slice that also cuts the capsule lies in the paper range; the value shown is the slice closest to it (all slices in the note).",
+   "assumption": "Forearm rotation not stated (paper did not vary it): neutral used. Paper values = the 6 LEFT elbows (no saline) at 90 deg; pass range = their min-max. In-plane distances (5 mm slices perpendicular to the humeral shaft, from the flexion-axis centre) can only be >= the 3-D distance (paper Fig. 4)."
+  },
+  {
+   "id": "mil_cap_med_rad",
+   "label": "Radial nerve closer to capsule than median",
+   "measure": "diff",
+   "pose": null,
+   "expected": "> 0 (paper about 3 mm; no-saline means 10.0 - 7.2)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "source": "miller1995",
+   "of": [
+    "mil_cap_med_90",
+    "mil_cap_rad_90"
+   ]
+  },
+  {
+   "id": "mil_cap_rad_0",
+   "label": "Radial nerve to capsule, extension (info)",
+   "measure": "miller_capsule",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": "3-4 mm (1 pair, Table II)",
+   "range": null,
+   "unit": "mm",
+   "source": "miller1995",
+   "nerve": "radial",
+   "how": "tools/check_miller.py: narrowest in-plane distance from the nerve outline to the capsule outline over all slices",
+   "assumption": "Only 1 pair in extension (saline made no difference in extension): INFO."
+  },
+  {
+   "id": "mil_cap_uln_0",
+   "label": "Ulnar nerve to capsule, extension (info)",
+   "measure": "miller_capsule",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": "2-3 mm (1 pair, Table II)",
+   "range": null,
+   "unit": "mm",
+   "source": "miller1995",
+   "nerve": "ulnar",
+   "how": "tools/check_miller.py: narrowest in-plane distance from the nerve outline to the capsule outline over all slices",
+   "assumption": "Only 1 pair in extension (saline made no difference in extension): INFO."
+  },
+  {
+   "id": "mil_cap_med_0",
+   "label": "Median nerve to capsule, extension (info)",
+   "measure": "miller_capsule",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": "2-4 mm (1 pair, Table II)",
+   "range": null,
+   "unit": "mm",
+   "source": "miller1995",
+   "nerve": "median",
+   "how": "tools/check_miller.py: narrowest in-plane distance from the nerve outline to the capsule outline over all slices",
+   "assumption": "Only 1 pair in extension (saline made no difference in extension): INFO."
+  },
+  {
+   "id": "mil_cap_rad_flex",
+   "label": "Radial nerve farther from capsule at 90 deg than straight",
+   "measure": "diff",
+   "pose": null,
+   "expected": "> 0 (paper: 7.2 mm at 90 deg vs 3-4 mm straight)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "source": "miller1995",
+   "of": [
+    "mil_cap_rad_90",
+    "mil_cap_rad_0"
+   ]
+  },
+  {
+   "id": "mil_cap_med_flex",
+   "label": "Median nerve farther from capsule at 90 deg than straight",
+   "measure": "diff",
+   "pose": null,
+   "expected": "> 0 (paper: 10.0 mm at 90 deg vs 2-4 mm straight)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "source": "miller1995",
+   "of": [
+    "mil_cap_med_90",
+    "mil_cap_med_0"
+   ]
+  },
+  {
    "id": "sections_90",
    "label": "Cross-sections at 90 deg (look)",
    "measure": "qualitative",
@@ -872,7 +1103,7 @@
     90,
     "neutral"
    ],
-   "expected": "compare with Miller 1995 figures",
+   "expected": "compare with Miller 1995 Figs. 2-3 (numbers: mil_* rows)",
    "range": null,
    "unit": "-",
    "source": "miller1995",

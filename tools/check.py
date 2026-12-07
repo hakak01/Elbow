@@ -7,6 +7,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_geom import Model, ROOT, Cyl, crossings, seg_dist, slice_mesh, ROT, NERVES, perp
 from check_pin import PIN_MEASURES
+from check_miller import MILLER_MEASURES
 from rgeom import MM, xf
 
 def radial_head_anterior(M, Ms):
@@ -91,12 +92,12 @@ def rotation_shift(M, Ms, c):
 
 
 MEASURES = dict(nerve_point=nerve_point, ml_percent=ml_percent, axial_ant=axial_ant, articular_width=articular_width,
-                rotation_shift=rotation_shift, **PIN_MEASURES)
+                rotation_shift=rotation_shift, **PIN_MEASURES, **MILLER_MEASURES)
 
 
 def main():
     spec = json.load(open(os.path.join(ROOT, 'data/checks.json')))
-    M = Model(groups=('nerves', 'muscles'))
+    M = Model(groups=('nerves', 'muscles', 'ligaments'))
     sc = {k: (M.info['transepicondylar_mm'] / v['value'] if k == 'ted' else
               (M.info['radial_length_head_to_styloid_mm'] / v['value'] if v.get('value') else 1.0))
           for k, v in spec['scales'].items()}

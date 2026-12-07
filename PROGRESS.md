@@ -1,5 +1,22 @@
 # PROGRESS (updated 2026-12-07, Session 4 + follow-ups done)
 
+## Session 4 follow-up 4 (owner PDFs: Arrigoni 2019, Miller 1995 → data/upload/, not committed; rig unchanged)
+- Checks now 60 rows: 30 PASS, 21 FAIL, 8 INFO, 1 OWNER (was 25 / 16 / 5 / 1). New tools/check_miller.py.
+- Arrigoni (full text): 90 deg, forearm hanging, ANTERIOR CAPSULE REMOVED + arthroscopic fluid, midline fixed in neutral;
+  PIN-anterior radial head 8.4 ± 2.0 / 11.3 ± 3.4 / 15.7 ± 5.2 mm (pro / neutral / sup, n = 9), all pairs differ.
+- Arrigoni rows now measure the PIN (deep branch) only. Before, the radial nerve TRUNK was averaged in: it does not turn
+  (+3.4 mm lateral always) and gave the old 4.1 / 4.1 / 3.1 mm. PIN alone: midline pro -10.9 PASS, sup -1.2 FAIL
+  (PIN moves 9.7 mm lateral pro→sup, but sits ~5 mm too medial, so it never crosses); distance 10.0 / 6.6 / 5.0 mm:
+  order reversed (gets CLOSER in supination) → 3 order rows FAIL. Absolute mm = INFO (fluid + no capsule in the paper).
+- Miller (full text, scan; OCR checked against its averages): slices perpendicular to the humerus, in-plane distances,
+  left elbows = no saline. Model: 1 mm slices, median of the 5 possible 5 mm grids. At 90 deg, neutral:
+  nerve-capsule ulnar 5.3 (0-6) PASS; median 2.6 (6-13) FAIL (1.0 mm from bone at +5 mm: corner cut, as Hackl 90 deg);
+  radial 10.1 (5-10) FAIL by 0.1 — but 2 of 5 grids give 0.0-0.8 mm: the nerve touches the capsule at +11/+12 mm,
+  in front of the radial head (all 6 paper elbows ≥ 5 mm). Radial closer than median FAIL. Nerve-bone rows PASS
+  (paper level unknown: PASS if some capsule-level slice is in range). Extension (1 pair, INFO): radial 0.6 (3-4),
+  median 1.9 (2-4), ulnar 5.2 (2-3). Flexion moves radial (+9.5) and median (+0.6 mm; paper ~7) off the capsule PASS.
+- Paper notes: Miller text says saline adds 6 mm (radial) / 1 mm (ulnar) to nerve-bone; its Table I gives 11 / 3.7.
+
 ## Session 4 follow-up 3 (owner: fix E yes, Hackl M3/R3 = 3-D distance, merge to main yes)
 - Fix E applied: tools/rig_weights.py PIN_RAMP H1 120 -> 400 mm (L0 0.3, H0 10 kept): PIN turns ~30% with the
   radius at the radial head, ~35% at 70 mm. Supinator NOT moved with it. Rerun: build_rig -> opensim_axes ->
@@ -76,11 +93,14 @@ C. Median nerve rest course ~5 mm closer to the coronoid in extension (Hackl); c
 D. Calfee: settle the view from the PDF; then re-route the deep branch in the supinator only with a source.
 
 ## Open questions for the owner
-4 (answered by the PDF: fixed lateral view at 90°.) 5 Calfee + Hackl received; still wanted: Arrigoni 2019
-  (PMID 30392934), Miller 1995 (PMID 7552673) -> data/upload/. 6 (answered: fix E applied.) 7 (answered: 3-D.)
+4 (answered by the PDF: fixed lateral view at 90°.) 5 (all 4 PDFs received.) 6 (answered: fix E applied.) 7 (3-D.)
+9 Arrigoni rows: OK to measure the PIN (deep branch) only, not trunk + branch? (done; turned pin_rh_sup to FAIL)
+10 Arrigoni absolute mm (fluid, capsule removed) as INFO only, order rows PASS/FAIL? Or should the VR also show
+  a distended (arthroscopy) state, with Arrigoni + Miller saline values as its targets?
+11 Add to fix B (corrective shapes at 90 deg): median ≥ 6 mm from capsule (Miller), PIN crosses the radial head
+  midline with rotation and moves AWAY in supination (Arrigoni), radial nerve not touching the capsule?
 8 PIN enters the supinator 14 mm below the RC joint in the atlas (Calfee implies ~21 mm): fix only with a source (TODO).
 
 ## Next
-- If the Arrigoni / Miller PDFs arrive: put their numbers into data/checks.json (pin_rhd_* now INFO; sections_90).
 - Ligament session (free papers only) incl. fix C (capsule + MCL near the coronoid, then median nerve), then
   Session 5 (VR viewer), then corrective shapes (incl. fix B).
