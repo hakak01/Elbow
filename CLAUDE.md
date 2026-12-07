@@ -1,0 +1,26 @@
+# CLAUDE.md — Right elbow VR (read this, PROGRESS.md and SPEC.md first)
+
+## Rules
+1. Never open or print .blend, .glb, .obj, .stl, .png, .zip or other binary/large files. Inspect them only with scripts that print 20 lines or fewer.
+2. Pipe long output through `tail -20`; use -q for pip/npm/git.
+3. Keep each code file under ~300 lines. Edit files; don't rewrite whole files.
+4. Don't re-read a file already read this session unless it changed. No screenshots unless asked.
+5. No frameworks, bundlers or test suites. Plain HTML + ES modules; three.js from a CDN via importmap.
+6. Raw downloads go in data/raw/ (git-ignored). Commit only code, data/*.json and final models/.
+7. Never guess anatomy: every built attachment point needs a source; if unsure write TODO and ask.
+8. Ask the owner before any big choice. Explain in short, simple English (owner is a surgeon, not a programmer).
+9. One session task, then stop. At the end: update PROGRESS.md (done / next / open questions), update this file if rules or layout changed, commit, push, tell the owner what to test and to type /clear.
+10. Reuse code from Han-vr (hand) and Shoul3er-vr (shoulder) when attached: tools/glbio.py, boneswap.py, zsel.py, build_assets.py; viewer js/.
+
+## Atlas facts (checked in Session 1)
+- data/raw/zblend/Z-Anatomy/Startup.blend (307 MB, from Z-Anatomy.zip, 87 MB). Load: `bpy.ops.wm.open_mainfile` (~50 s). Metres, +Z up, right side x < 0, right names end ".r".
+- Systems = collection prefix: 1 bones, 2 muscle attachments (".or" origin, ".er" insertion), 3 joints/ligaments, 4 muscles/fascia, 5 vessels (curves), 7 nerves (curves), 9 skin regions. ".j" objects are labels (0 triangles).
+- Selecting by box alone picks trunk/thigh parts; filter by hierarchy (chain) and names.
+- BodyParts3D mirror (more detailed bones): data/raw/bp3d, STL in mm. Clone with --filter=blob:none, check out single files. NEVER run `git ls-tree -l` on it.
+
+## File map
+- SPEC.md (full task), PROGRESS.md, CREDITS.md, INVENTORY.md (Session 1 report)
+- tools/zdump.py — bpy: every atlas object → data/raw/z_objects.tsv (box, triangles, crop triangles, edge mm)
+- tools/inventory.py — matches data/needed.json against the dump → INVENTORY.md + short summary
+- data/needed.json — Version 1 structure list with Z-Anatomy name patterns and findings
+- Planned: models/*.glb, data/structures.json, landmarks.json, checks.json, src/*.js, index.html

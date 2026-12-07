@@ -1,0 +1,200 @@
+{
+ "_about": "Version 1 structures (SPEC.md). match = regex on Z-Anatomy object names (right side '.r'). note = why an atlas object only partly covers the item. finding = what Session 1 measured.",
+ "bones": [
+  {
+   "name": "Distal humerus",
+   "match": "^Humerus\\.r$",
+   "finding": "BodyParts3D FMA23130 has 16268 tris, edge 2.0 mm"
+  },
+  {
+   "name": "Proximal radius",
+   "match": "^Radius\\.r$",
+   "finding": "BodyParts3D FMA23464 has 2804 tris, edge 3.6 mm"
+  },
+  {
+   "name": "Proximal ulna",
+   "match": "^Ulna\\.r$",
+   "finding": "BodyParts3D FMA23467 has 3592 tris, edge 3.2 mm"
+  }
+ ],
+ "ligaments": [
+  {
+   "name": "Joint capsule",
+   "match": "^Articular capsule of elbow joint\\.r$"
+  },
+  {
+   "name": "MCL anterior bundle",
+   "match": "^Ulnar collateral ligament\\.r$",
+   "note": "one object for all MCL bundles",
+   "finding": "152 tris in total"
+  },
+  {
+   "name": "MCL posterior bundle",
+   "match": "^Ulnar collateral ligament\\.r$",
+   "note": "one object for all MCL bundles"
+  },
+  {
+   "name": "MCL transverse bundle",
+   "match": "^Ulnar collateral ligament\\.r$",
+   "note": "one object for all MCL bundles"
+  },
+  {
+   "name": "Radial collateral ligament",
+   "match": "^Radial collateral ligament\\.r$"
+  },
+  {
+   "name": "Lateral ulnar collateral ligament (LUCL)",
+   "match": "lateral ulnar collateral",
+   "finding": "BodyParts3D has no elbow ligaments"
+  },
+  {
+   "name": "Annular ligament",
+   "match": "^Annular ligament of radius\\.r$"
+  },
+  {
+   "name": "Accessory lateral collateral ligament",
+   "match": "accessory (lateral )?collateral",
+   "finding": "BodyParts3D has no elbow ligaments"
+  }
+ ],
+ "muscles": [
+  {
+   "name": "Biceps brachii",
+   "match": "^(Long|Short) head of biceps brachii\\.r$"
+  },
+  {
+   "name": "Bicipital aponeurosis",
+   "match": "bicipital aponeurosis|lacertus",
+   "finding": "not inside the biceps mesh (distal tendon is a 23 mm band, no medial expansion); BodyParts3D has none"
+  },
+  {
+   "name": "Brachialis",
+   "match": "^Brachialis muscle\\.r$"
+  },
+  {
+   "name": "Triceps brachii",
+   "match": "^(Long|Lateral|Medial) head of triceps brachii\\.r$"
+  },
+  {
+   "name": "Anconeus",
+   "match": "^Anconeus muscle\\.r$"
+  },
+  {
+   "name": "Brachioradialis",
+   "match": "^Brachioradialis muscle\\.r$"
+  },
+  {
+   "name": "ECRL",
+   "match": "^Extensor carpi radialis longus\\.r$"
+  },
+  {
+   "name": "ECRB",
+   "match": "^Extensor carpi radialis brevis\\.r$"
+  },
+  {
+   "name": "EDC",
+   "match": "^Extensor digitorum\\.r$"
+  },
+  {
+   "name": "ECU",
+   "match": "^(Humeral|Ulnar) head of extensor carpi ulnaris\\.r$"
+  },
+  {
+   "name": "Supinator",
+   "match": "^Supinator\\.r$"
+  },
+  {
+   "name": "Pronator teres",
+   "match": "^(Superficial|Deep) head of pronator teres\\.r$"
+  },
+  {
+   "name": "FCR",
+   "match": "^Flexor carpi radialis\\.r$"
+  },
+  {
+   "name": "Palmaris longus",
+   "match": "^Palmaris longus muscle\\.r$"
+  },
+  {
+   "name": "FDS",
+   "match": "^(Humero-ulnar|Radial) head of flexor digitorum superficialis\\.r$"
+  },
+  {
+   "name": "FCU",
+   "match": "^(Humeral|Ulnar) head of flexor carpi ulnaris\\.r$"
+  },
+  {
+   "name": "FDP",
+   "match": "^Flexor digitorum profundus\\.r$"
+  }
+ ],
+ "nerves": [
+  {
+   "name": "Radial nerve",
+   "match": "^Radial nerve\\.r$"
+  },
+  {
+   "name": "PIN",
+   "match": "^(Deep branch of radial nerve|Posterior interosseous nerve of forearm)\\.r$"
+  },
+  {
+   "name": "Superficial radial nerve",
+   "match": "^Superficial branch of radial nerve\\.r$"
+  },
+  {
+   "name": "Median nerve",
+   "match": "^Median nerve\\.r$"
+  },
+  {
+   "name": "AIN",
+   "match": "^Anterior interosseous nerve of forearm\\.r$"
+  },
+  {
+   "name": "Ulnar nerve",
+   "match": "^Ulnar nerve\\.r$"
+  },
+  {
+   "name": "Lateral antebrachial cutaneous n.",
+   "match": "^Lateral antebrachial cutaneous nerve\\.r$"
+  },
+  {
+   "name": "Medial antebrachial cutaneous n.",
+   "match": "^(Anterior branch of |Posterior branch of )?medial antebrachial cutaneous nerve\\.r$"
+  },
+  {
+   "name": "Posterior antebrachial cutaneous n.",
+   "match": "^Posterior antebrachial cutaneous nerve\\.r$"
+  }
+ ],
+ "vessels": [
+  {
+   "name": "Brachial artery",
+   "match": "^Brachial artery\\.r$"
+  },
+  {
+   "name": "Radial artery",
+   "match": "^Radial artery\\.r$"
+  },
+  {
+   "name": "Ulnar artery",
+   "match": "^Ulnar artery\\.r$"
+  },
+  {
+   "name": "Radial recurrent artery (leash of Henry)",
+   "match": "radial recurrent",
+   "finding": "not in the atlas under any name"
+  },
+  {
+   "name": "Cephalic vein",
+   "match": "^Cephalic vein\\.r$"
+  },
+  {
+   "name": "Basilic vein",
+   "match": "^Basilic vein\\.r$"
+  },
+  {
+   "name": "Median cubital vein",
+   "match": "^Median cubital vein\\.r$"
+  }
+ ]
+}
