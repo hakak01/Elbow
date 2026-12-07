@@ -32,7 +32,12 @@
   data/raw/landmarks_atlas.json (Session 2 landmarks, read by build_rig.py on reruns)
 - tools/opensim_axes.py — Holzbaur 2005 axis check (data/raw/opensim/: Arm26 + MyoArm downloads) → rig.json opensim_check
 - tools/check_rig.py — poses the rig, bone/tissue collision table → data/raw/check_rig.txt + rig.json collision_check
+- tools/check.py — Session 4 accuracy checks (~1 s, after build_rig.py): data/checks.json (definitions, pass ranges,
+  sources) → PASS/FAIL table, data/check_results.json, data/raw/check_report.txt. Geometry: tools/check_geom.py
+  (posed landmarks, nerve centre lines by Laplacian shrink of the tubes, Cyl = angle around the forearm axis).
+  'PIN' = Z-Anatomy 'Deep branch of radial nerve' (its 'Posterior interosseous nerve' object runs deeper, from 27 mm).
+- tools/sections.py — check 5: 5 mm slices at 90° flexion → data/raw/sections_90.svg + .txt (nerve-bone distances)
 - data/needed.json (SPEC list + name patterns), landmarks.json, structures.json (moves_with = mean skin weights), rig.json
 - Frames: atlas = metres, +z up, +y posterior; model/glTF = (atlas x, z, -y): +y up, +z anterior; right arm lateral = -x
 - Rig angles: flexion + = flexion (0 = straight); rotation + = supination, 0 = thumb up at 90° (radial styloid method)
-- data/upload/ = owner's PDFs (git-ignored, never commit). Planned: data/checks.json, src/*.js, index.html
+- data/upload/ = owner's PDFs (git-ignored, never commit). Planned: src/*.js, index.html

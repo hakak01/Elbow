@@ -1,0 +1,659 @@
+{
+ "_about": "Session 4 accuracy checks (SPEC \"Accuracy checks\"). Run: python3 -I tools/check.py -> table, data/check_results.json. Poses: [flexion deg, rotation]; rotation names = full range of the rig (pronation -80, neutral 0, supination 85, owner Session 3). range = pass range [low, high] (null = open); range null = information only. Pass range of a \"diff\" row = the paper 95% CI of the mean change, where given. measure \"diff\" = value of the first id minus the second. scale: model distances are divided by (model size / reference size) before comparing.",
+ "scales": {
+  "ted": {
+   "value": 63.59,
+   "unit": "mm",
+   "source": "wjo2017: mean transepicondylar distance of 63 cadaver elbows (used because Hackl 2015 gives no size in the abstract)"
+  },
+  "radial_length": {
+   "value": null,
+   "unit": "mm",
+   "source": "TODO calfee2011 mean radial length (full text). Model: radial head centre to styloid 236.2 mm."
+  }
+ },
+ "sources": {
+  "wjo2017": "Kamineni S et al. Posterior interosseous nerve localization within the proximal forearm - a patient normalized parameter. World J Orthop 2017;8(4):310-316. PMID 28473958, PMC5396015, doi 10.5312/wjo.v8.i4.310. 63 arms (35 embalmed cadavers). FULL TEXT read (open).",
+  "arrigoni2019": "Arrigoni P et al. The posterior interosseous nerve crosses the radial head midline and increases its distance from bony structures with supination of the forearm. J Shoulder Elbow Surg 2019;28(2):365-370. PMID 30392934, doi 10.1016/j.jse.2018.08.019. 10 fresh-frozen elbows, arthroscopic view. ABSTRACT only (paywalled).",
+  "hackl2015": "Hackl M et al. Elbow positioning and joint insufflation substantially influence median and radial nerve locations. Clin Orthop Relat Res 2015;473(11):3627-3634. PMID 26152782, PMC4586229, doi 10.1007/s11999-015-4442-3. 11 fresh-frozen elbows, radiopaque thread on the nerves, 3D scans. ABSTRACT only (PMC full text not reachable from the build machine).",
+  "calfee2011": "Calfee RP, Wilson JM, Wong AH. Variations in the anatomic relations of the posterior interosseous nerve associated with proximal forearm trauma. J Bone Joint Surg Am 2011;93(1):81-90. PMID 21209272, PMC3004093, doi 10.2106/JBJS.I.01242. 20 unembalmed arms, Thompson approach. ABSTRACT only.",
+  "miller1995": "Miller CD, Jobe CM, Wright MH. Neuroanatomy in elbow arthroscopy. J Shoulder Elbow Surg 1995;4(3):168-174. PMID 7552673, doi 10.1016/s1058-2746(05)80047-3. 6 pairs of elbows frozen at 90 deg (1 pair in extension), 5 mm sections; one elbow of each pair filled with saline. Abstract: with insufflation in flexion, nerve-to-bone 12 mm (median), 6 mm (radial); capsule-to-nerve as narrow as 6 mm. Values without saline not in the abstract. ABSTRACT only.",
+  "spec": "SPEC.md (owner), accuracy check 3, citing Hackl 2015; the Hackl abstract gives no rotation result."
+ },
+ "checks": [
+  {
+   "id": "pin_epi_pro",
+   "label": "PIN on epicondyle-styloid line",
+   "measure": "epistyloid",
+   "pose": [
+    0,
+    "pronation"
+   ],
+   "expected": 1.0,
+   "range": [
+    0.7,
+    1.3
+   ],
+   "unit": "x TED",
+   "source": "wjo2017",
+   "nerve": "PIN",
+   "how": "length of a taut string on the muscle surface from the lateral epicondyle to the point above the PIN, / transepicondylar distance. The string winds evenly around the forearm rotation axis from epicondyle to radial styloid over the radial side (not over the ulna). PIN = deep branch centre line. Pass range = paper 95% range",
+   "assumption": "elbow flexion not stated in the paper: extension used (cadavers supine). Paper: string over the muscles following the forearm contour (skin removed)."
+  },
+  {
+   "id": "pin_epi_neu",
+   "label": "PIN on epicondyle-styloid line",
+   "measure": "epistyloid",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 0.84,
+   "range": [
+    0.5,
+    1.1
+   ],
+   "unit": "x TED",
+   "source": "wjo2017",
+   "nerve": "PIN",
+   "how": "length of a taut string on the muscle surface from the lateral epicondyle to the point above the PIN, / transepicondylar distance. The string winds evenly around the forearm rotation axis from epicondyle to radial styloid over the radial side (not over the ulna). PIN = deep branch centre line. Pass range = paper 95% range",
+   "assumption": "elbow flexion not stated in the paper: extension used (cadavers supine). Paper: string over the muscles following the forearm contour (skin removed)."
+  },
+  {
+   "id": "pin_epi_sup",
+   "label": "PIN on epicondyle-styloid line",
+   "measure": "epistyloid",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 0.72,
+   "range": [
+    0.5,
+    0.9
+   ],
+   "unit": "x TED",
+   "source": "wjo2017",
+   "nerve": "PIN",
+   "how": "length of a taut string on the muscle surface from the lateral epicondyle to the point above the PIN, / transepicondylar distance. The string winds evenly around the forearm rotation axis from epicondyle to radial styloid over the radial side (not over the ulna). PIN = deep branch centre line. Pass range = paper 95% range",
+   "assumption": "elbow flexion not stated in the paper: extension used (cadavers supine). Paper: string over the muscles following the forearm contour (skin removed)."
+  },
+  {
+   "id": "pin_epi_order1",
+   "label": "PIN more distal in pronation than neutral",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+0.16 (63.0 vs 53.5 mm)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "x TED",
+   "source": "wjo2017",
+   "of": [
+    "pin_epi_pro",
+    "pin_epi_neu"
+   ]
+  },
+  {
+   "id": "pin_epi_order2",
+   "label": "PIN more distal in neutral than supination",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+0.12 (53.5 vs 45.7 mm)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "x TED",
+   "source": "wjo2017",
+   "of": [
+    "pin_epi_neu",
+    "pin_epi_sup"
+   ]
+  },
+  {
+   "id": "pin_rh_pro",
+   "label": "PIN vs radial head midline, pronation",
+   "measure": "rh_midline",
+   "pose": [
+    90,
+    "pronation"
+   ],
+   "expected": "medial (< 0)",
+   "range": [
+    null,
+    0
+   ],
+   "unit": "mm, + lateral",
+   "source": "arrigoni2019",
+   "nerve": "radial",
+   "how": "mean mediolateral offset (along the flexion axis) of radial nerve + deep branch centre-line points level with the radial head, from the radial head midline",
+   "assumption": "elbow flexion not stated in the abstract: 90 deg used (arthroscopy position)."
+  },
+  {
+   "id": "pin_rh_sup",
+   "label": "PIN vs radial head midline, supination",
+   "measure": "rh_midline",
+   "pose": [
+    90,
+    "supination"
+   ],
+   "expected": "lateral (> 0)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm, + lateral",
+   "source": "arrigoni2019",
+   "nerve": "radial",
+   "assumption": "elbow flexion not stated in the abstract: 90 deg used (arthroscopy position)."
+  },
+  {
+   "id": "pin_rhd_pro",
+   "label": "PIN to most anterior radial head (info)",
+   "measure": "nerve_point",
+   "pose": [
+    90,
+    "pronation"
+   ],
+   "expected": "no value in abstract",
+   "range": null,
+   "unit": "mm",
+   "source": "arrigoni2019",
+   "nerve": "radial",
+   "target": "radial_head_anterior",
+   "how": "shortest distance from the nerve centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose",
+   "assumption": "elbow flexion not stated in the abstract: 90 deg used (arthroscopy position)."
+  },
+  {
+   "id": "pin_rhd_neu",
+   "label": "PIN to most anterior radial head (info)",
+   "measure": "nerve_point",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": "no value in abstract",
+   "range": null,
+   "unit": "mm",
+   "source": "arrigoni2019",
+   "nerve": "radial",
+   "target": "radial_head_anterior",
+   "how": "shortest distance from the nerve centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose",
+   "assumption": "elbow flexion not stated in the abstract: 90 deg used (arthroscopy position)."
+  },
+  {
+   "id": "pin_rhd_sup",
+   "label": "PIN to most anterior radial head (info)",
+   "measure": "nerve_point",
+   "pose": [
+    90,
+    "supination"
+   ],
+   "expected": "no value in abstract",
+   "range": null,
+   "unit": "mm",
+   "source": "arrigoni2019",
+   "nerve": "radial",
+   "target": "radial_head_anterior",
+   "how": "shortest distance from the nerve centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose",
+   "assumption": "elbow flexion not stated in the abstract: 90 deg used (arthroscopy position)."
+  },
+  {
+   "id": "pin_rhd_sup_neu",
+   "label": "PIN farther from radial head: sup > neutral",
+   "measure": "diff",
+   "pose": null,
+   "expected": "> 0",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "source": "arrigoni2019",
+   "of": [
+    "pin_rhd_sup",
+    "pin_rhd_neu"
+   ]
+  },
+  {
+   "id": "pin_rhd_sup_pro",
+   "label": "PIN farther from radial head: sup > pronation",
+   "measure": "diff",
+   "pose": null,
+   "expected": "> 0",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "source": "arrigoni2019",
+   "of": [
+    "pin_rhd_sup",
+    "pin_rhd_pro"
+   ]
+  },
+  {
+   "id": "med_cor_ext",
+   "label": "Median nerve to coronoid tip, extension",
+   "measure": "nerve_point",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 5.4,
+   "range": [
+    2.8,
+    8.0
+   ],
+   "unit": "mm",
+   "source": "hackl2015",
+   "nerve": "median",
+   "target": "coronoid_tip",
+   "scale": "ted",
+   "assumption": "distance to the nerve centre line (paper: radiopaque thread on the nerve). Pass range = mean +/- 2 SD."
+  },
+  {
+   "id": "med_cor_90",
+   "label": "Median nerve to coronoid tip, 90",
+   "measure": "nerve_point",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": 9.1,
+   "range": [
+    4.5,
+    13.7
+   ],
+   "unit": "mm",
+   "source": "hackl2015",
+   "nerve": "median",
+   "target": "coronoid_tip",
+   "scale": "ted",
+   "assumption": "distance to the nerve centre line (paper: radiopaque thread on the nerve). Pass range = mean +/- 2 SD."
+  },
+  {
+   "id": "med_cor_diff",
+   "label": "Median-coronoid distance grows with flexion",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+3.7 (95% CI of the mean change 2.04-5.36)",
+   "range": [
+    2.04,
+    5.36
+   ],
+   "unit": "mm",
+   "source": "hackl2015",
+   "of": [
+    "med_cor_90",
+    "med_cor_ext"
+   ]
+  },
+  {
+   "id": "rad_rh_ext",
+   "label": "Radial nerve to anterior radial head, extension",
+   "measure": "nerve_point",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 4.7,
+   "range": [
+    1.1,
+    8.3
+   ],
+   "unit": "mm",
+   "source": "hackl2015",
+   "nerve": "radial",
+   "target": "radial_head_anterior",
+   "scale": "ted",
+   "assumption": "distance to the nerve centre line (paper: radiopaque thread on the nerve). Pass range = mean +/- 2 SD.",
+   "how": "shortest distance from the nerve centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose"
+  },
+  {
+   "id": "rad_rh_90",
+   "label": "Radial nerve to anterior radial head, 90",
+   "measure": "nerve_point",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": 7.7,
+   "range": [
+    2.3,
+    13.1
+   ],
+   "unit": "mm",
+   "source": "hackl2015",
+   "nerve": "radial",
+   "target": "radial_head_anterior",
+   "scale": "ted",
+   "assumption": "distance to the nerve centre line (paper: radiopaque thread on the nerve). Pass range = mean +/- 2 SD.",
+   "how": "shortest distance from the nerve centre line to the most anterior point of the radial head (top 10 mm), anterior = forearm front (flexor) side in the current pose"
+  },
+  {
+   "id": "rad_rh_diff",
+   "label": "Radial-radial head distance grows with flexion",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+3.0 (95% CI 0.96-5.04)",
+   "range": [
+    0.96,
+    5.04
+   ],
+   "unit": "mm",
+   "source": "hackl2015",
+   "of": [
+    "rad_rh_90",
+    "rad_rh_ext"
+   ]
+  },
+  {
+   "id": "rad_cap_ext",
+   "label": "Radial nerve, % capitellar width from lateral edge, ext",
+   "measure": "ml_percent",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 68,
+   "range": [
+    34,
+    102
+   ],
+   "unit": "%",
+   "source": "hackl2015",
+   "nerve": "radial",
+   "ref": "capitellum",
+   "assumption": "nerve position where it crosses the humeral transverse plane through the flexion-axis centre; capitellar width = lateral edge of the anterior articular surface to the capitulotrochlear groove (paper definition not in abstract)."
+  },
+  {
+   "id": "rad_cap_90",
+   "label": "Radial nerve, % capitellar width from lateral edge, 90",
+   "measure": "ml_percent",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": 91,
+   "range": [
+    45,
+    137
+   ],
+   "unit": "%",
+   "source": "hackl2015",
+   "nerve": "radial",
+   "ref": "capitellum",
+   "assumption": "nerve position where it crosses the humeral transverse plane through the flexion-axis centre; capitellar width = lateral edge of the anterior articular surface to the capitulotrochlear groove (paper definition not in abstract)."
+  },
+  {
+   "id": "rad_cap_diff",
+   "label": "Flexion moves the radial nerve medially",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+23 (95% CI 5-41)",
+   "range": [
+    5,
+    41
+   ],
+   "unit": "%",
+   "source": "hackl2015",
+   "of": [
+    "rad_cap_90",
+    "rad_cap_ext"
+   ]
+  },
+  {
+   "id": "med_tro_ext",
+   "label": "Median nerve, % trochlear width from medial edge, ext (info)",
+   "measure": "ml_percent",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": "no value in abstract",
+   "range": null,
+   "unit": "%",
+   "source": "hackl2015",
+   "nerve": "median",
+   "ref": "trochlea",
+   "assumption": "nerve position where it crosses the humeral transverse plane through the flexion-axis centre; capitellar width = lateral edge of the anterior articular surface to the capitulotrochlear groove (paper definition not in abstract)."
+  },
+  {
+   "id": "med_tro_90",
+   "label": "Median nerve, % trochlear width from medial edge, 90 (info)",
+   "measure": "ml_percent",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": "no value in abstract",
+   "range": null,
+   "unit": "%",
+   "source": "hackl2015",
+   "nerve": "median",
+   "ref": "trochlea",
+   "assumption": "nerve position where it crosses the humeral transverse plane through the flexion-axis centre; capitellar width = lateral edge of the anterior articular surface to the capitulotrochlear groove (paper definition not in abstract)."
+  },
+  {
+   "id": "med_tro_diff",
+   "label": "Flexion does not move the median nerve sideways",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+5 (95% CI -13 to 22)",
+   "range": [
+    -13,
+    22
+   ],
+   "unit": "%",
+   "source": "hackl2015",
+   "of": [
+    "med_tro_90",
+    "med_tro_ext"
+   ]
+  },
+  {
+   "id": "med_joint_ext",
+   "label": "Median nerve in medial quarter of joint, ext",
+   "measure": "ml_percent",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": "0-25",
+   "range": [
+    0,
+    25
+   ],
+   "unit": "% of joint width",
+   "source": "hackl2015",
+   "nerve": "median",
+   "ref": "joint",
+   "assumption": "nerve position where it crosses the humeral transverse plane through the flexion-axis centre; capitellar width = lateral edge of the anterior articular surface to the capitulotrochlear groove (paper definition not in abstract). \"Medial quarter of the joint\" is the abstract conclusion; joint width = medial trochlear edge to lateral capitellar edge."
+  },
+  {
+   "id": "med_joint_90",
+   "label": "Median nerve in medial quarter of joint, 90",
+   "measure": "ml_percent",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": "0-25",
+   "range": [
+    0,
+    25
+   ],
+   "unit": "% of joint width",
+   "source": "hackl2015",
+   "nerve": "median",
+   "ref": "joint",
+   "assumption": "nerve position where it crosses the humeral transverse plane through the flexion-axis centre; capitellar width = lateral edge of the anterior articular surface to the capitulotrochlear groove (paper definition not in abstract). \"Medial quarter of the joint\" is the abstract conclusion; joint width = medial trochlear edge to lateral capitellar edge."
+  },
+  {
+   "id": "rot_med_ext",
+   "label": "Median nerve still at joint level when forearm turns, ext",
+   "measure": "rotation_shift",
+   "pose": [
+    0,
+    "pronation->supination"
+   ],
+   "expected": "0",
+   "range": [
+    0,
+    2.0
+   ],
+   "unit": "mm",
+   "source": "spec",
+   "nerve": "median",
+   "how": "largest movement of centre-line points within 15 mm of the joint level, full pronation vs full supination; 2 mm limit = Session 4 choice"
+  },
+  {
+   "id": "rot_med_90",
+   "label": "Median nerve still at joint level when forearm turns, 90",
+   "measure": "rotation_shift",
+   "pose": [
+    90,
+    "pronation->supination"
+   ],
+   "expected": "0",
+   "range": [
+    0,
+    2.0
+   ],
+   "unit": "mm",
+   "source": "spec",
+   "nerve": "median",
+   "how": "largest movement of centre-line points within 15 mm of the joint level, full pronation vs full supination; 2 mm limit = Session 4 choice"
+  },
+  {
+   "id": "rot_rad_ext",
+   "label": "Radial nerve still at joint level when forearm turns, ext",
+   "measure": "rotation_shift",
+   "pose": [
+    0,
+    "pronation->supination"
+   ],
+   "expected": "0",
+   "range": [
+    0,
+    2.0
+   ],
+   "unit": "mm",
+   "source": "spec",
+   "nerve": "radial_trunk",
+   "how": "largest movement of centre-line points within 15 mm of the joint level, full pronation vs full supination; 2 mm limit = Session 4 choice"
+  },
+  {
+   "id": "rot_rad_90",
+   "label": "Radial nerve still at joint level when forearm turns, 90",
+   "measure": "rotation_shift",
+   "pose": [
+    90,
+    "pronation->supination"
+   ],
+   "expected": "0",
+   "range": [
+    0,
+    2.0
+   ],
+   "unit": "mm",
+   "source": "spec",
+   "nerve": "radial_trunk",
+   "how": "largest movement of centre-line points within 15 mm of the joint level, full pronation vs full supination; 2 mm limit = Session 4 choice"
+  },
+  {
+   "id": "pin_rad_sup",
+   "label": "PIN crosses radius mid-axis (Thompson view)",
+   "measure": "radius_midaxis",
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 32,
+   "range": [
+    17,
+    45
+   ],
+   "unit": "mm",
+   "source": "calfee2011",
+   "nerve": "PIN",
+   "scale": "radial_length",
+   "how": "distance from the radiocapitellar joint (top of the radial head) along the forearm axis to where the PIN centre line crosses the mid-axis of the radius seen from dorsal (view fixed to the ulna); pass range = paper range",
+   "assumption": "elbow flexion not stated in the abstract: extension used. Radial length scaling TODO (paper mean radial length not in the abstract): factor 1 until then."
+  },
+  {
+   "id": "pin_rad_neu",
+   "label": "PIN crosses radius mid-axis (Thompson view)",
+   "measure": "radius_midaxis",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 42,
+   "range": [
+    25,
+    62
+   ],
+   "unit": "mm",
+   "source": "calfee2011",
+   "nerve": "PIN",
+   "scale": "radial_length",
+   "how": "distance from the radiocapitellar joint (top of the radial head) along the forearm axis to where the PIN centre line crosses the mid-axis of the radius seen from dorsal (view fixed to the ulna); pass range = paper range",
+   "assumption": "elbow flexion not stated in the abstract: extension used. Radial length scaling TODO (paper mean radial length not in the abstract): factor 1 until then."
+  },
+  {
+   "id": "pin_rad_pro",
+   "label": "PIN crosses radius mid-axis (Thompson view)",
+   "measure": "radius_midaxis",
+   "pose": [
+    0,
+    "pronation"
+   ],
+   "expected": 56,
+   "range": [
+    31,
+    74
+   ],
+   "unit": "mm",
+   "source": "calfee2011",
+   "nerve": "PIN",
+   "scale": "radial_length",
+   "how": "distance from the radiocapitellar joint (top of the radial head) along the forearm axis to where the PIN centre line crosses the mid-axis of the radius seen from dorsal (view fixed to the ulna); pass range = paper range",
+   "assumption": "elbow flexion not stated in the abstract: extension used. Radial length scaling TODO (paper mean radial length not in the abstract): factor 1 until then."
+  },
+  {
+   "id": "pin_rad_shift",
+   "label": "PIN moves distally from supination to pronation",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+21.3 +/- 8 (intact arms before osteotomy, n = 10)",
+   "range": [
+    5.3,
+    37.3
+   ],
+   "unit": "mm",
+   "source": "calfee2011",
+   "of": [
+    "pin_rad_pro",
+    "pin_rad_sup"
+   ]
+  },
+  {
+   "id": "sections_90",
+   "label": "Cross-sections at 90 deg (look)",
+   "measure": "qualitative",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": "compare with Miller 1995 figures",
+   "range": null,
+   "unit": "-",
+   "source": "miller1995",
+   "how": "tools/sections.py -> data/raw/sections_90.svg + .txt: 5 mm slices perpendicular to the humeral shaft, 40 mm above to 15 mm below the flexion-axis centre, seen from distal"
+  }
+ ]
+}

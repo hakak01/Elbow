@@ -1,0 +1,411 @@
+{
+ "_about": "Output of tools/check.py (Session 4); definitions and sources in data/checks.json.",
+ "size_factors": {
+  "ted": 0.9822,
+  "radial_length": 1.0
+ },
+ "results": [
+  {
+   "id": "pin_epi_pro",
+   "model": null,
+   "expected": 1.0,
+   "range": [
+    0.7,
+    1.3
+   ],
+   "unit": "x TED",
+   "result": "FAIL",
+   "note": "no crossing"
+  },
+  {
+   "id": "pin_epi_neu",
+   "model": 1.494,
+   "expected": 0.84,
+   "range": [
+    0.5,
+    1.1
+   ],
+   "unit": "x TED",
+   "result": "FAIL",
+   "note": "96.7 mm along the string (89.4 mm straight), PIN 24.9 mm under it, 3 crossing(s), string arc -120 deg; Z-Anatomy PIN object: 1.32 TED"
+  },
+  {
+   "id": "pin_epi_sup",
+   "model": 0.919,
+   "expected": 0.72,
+   "range": [
+    0.5,
+    0.9
+   ],
+   "unit": "x TED",
+   "result": "FAIL",
+   "note": "59.5 mm along the string (53.6 mm straight), PIN 25.7 mm under it, 1 crossing(s), string arc -35 deg; Z-Anatomy PIN object: none"
+  },
+  {
+   "id": "pin_epi_order1",
+   "model": null,
+   "expected": "+0.16 (63.0 vs 53.5 mm)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "x TED",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "pin_epi_order2",
+   "model": 0.575,
+   "expected": "+0.12 (53.5 vs 45.7 mm)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "x TED",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "pin_rh_pro",
+   "model": -0.791,
+   "expected": "medial (< 0)",
+   "range": [
+    null,
+    0
+   ],
+   "unit": "mm, + lateral",
+   "result": "PASS",
+   "note": "30 centre-line points"
+  },
+  {
+   "id": "pin_rh_sup",
+   "model": 1.815,
+   "expected": "lateral (> 0)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm, + lateral",
+   "result": "PASS",
+   "note": "30 centre-line points"
+  },
+  {
+   "id": "pin_rhd_pro",
+   "model": 4.132,
+   "expected": "no value in abstract",
+   "range": null,
+   "unit": "mm",
+   "result": "INFO",
+   "note": "to nerve surface 2.0 mm (tube radius 2.1 mm)"
+  },
+  {
+   "id": "pin_rhd_neu",
+   "model": 4.092,
+   "expected": "no value in abstract",
+   "range": null,
+   "unit": "mm",
+   "result": "INFO",
+   "note": "to nerve surface 2.1 mm (tube radius 2.0 mm)"
+  },
+  {
+   "id": "pin_rhd_sup",
+   "model": 3.104,
+   "expected": "no value in abstract",
+   "range": null,
+   "unit": "mm",
+   "result": "INFO",
+   "note": "to nerve surface 1.1 mm (tube radius 2.0 mm)"
+  },
+  {
+   "id": "pin_rhd_sup_neu",
+   "model": -0.987,
+   "expected": "> 0",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "pin_rhd_sup_pro",
+   "model": -1.028,
+   "expected": "> 0",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "med_cor_ext",
+   "model": 10.472,
+   "expected": 5.4,
+   "range": [
+    2.8,
+    8.0
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": "model 10.7, x0.982 size; to nerve surface 9.1 mm (tube radius 1.5 mm)"
+  },
+  {
+   "id": "med_cor_90",
+   "model": 8.751,
+   "expected": 9.1,
+   "range": [
+    4.5,
+    13.7
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "model 8.9, x0.982 size; to nerve surface 7.3 mm (tube radius 1.6 mm)"
+  },
+  {
+   "id": "med_cor_diff",
+   "model": -1.721,
+   "expected": "+3.7 (95% CI of the mean change 2.04-5.36)",
+   "range": [
+    2.04,
+    5.36
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "rad_rh_ext",
+   "model": 5.538,
+   "expected": 4.7,
+   "range": [
+    1.1,
+    8.3
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "model 5.6, x0.982 size; to nerve surface 3.7 mm (tube radius 2.0 mm)"
+  },
+  {
+   "id": "rad_rh_90",
+   "model": 4.019,
+   "expected": 7.7,
+   "range": [
+    2.3,
+    13.1
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "model 4.1, x0.982 size; to nerve surface 2.1 mm (tube radius 2.0 mm)"
+  },
+  {
+   "id": "rad_rh_diff",
+   "model": -1.519,
+   "expected": "+3.0 (95% CI 0.96-5.04)",
+   "range": [
+    0.96,
+    5.04
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "rad_cap_ext",
+   "model": 71.871,
+   "expected": 68,
+   "range": [
+    34,
+    102
+   ],
+   "unit": "%",
+   "result": "PASS",
+   "note": "nerve 19.7 mm in front of the flexion axis; capitellar width 16.3, trochlear width 27.7 mm"
+  },
+  {
+   "id": "rad_cap_90",
+   "model": 71.871,
+   "expected": 91,
+   "range": [
+    45,
+    137
+   ],
+   "unit": "%",
+   "result": "PASS",
+   "note": "nerve 20.5 mm in front of the flexion axis; capitellar width 16.3, trochlear width 27.7 mm"
+  },
+  {
+   "id": "rad_cap_diff",
+   "model": 0.0,
+   "expected": "+23 (95% CI 5-41)",
+   "range": [
+    5,
+    41
+   ],
+   "unit": "%",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "med_tro_ext",
+   "model": 12.129,
+   "expected": "no value in abstract",
+   "range": null,
+   "unit": "%",
+   "result": "INFO",
+   "note": "nerve 19.7 mm in front of the flexion axis; capitellar width 16.3, trochlear width 27.7 mm"
+  },
+  {
+   "id": "med_tro_90",
+   "model": 12.129,
+   "expected": "no value in abstract",
+   "range": null,
+   "unit": "%",
+   "result": "INFO",
+   "note": "nerve 20.7 mm in front of the flexion axis; capitellar width 16.3, trochlear width 27.7 mm"
+  },
+  {
+   "id": "med_tro_diff",
+   "model": -0.0,
+   "expected": "+5 (95% CI -13 to 22)",
+   "range": [
+    -13,
+    22
+   ],
+   "unit": "%",
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "id": "med_joint_ext",
+   "model": 7.634,
+   "expected": "0-25",
+   "range": [
+    0,
+    25
+   ],
+   "unit": "% of joint width",
+   "result": "PASS",
+   "note": "nerve 19.7 mm in front of the flexion axis; capitellar width 16.3, trochlear width 27.7 mm"
+  },
+  {
+   "id": "med_joint_90",
+   "model": 7.634,
+   "expected": "0-25",
+   "range": [
+    0,
+    25
+   ],
+   "unit": "% of joint width",
+   "result": "PASS",
+   "note": "nerve 20.7 mm in front of the flexion axis; capitellar width 16.3, trochlear width 27.7 mm"
+  },
+  {
+   "id": "rot_med_ext",
+   "model": 0.0,
+   "expected": "0",
+   "range": [
+    0,
+    2.0
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "18 points"
+  },
+  {
+   "id": "rot_med_90",
+   "model": 0.0,
+   "expected": "0",
+   "range": [
+    0,
+    2.0
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "100 points"
+  },
+  {
+   "id": "rot_rad_ext",
+   "model": 0.0,
+   "expected": "0",
+   "range": [
+    0,
+    2.0
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "21 points"
+  },
+  {
+   "id": "rot_rad_90",
+   "model": 0.0,
+   "expected": "0",
+   "range": [
+    0,
+    2.0
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "12 points"
+  },
+  {
+   "id": "pin_rad_sup",
+   "model": 64.565,
+   "expected": 32,
+   "range": [
+    17,
+    45
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": "model 64.6, x1.000 size; dorsal crossings (bone-fixed) 64.6; view fixed to ulna: 64.7; Z-Anatomy PIN object: 52.3"
+  },
+  {
+   "id": "pin_rad_neu",
+   "model": 64.565,
+   "expected": 42,
+   "range": [
+    25,
+    62
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": "model 64.6, x1.000 size; dorsal crossings (bone-fixed) 64.6; view fixed to ulna: none; Z-Anatomy PIN object: 52.3"
+  },
+  {
+   "id": "pin_rad_pro",
+   "model": 64.565,
+   "expected": 56,
+   "range": [
+    31,
+    74
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "model 64.6, x1.000 size; dorsal crossings (bone-fixed) 64.6; view fixed to ulna: none; Z-Anatomy PIN object: 52.3"
+  },
+  {
+   "id": "pin_rad_shift",
+   "model": 0.0,
+   "expected": "+21.3 +/- 8 (intact arms before osteotomy, n = 10)",
+   "range": [
+    5.3,
+    37.3
+   ],
+   "unit": "mm",
+   "result": "FAIL",
+   "note": ""
+  },
+  {
+   "id": "sections_90",
+   "model": null,
+   "expected": "compare with Miller 1995 figures",
+   "range": null,
+   "unit": "-",
+   "result": "OWNER",
+   "note": "tools/sections.py -> data/raw/sections_90.svg + .txt: 5 mm slices perpendicular to the humeral shaft, 40 mm above to 15 mm below the flexion-axis centre, seen from distal"
+  }
+ ]
+}
