@@ -723,9 +723,9 @@
    "triangles": 1258,
    "visible": true,
    "moves_with": {
-    "ulna": 0.15,
-    "radius": 0.85,
-    "rule": "ulna above -28 mm, radius below"
+    "ulna": 0.51,
+    "radius": 0.49,
+    "rule": "turns with the radius 30% at the radial head -> 100% from 120 mm below"
    },
    "cut_caps": 22
   },
@@ -1878,8 +1878,9 @@
    "triangles": 1258,
    "visible": true,
    "moves_with": {
-    "radius": 1.0,
-    "rule": "rigid"
+    "ulna": 0.34,
+    "radius": 0.66,
+    "rule": "turns with the radius 30% at the radial head -> 100% from 120 mm below"
    },
    "cut_caps": 22
   },

@@ -6,7 +6,9 @@
 - ligaments / capsule: bands between the two bones they join (capsule, RCL -> annular lig. = ulna)
 - nerves, vessels, fascia: humerus above a switch level (height along the humeral shaft from the elbow
   centre), nearest forearm bone below it. Median and radial n. stay with the humerus at joint level; ulnar n.
-  stays with the medial epicondyle through the cubital tunnel; PIN rides with the radius.
+  stays with the medial epicondyle through the cubital tunnel. PIN (deep branch + Z-Anatomy PIN object) turns
+  part of the way with the radius: 30% at the radial head, 100% from 120 mm below (owner, Session 4: fitted to
+  the accuracy checks Kamineni 2017 and Arrigoni 2019; the SPEC first said 'with the radius').
 Weights are computed with the bones and tissues in the Session 2 (atlas) position."""
 import re
 import numpy as np
@@ -43,7 +45,7 @@ FOOT = {'Long head of biceps brachii': ['Biceps brachii muscle (insertion)'],
         'Extensor pollicis longus': ['Extensor pollicis longus (origin)']}
 RIGID = {'Medial intermuscular septum of arm': H, 'Lateral intermuscular septum of arm': H,
          'Bicipitoradial bursa': R,
-         'Annular ligament of radius': U, 'Posterior interosseous nerve of forearm': R}
+         'Annular ligament of radius': U}
 BAND = {'Articular capsule of elbow joint': (H, U), 'Subtendinous bursa of triceps brachii muscle': (H, U), 'Radial collateral ligament': (H, U),
         'Ulnar collateral ligament': (H, U), 'Quadrate ligament': (U, R),
         'Interosseous membrane of forearm': (U, R), 'Oblique cord': (U, R)}
@@ -54,7 +56,10 @@ BAND = {'Articular capsule of elbow joint': (H, U), 'Subtendinous bursa of trice
 # level (SPEC check 3). The radial n. ends where its 2 branches start (16 mm below the centre): the branches go
 # on from the ulna to the radius at the supinator (PIN = radius).
 LEVEL = {'Median nerve': (-5, 12, U), 'Ulnar nerve': (-20, 10, U), 'Radial nerve': (0, 12, U),
-         'Deep branch of radial nerve': (-28, 12, R, U), 'Superficial branch of radial nerve': (-28, 12, R, U)}
+         'Superficial branch of radial nerve': (-28, 12, R, U)}
+# PIN: share of the forearm rotation = L0 + (1 - L0) * smoothstep(H0, H1, h), h = mm along the rotation axis below
+# the radial head centre (weights ulna 1 - share, radius share -> the rot1..5 twist joints turn it part way).
+PIN_RAMP = dict(names=('Deep branch of radial nerve', 'Posterior interosseous nerve of forearm'), L0=0.3, H0=10, H1=120)
 DEFAULT_LEVEL = (0, 12, None)
 SIGMA = 6 * MM
 
@@ -140,8 +145,16 @@ def muscle(field, U_, name, feet, J, top_y):
     return (1 - s) * Wo + s * Wi, '%s -> %s, switch at %.2f' % (lab(Ol), lab(Il), tj)
 
 
-def compute(data, bones_old, J, up, top_y):
-    """data: {group: {node: [(V, F, mat)]}} (atlas position). -> {node: dict(U, maps, W, group, rule)}"""
+def pin_ramp(U_, rax):
+    h = (U_ - rax[0]) @ rax[1] / MM
+    lam = PIN_RAMP['L0'] + (1 - PIN_RAMP['L0']) * smoothstep(PIN_RAMP['H0'], PIN_RAMP['H1'], h)
+    W = np.zeros((len(U_), 3)); W[:, U] = 1 - lam; W[:, R] = lam
+    return W
+
+
+def compute(data, bones_old, J, up, top_y, rax):
+    """data: {group: {node: [(V, F, mat)]}} (atlas position); rax = (radial head centre, unit rotation axis
+    pointing distal), atlas position. -> {node: dict(U, maps, W, group, rule)}"""
     field = Field(bones_old)
     feet = {base(k): np.vstack([p[0] for p in v]) for k, v in data.get('attachments', {}).items()}
     out = {}
@@ -153,6 +166,10 @@ def compute(data, bones_old, J, up, top_y):
                 b = {'Humerus': H, 'Ulna': U, 'Radius': R}[name]; W, rule = onehot(len(U_), b), 'rigid'
             elif g == 'attachments':
                 b = int(field.dists(U_).mean(0).argmin()); W, rule = onehot(len(U_), b), 'rigid (nearest bone)'
+            elif name in PIN_RAMP['names']:
+                W = pin_ramp(U_, rax)
+                rule = 'turns with the radius %d%% at the radial head -> 100%% from %d mm below' % (
+                    100 * PIN_RAMP['L0'], PIN_RAMP['H1'])
             elif name in RIGID:
                 W, rule = onehot(len(U_), RIGID[name]), 'rigid'
             elif name in BAND:

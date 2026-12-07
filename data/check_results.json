@@ -7,31 +7,31 @@
  "results": [
   {
    "id": "pin_epi_pro",
-   "model": null,
+   "model": 1.227,
    "expected": 1.0,
    "range": [
     0.7,
     1.3
    ],
    "unit": "x TED",
-   "result": "FAIL",
-   "note": "no crossing"
+   "result": "PASS",
+   "note": "79.5 mm along the string (64.3 mm straight), PIN 7.6 mm under it, 2 crossing(s), string arc -200 deg; Z-Anatomy PIN object: 1.14 TED"
   },
   {
    "id": "pin_epi_neu",
-   "model": 1.494,
+   "model": 1.029,
    "expected": 0.84,
    "range": [
     0.5,
     1.1
    ],
    "unit": "x TED",
-   "result": "FAIL",
-   "note": "96.7 mm along the string (89.4 mm straight), PIN 24.9 mm under it, 3 crossing(s), string arc -120 deg; Z-Anatomy PIN object: 1.32 TED"
+   "result": "PASS",
+   "note": "66.6 mm along the string (59.7 mm straight), PIN 22.5 mm under it, 1 crossing(s), string arc -120 deg; Z-Anatomy PIN object: 1.03 TED"
   },
   {
    "id": "pin_epi_sup",
-   "model": 0.919,
+   "model": 0.966,
    "expected": 0.72,
    "range": [
     0.5,
@@ -39,23 +39,23 @@
    ],
    "unit": "x TED",
    "result": "FAIL",
-   "note": "59.5 mm along the string (53.6 mm straight), PIN 25.7 mm under it, 1 crossing(s), string arc -35 deg; Z-Anatomy PIN object: none"
+   "note": "62.5 mm along the string (56.4 mm straight), PIN 25.9 mm under it, 1 crossing(s), string arc -35 deg; Z-Anatomy PIN object: none"
   },
   {
    "id": "pin_epi_order1",
-   "model": null,
+   "model": 0.198,
    "expected": "+0.16 (63.0 vs 53.5 mm)",
    "range": [
     0,
     null
    ],
    "unit": "x TED",
-   "result": "FAIL",
+   "result": "PASS",
    "note": ""
   },
   {
    "id": "pin_epi_order2",
-   "model": 0.575,
+   "model": 0.063,
    "expected": "+0.12 (53.5 vs 45.7 mm)",
    "range": [
     0,
@@ -67,7 +67,7 @@
   },
   {
    "id": "pin_rh_pro",
-   "model": -0.791,
+   "model": -1.385,
    "expected": "medial (< 0)",
    "range": [
     null,
@@ -79,7 +79,7 @@
   },
   {
    "id": "pin_rh_sup",
-   "model": 1.815,
+   "model": 1.86,
    "expected": "lateral (> 0)",
    "range": [
     0,
@@ -96,7 +96,7 @@
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "to nerve surface 2.0 mm (tube radius 2.1 mm)"
+   "note": "to nerve surface 2.1 mm (tube radius 2.0 mm)"
   },
   {
    "id": "pin_rhd_neu",
@@ -178,7 +178,7 @@
   },
   {
    "id": "rad_rh_ext",
-   "model": 5.538,
+   "model": 6.454,
    "expected": 4.7,
    "range": [
     1.1,
@@ -186,7 +186,7 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "model 5.6, x0.982 size; to nerve surface 3.7 mm (tube radius 2.0 mm)"
+   "note": "model 6.6, x0.982 size; to nerve surface 4.6 mm (tube radius 2.0 mm)"
   },
   {
    "id": "rad_rh_90",
@@ -202,7 +202,7 @@
   },
   {
    "id": "rad_rh_diff",
-   "model": -1.519,
+   "model": -2.435,
    "expected": "+3.0 (95% CI 0.96-5.04)",
    "range": [
     0.96,
@@ -352,7 +352,7 @@
   },
   {
    "id": "pin_rad_sup",
-   "model": 64.565,
+   "model": 64.55,
    "expected": 32,
    "range": [
     17,
@@ -360,35 +360,35 @@
    ],
    "unit": "mm",
    "result": "FAIL",
-   "note": "model 64.6, x1.000 size; dorsal crossings (bone-fixed) 64.6; view fixed to ulna: 64.7; Z-Anatomy PIN object: 52.3"
+   "note": "model 64.6, x1.000 size; dorsal crossings (bone-fixed) 64.6, 64.6, 64.7; view fixed to ulna: 64.7, 64.7, 64.9; Z-Anatomy PIN object: 52.8"
   },
   {
    "id": "pin_rad_neu",
-   "model": 64.565,
+   "model": 37.613,
    "expected": 42,
    "range": [
     25,
     62
    ],
    "unit": "mm",
-   "result": "FAIL",
-   "note": "model 64.6, x1.000 size; dorsal crossings (bone-fixed) 64.6; view fixed to ulna: none; Z-Anatomy PIN object: 52.3"
+   "result": "PASS",
+   "note": "model 37.6, x1.000 size; dorsal crossings (bone-fixed) 37.6; view fixed to ulna: none; Z-Anatomy PIN object: 37.6"
   },
   {
    "id": "pin_rad_pro",
-   "model": 64.565,
+   "model": 24.829,
    "expected": 56,
    "range": [
     31,
     74
    ],
    "unit": "mm",
-   "result": "PASS",
-   "note": "model 64.6, x1.000 size; dorsal crossings (bone-fixed) 64.6; view fixed to ulna: none; Z-Anatomy PIN object: 52.3"
+   "result": "FAIL",
+   "note": "model 24.8, x1.000 size; dorsal crossings (bone-fixed) 24.8; view fixed to ulna: none; Z-Anatomy PIN object: 0.0"
   },
   {
    "id": "pin_rad_shift",
-   "model": 0.0,
+   "model": -39.721,
    "expected": "+21.3 +/- 8 (intact arms before osteotomy, n = 10)",
    "range": [
     5.3,

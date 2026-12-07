@@ -8,7 +8,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import glbio, glbskin, landmarks, scanpose, rig_axes, rig_weights, ecfg
-from rgeom import atlas_to_model
+from rgeom import atlas_to_model, unit
 
 RAW, MODELS, DATA = (os.path.join(ROOT, p) for p in ('data/raw', 'models', 'data'))
 BONES = ('humerus', 'ulna', 'radius')
@@ -61,7 +61,8 @@ def main():
     P0 = {k: np.array(v) for k, v in old_lm['points'].items()}
     J0 = (P0['capitellum_centre'] + P0['trochlea_centre']) / 2
     up0 = np.array(rig['shafts']['humerus_up'])
-    Wd = rig_weights.compute(data, bones_old, J0, up0, band[1])
+    rax0 = (P0['radial_head_centre'], unit(P0['ulnar_head_centre'] - P0['radial_head_centre']))
+    Wd = rig_weights.compute(data, bones_old, J0, up0, band[1], rax0)
     log('weights done %.0f s' % (time.time() - t0))
 
     Dm = {b: to_model_matrix(D[b]) for b in BONES}
