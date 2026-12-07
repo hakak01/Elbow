@@ -1,0 +1,2283 @@
+{
+ "_about": "Structures of the right elbow model (Session 2, tools/build_models.py). status: ok | smoothed (coarse atlas mesh, one Loop subdivision, shape change <= 0.3 mm) | replaced (BodyParts3D bone) | partial | missing. visible = default in the viewer. extra = atlas structure not on the SPEC list. moves_with: filled in Session 3 (rig).",
+ "frame": "model frame: metres, +x patient left, +y up, +z anterior (Z-Anatomy x, z, -y)",
+ "crop_band_model_y": [
+  0.9748,
+  1.2458
+ ],
+ "files": {
+  "bones": {
+   "path": "models/bones.glb",
+   "triangles": 11590,
+   "mb": 0.09
+  },
+  "ligaments": {
+   "path": "models/ligaments.glb",
+   "triangles": 9154,
+   "mb": 0.07
+  },
+  "muscles": {
+   "path": "models/muscles.glb",
+   "triangles": 137499,
+   "mb": 0.96
+  },
+  "nerves": {
+   "path": "models/nerves.glb",
+   "triangles": 24368,
+   "mb": 0.18
+  },
+  "vessels": {
+   "path": "models/vessels.glb",
+   "triangles": 27984,
+   "mb": 0.2
+  },
+  "attachments": {
+   "path": "models/attachments.glb",
+   "triangles": 17184,
+   "mb": 0.15
+  }
+ },
+ "colours": {
+  "bone": "#e9e1c9",
+  "cartilage": "#cfe0e6",
+  "ligament": "#e4ddc8",
+  "capsule": "#d8cbb4",
+  "muscle": "#a8352b",
+  "tendon": "#f1efe6",
+  "fascia": "#e6d6cc",
+  "bursa": "#bcd3ec",
+  "nerve": "#f0cf2e",
+  "artery": "#cc2222",
+  "vein": "#2c58b5",
+  "origin": "#e08a2c",
+  "insertion": "#3c64c8"
+ },
+ "total_triangles": 227779,
+ "structures": [
+  {
+   "id": "ulnar_recurrent_artery",
+   "name": "Ulnar recurrent artery",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Ulnar recurrent artery",
+   "atlas": "(Ulnar recurrent artery).r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "artery"
+   ],
+   "triangles": 576,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "abductor_pollicis_longus_origin",
+   "name": "Abductor pollicis longus (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Abductor pollicis longus (origin)",
+   "atlas": "Abductor pollicis longus.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 1044,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "abductor_pollicis_longus",
+   "name": "Abductor pollicis longus",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Abductor pollicis longus",
+   "atlas": "Abductor pollicis longus.r",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 756,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 85
+  },
+  {
+   "id": "anconeus_muscle_insertion",
+   "name": "Anconeus muscle (insertion)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Anconeus muscle (insertion)",
+   "atlas": "Anconeus muscle.er",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "insertion"
+   ],
+   "triangles": 432,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "anconeus_muscle_origin",
+   "name": "Anconeus muscle (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Anconeus muscle (origin)",
+   "atlas": "Anconeus muscle.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 524,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "anconeus_muscle",
+   "name": "Anconeus muscle",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Anconeus muscle",
+   "atlas": "Anconeus muscle.r",
+   "kind": "mesh",
+   "spec": [
+    "Anconeus"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 1442,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "annular_ligament_of_radius",
+   "name": "Annular ligament of radius",
+   "group": "ligaments",
+   "file": "models/ligaments.glb",
+   "node": "Annular ligament of radius",
+   "atlas": "Annular ligament of radius.r",
+   "kind": "mesh",
+   "spec": [
+    "Annular ligament"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "ligament"
+   ],
+   "triangles": 376,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "antebrachial_fascia",
+   "name": "Antebrachial fascia",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Antebrachial fascia",
+   "atlas": "Antebrachial fascia.r",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "fascia"
+   ],
+   "triangles": 3106,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "anterior_branch_of_medial_antebrachial_cutaneous_nerve",
+   "name": "Anterior branch of medial antebrachial cutaneous nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Anterior branch of medial antebrachial cutaneous nerve",
+   "atlas": "Anterior branch of medial antebrachial cutaneous nerve.r",
+   "kind": "curve",
+   "spec": [
+    "Medial antebrachial cutaneous n."
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 1282,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "anterior_interosseous_nerve_of_forearm",
+   "name": "Anterior interosseous nerve of forearm",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Anterior interosseous nerve of forearm",
+   "atlas": "Anterior interosseous nerve of forearm.r",
+   "kind": "curve",
+   "spec": [
+    "AIN"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 730,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "articular_capsule_of_elbow_joint",
+   "name": "Articular capsule of elbow joint",
+   "group": "ligaments",
+   "file": "models/ligaments.glb",
+   "node": "Articular capsule of elbow joint",
+   "atlas": "Articular capsule of elbow joint.r",
+   "kind": "mesh",
+   "spec": [
+    "Joint capsule"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "capsule"
+   ],
+   "triangles": 6912,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3
+  },
+  {
+   "id": "basilic_vein",
+   "name": "Basilic vein",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Basilic vein",
+   "atlas": "Basilic vein.r",
+   "kind": "curve",
+   "spec": [
+    "Basilic vein"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "vein"
+   ],
+   "triangles": 2618,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 46
+  },
+  {
+   "id": "biceps_brachii_muscle_insertion",
+   "name": "Biceps brachii muscle (insertion)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Biceps brachii muscle (insertion)",
+   "atlas": "Biceps brachii muscle.er",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "insertion"
+   ],
+   "triangles": 420,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "bicipitoradial_bursa",
+   "name": "Bicipitoradial bursa",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Bicipitoradial bursa",
+   "atlas": "Bicipitoradial bursa.r",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "bursa"
+   ],
+   "triangles": 1472,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "brachial_artery",
+   "name": "Brachial artery",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Brachial artery",
+   "atlas": "Brachial artery.r",
+   "kind": "curve",
+   "spec": [
+    "Brachial artery"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "artery"
+   ],
+   "triangles": 1714,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "brachial_fascia",
+   "name": "Brachial fascia",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Brachial fascia",
+   "atlas": "Brachial fascia.r",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "fascia"
+   ],
+   "triangles": 2290,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "brachial_veins",
+   "name": "Brachial veins",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Brachial veins",
+   "atlas": "Brachial veins.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "vein"
+   ],
+   "triangles": 1738,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "brachialis_muscle_insertion",
+   "name": "Brachialis muscle (insertion)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Brachialis muscle (insertion)",
+   "atlas": "Brachialis muscle.er",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "insertion"
+   ],
+   "triangles": 1020,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "brachialis_muscle_origin",
+   "name": "Brachialis muscle (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Brachialis muscle (origin)",
+   "atlas": "Brachialis muscle.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 2090,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "brachialis_muscle",
+   "name": "Brachialis muscle",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Brachialis muscle",
+   "atlas": "Brachialis muscle.r",
+   "kind": "mesh",
+   "spec": [
+    "Brachialis"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 13336,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3,
+   "cut_caps": 117
+  },
+  {
+   "id": "brachioradialis_muscle_origin",
+   "name": "Brachioradialis muscle (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Brachioradialis muscle (origin)",
+   "atlas": "Brachioradialis muscle.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 504,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "brachioradialis_muscle",
+   "name": "Brachioradialis muscle",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Brachioradialis muscle",
+   "atlas": "Brachioradialis muscle.r",
+   "kind": "mesh",
+   "spec": [
+    "Brachioradialis"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 6064,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 110
+  },
+  {
+   "id": "cephalic_vein",
+   "name": "Cephalic vein",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Cephalic vein",
+   "atlas": "Cephalic vein.r",
+   "kind": "curve",
+   "spec": [
+    "Cephalic vein"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "vein"
+   ],
+   "triangles": 2762,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 48
+  },
+  {
+   "id": "common_extensor_tendon_origin",
+   "name": "Common extensor tendon (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Common extensor tendon (origin)",
+   "atlas": "Common extensor tendon.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 656,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "common_flexor_tendon_origin",
+   "name": "Common flexor tendon (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Common flexor tendon (origin)",
+   "atlas": "Common flexor tendon.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 688,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "common_interosseous_artery",
+   "name": "Common interosseous artery",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Common interosseous artery",
+   "atlas": "Common interosseous artery.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "artery"
+   ],
+   "triangles": 288,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "deep_brachial_artery",
+   "name": "Deep brachial artery",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Deep brachial artery",
+   "atlas": "Deep brachial artery.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "artery"
+   ],
+   "triangles": 790,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 30
+  },
+  {
+   "id": "deep_branch_of_radial_nerve",
+   "name": "Deep branch of radial nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Deep branch of radial nerve",
+   "atlas": "Deep branch of radial nerve.r",
+   "kind": "curve",
+   "spec": [
+    "PIN"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 1258,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "deep_head_of_pronator_teres",
+   "name": "Deep head of pronator teres",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Deep head of pronator teres",
+   "atlas": "Deep head of pronator teres.r",
+   "kind": "mesh",
+   "spec": [
+    "Pronator teres"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 1114,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "extensor_carpi_radialis_brevis",
+   "name": "Extensor carpi radialis brevis",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Extensor carpi radialis brevis",
+   "atlas": "Extensor carpi radialis brevis.r",
+   "kind": "mesh",
+   "spec": [
+    "ECRB"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 2034,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 122
+  },
+  {
+   "id": "extensor_carpi_radialis_longus_origin",
+   "name": "Extensor carpi radialis longus (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Extensor carpi radialis longus (origin)",
+   "atlas": "Extensor carpi radialis longus.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 1020,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "extensor_carpi_radialis_longus",
+   "name": "Extensor carpi radialis longus",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Extensor carpi radialis longus",
+   "atlas": "Extensor carpi radialis longus.r",
+   "kind": "mesh",
+   "spec": [
+    "ECRL"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 2698,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 63
+  },
+  {
+   "id": "extensor_carpi_ulnaris_origin",
+   "name": "Extensor carpi ulnaris (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Extensor carpi ulnaris (origin)",
+   "atlas": "Extensor carpi ulnaris.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 124,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "extensor_digiti_minimi",
+   "name": "Extensor digiti minimi",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Extensor digiti minimi",
+   "atlas": "Extensor digiti minimi.r",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 924,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 49
+  },
+  {
+   "id": "extensor_digitorum",
+   "name": "Extensor digitorum",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Extensor digitorum",
+   "atlas": "Extensor digitorum.r",
+   "kind": "mesh",
+   "spec": [
+    "EDC"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 1742,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 106
+  },
+  {
+   "id": "extensor_pollicis_longus_origin",
+   "name": "Extensor pollicis longus (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Extensor pollicis longus (origin)",
+   "atlas": "Extensor pollicis longus.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 98,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "extensor_pollicis_longus",
+   "name": "Extensor pollicis longus",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Extensor pollicis longus",
+   "atlas": "Extensor pollicis longus.r",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 100,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 25
+  },
+  {
+   "id": "flexor_carpi_radialis",
+   "name": "Flexor carpi radialis",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Flexor carpi radialis",
+   "atlas": "Flexor carpi radialis.r",
+   "kind": "mesh",
+   "spec": [
+    "FCR"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 4528,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3,
+   "cut_caps": 78
+  },
+  {
+   "id": "flexor_digitorum_profundus",
+   "name": "Flexor digitorum profundus",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Flexor digitorum profundus",
+   "atlas": "Flexor digitorum profundus.r",
+   "kind": "mesh",
+   "spec": [
+    "FDP"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 2004,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 160
+  },
+  {
+   "id": "flexor_digitorum_superficialis_origin",
+   "name": "Flexor digitorum superficialis (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Flexor digitorum superficialis (origin)",
+   "atlas": "Flexor digitorum superficialis.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 804,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "flexor_pollicis_longus_origin_1",
+   "name": "Flexor pollicis longus (origin 1)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Flexor pollicis longus (origin 1)",
+   "atlas": "Flexor pollicis longus.o1r",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 611,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "flexor_pollicis_longus_origin",
+   "name": "Flexor pollicis longus (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Flexor pollicis longus (origin)",
+   "atlas": "Flexor pollicis longus.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 224,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "flexor_pollicis_longus",
+   "name": "Flexor pollicis longus",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Flexor pollicis longus",
+   "atlas": "Flexor pollicis longus.r",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 390,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 54
+  },
+  {
+   "id": "humeral_head_of_extensor_carpi_ulnaris",
+   "name": "Humeral head of extensor carpi ulnaris",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Humeral head of extensor carpi ulnaris",
+   "atlas": "Humeral head of extensor carpi ulnaris.r",
+   "kind": "mesh",
+   "spec": [
+    "ECU"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 2048,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3,
+   "cut_caps": 39
+  },
+  {
+   "id": "humeral_head_of_flexor_carpi_ulnaris",
+   "name": "Humeral head of flexor carpi ulnaris",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Humeral head of flexor carpi ulnaris",
+   "atlas": "Humeral head of flexor carpi ulnaris.r",
+   "kind": "mesh",
+   "spec": [
+    "FCU"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 9400,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3,
+   "cut_caps": 107
+  },
+  {
+   "id": "humero_ulnar_head_of_flexor_digitorum_superficialis",
+   "name": "Humero-ulnar head of flexor digitorum superficialis",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Humero-ulnar head of flexor digitorum superficialis",
+   "atlas": "Humero-ulnar head of flexor digitorum superficialis.r",
+   "kind": "mesh",
+   "spec": [
+    "FDS"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 21408,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3,
+   "cut_caps": 204
+  },
+  {
+   "id": "humerus",
+   "name": "Humerus",
+   "group": "bones",
+   "file": "models/bones.glb",
+   "node": "Humerus",
+   "atlas": "Humerus.r",
+   "kind": "mesh",
+   "spec": [
+    "Distal humerus"
+   ],
+   "extra": false,
+   "status": "replaced",
+   "source": "BodyParts3D FMA23130, ICP-fitted to Z-Anatomy",
+   "materials": [
+    "bone",
+    "cartilage"
+   ],
+   "triangles": 7738,
+   "visible": true,
+   "moves_with": null,
+   "fit": {
+    "mean_mm": 1.21,
+    "max_mm": 3.45,
+    "bp3d": "FMA23130"
+   },
+   "cut_caps": 60
+  },
+  {
+   "id": "inferior_lateral_brachial_cutaneous_nerve",
+   "name": "Inferior lateral brachial cutaneous nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Inferior lateral brachial cutaneous nerve",
+   "atlas": "Inferior lateral brachial cutaneous nerve.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 576,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "inferior_ulnar_collateral_artery",
+   "name": "Inferior ulnar collateral artery",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Inferior ulnar collateral artery",
+   "atlas": "Inferior ulnar collateral artery.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "artery"
+   ],
+   "triangles": 1440,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "interosseous_membrane_of_forearm",
+   "name": "Interosseous membrane of forearm",
+   "group": "ligaments",
+   "file": "models/ligaments.glb",
+   "node": "Interosseous membrane of forearm",
+   "atlas": "Interosseous membrane of forearm.r",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "ligament"
+   ],
+   "triangles": 850,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "lateral_antebrachial_cutaneous_nerve",
+   "name": "Lateral antebrachial cutaneous nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Lateral antebrachial cutaneous nerve",
+   "atlas": "Lateral antebrachial cutaneous nerve.r",
+   "kind": "curve",
+   "spec": [
+    "Lateral antebrachial cutaneous n."
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 1450,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "lateral_head_of_triceps_brachii_origin",
+   "name": "Lateral head of triceps brachii (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Lateral head of triceps brachii (origin)",
+   "atlas": "Lateral head of triceps brachii.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 118,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "lateral_head_of_triceps_brachii",
+   "name": "Lateral head of triceps brachii",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Lateral head of triceps brachii",
+   "atlas": "Lateral head of triceps brachii.r",
+   "kind": "mesh",
+   "spec": [
+    "Triceps brachii"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 9488,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3,
+   "cut_caps": 131
+  },
+  {
+   "id": "lateral_intermuscular_septum_of_arm",
+   "name": "Lateral intermuscular septum of arm",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Lateral intermuscular septum of arm",
+   "atlas": "Lateral intermuscular septum of arm.r",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "fascia"
+   ],
+   "triangles": 155,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "long_head_of_biceps_brachii",
+   "name": "Long head of biceps brachii",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Long head of biceps brachii",
+   "atlas": "Long head of biceps brachii.r",
+   "kind": "mesh",
+   "spec": [
+    "Biceps brachii"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 8440,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3,
+   "cut_caps": 130
+  },
+  {
+   "id": "long_head_of_triceps_brachii",
+   "name": "Long head of triceps brachii",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Long head of triceps brachii",
+   "atlas": "Long head of triceps brachii.r",
+   "kind": "mesh",
+   "spec": [
+    "Triceps brachii"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 9232,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3,
+   "cut_caps": 152
+  },
+  {
+   "id": "medial_antebrachial_cutaneous_nerve",
+   "name": "Medial antebrachial cutaneous nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Medial antebrachial cutaneous nerve",
+   "atlas": "Medial antebrachial cutaneous nerve.r",
+   "kind": "curve",
+   "spec": [
+    "Medial antebrachial cutaneous n."
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 826,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "medial_brachial_cutaneous_nerve",
+   "name": "Medial brachial cutaneous nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Medial brachial cutaneous nerve",
+   "atlas": "Medial brachial cutaneous nerve.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 386,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 26
+  },
+  {
+   "id": "medial_head_of_triceps_brachii_origin",
+   "name": "Medial head of triceps brachii (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Medial head of triceps brachii (origin)",
+   "atlas": "Medial head of triceps brachii.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 1158,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "medial_head_of_triceps_brachii",
+   "name": "Medial head of triceps brachii",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Medial head of triceps brachii",
+   "atlas": "Medial head of triceps brachii.r",
+   "kind": "mesh",
+   "spec": [
+    "Triceps brachii"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 9632,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3,
+   "cut_caps": 78
+  },
+  {
+   "id": "medial_intermuscular_septum_of_arm",
+   "name": "Medial intermuscular septum of arm",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Medial intermuscular septum of arm",
+   "atlas": "Medial intermuscular septum of arm.r",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "fascia"
+   ],
+   "triangles": 282,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "median_antebrachial_vein",
+   "name": "Median antebrachial vein",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Median antebrachial vein",
+   "atlas": "Median antebrachial vein.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "vein"
+   ],
+   "triangles": 2546,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 44
+  },
+  {
+   "id": "median_cubital_vein",
+   "name": "Median cubital vein",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Median cubital vein",
+   "atlas": "Median cubital vein.r",
+   "kind": "curve",
+   "spec": [
+    "Median cubital vein"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "vein"
+   ],
+   "triangles": 1728,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "median_nerve",
+   "name": "Median nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Median nerve",
+   "atlas": "Median nerve.r",
+   "kind": "curve",
+   "spec": [
+    "Median nerve"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 3380,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 44
+  },
+  {
+   "id": "middle_collateral_artery",
+   "name": "Middle collateral artery",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Middle collateral artery",
+   "atlas": "Middle collateral artery.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "artery"
+   ],
+   "triangles": 864,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "muscular_branches_of_median_nerve",
+   "name": "Muscular branches of median nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Muscular branches of median nerve",
+   "atlas": "Muscular branches of median nerve.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 1152,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "muscular_branches_of_radial_nerve",
+   "name": "Muscular branches of radial nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Muscular branches of radial nerve",
+   "atlas": "Muscular branches of radial nerve.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 2592,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "muscular_branches_of_ulnar_nerve",
+   "name": "Muscular branches of ulnar nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Muscular branches of ulnar nerve",
+   "atlas": "Muscular branches of ulnar nerve.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 576,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "musculocutaneous_nerve",
+   "name": "Musculocutaneous nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Musculocutaneous nerve",
+   "atlas": "Musculocutaneous nerve.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 1018,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "oblique_cord",
+   "name": "Oblique cord",
+   "group": "ligaments",
+   "file": "models/ligaments.glb",
+   "node": "Oblique cord",
+   "atlas": "Oblique cord.r",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "ligament"
+   ],
+   "triangles": 12,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "palmaris_longus_muscle",
+   "name": "Palmaris longus muscle",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Palmaris longus muscle",
+   "atlas": "Palmaris longus muscle.r",
+   "kind": "mesh",
+   "spec": [
+    "Palmaris longus"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 1442,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 31
+  },
+  {
+   "id": "posterior_antebrachial_cutaneous_nerve",
+   "name": "Posterior antebrachial cutaneous nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Posterior antebrachial cutaneous nerve",
+   "atlas": "Posterior antebrachial cutaneous nerve.r",
+   "kind": "curve",
+   "spec": [
+    "Posterior antebrachial cutaneous n."
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 2050,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "posterior_branch_of_medial_antebrachial_cutaneous_nerve",
+   "name": "Posterior branch of medial antebrachial cutaneous nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Posterior branch of medial antebrachial cutaneous nerve",
+   "atlas": "Posterior branch of medial antebrachial cutaneous nerve.r",
+   "kind": "curve",
+   "spec": [
+    "Medial antebrachial cutaneous n."
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 2050,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "posterior_interosseous_nerve_of_forearm",
+   "name": "Posterior interosseous nerve of forearm",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Posterior interosseous nerve of forearm",
+   "atlas": "Posterior interosseous nerve of forearm.r",
+   "kind": "curve",
+   "spec": [
+    "PIN"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 1258,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "pronator_teres_insertion",
+   "name": "Pronator teres (insertion)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Pronator teres (insertion)",
+   "atlas": "Pronator teres.er",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "insertion"
+   ],
+   "triangles": 304,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "quadrate_ligament",
+   "name": "Quadrate ligament",
+   "group": "ligaments",
+   "file": "models/ligaments.glb",
+   "node": "Quadrate ligament",
+   "atlas": "Quadrate ligament.r",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "ligament"
+   ],
+   "triangles": 12,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "radial_artery",
+   "name": "Radial artery",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Radial artery",
+   "atlas": "Radial artery.r",
+   "kind": "curve",
+   "spec": [
+    "Radial artery"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "artery"
+   ],
+   "triangles": 1114,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "radial_collateral_artery",
+   "name": "Radial collateral artery",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Radial collateral artery",
+   "atlas": "Radial collateral artery.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "artery"
+   ],
+   "triangles": 2592,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "radial_collateral_ligament",
+   "name": "Radial collateral ligament",
+   "group": "ligaments",
+   "file": "models/ligaments.glb",
+   "node": "Radial collateral ligament",
+   "atlas": "Radial collateral ligament.r",
+   "kind": "mesh",
+   "spec": [
+    "Radial collateral ligament"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "ligament"
+   ],
+   "triangles": 384,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3
+  },
+  {
+   "id": "radial_head_of_flexor_digitorum_superficialis",
+   "name": "Radial head of flexor digitorum superficialis",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Radial head of flexor digitorum superficialis",
+   "atlas": "Radial head of flexor digitorum superficialis.r",
+   "kind": "mesh",
+   "spec": [
+    "FDS"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 3008,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3,
+   "cut_caps": 70
+  },
+  {
+   "id": "radial_nerve",
+   "name": "Radial nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Radial nerve",
+   "atlas": "Radial nerve.r",
+   "kind": "curve",
+   "spec": [
+    "Radial nerve"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 1378,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "short_head_of_biceps_brachii",
+   "name": "Short head of biceps brachii",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Short head of biceps brachii",
+   "atlas": "Short head of biceps brachii.r",
+   "kind": "mesh",
+   "spec": [
+    "Biceps brachii"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 6592,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3,
+   "cut_caps": 141
+  },
+  {
+   "id": "posterior_interosseous_artery",
+   "name": "Posterior interosseous artery",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Posterior interosseous artery",
+   "atlas": "Posterior interosseous artery.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "artery"
+   ],
+   "triangles": 560,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 24
+  },
+  {
+   "id": "pronator_teres_origin",
+   "name": "Pronator teres (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Pronator teres (origin)",
+   "atlas": "Pronator teres.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 320,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "radial_veins",
+   "name": "Radial veins",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Radial veins",
+   "atlas": "Radial veins.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "vein"
+   ],
+   "triangles": 1114,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "radius",
+   "name": "Radius",
+   "group": "bones",
+   "file": "models/bones.glb",
+   "node": "Radius",
+   "atlas": "Radius.r",
+   "kind": "mesh",
+   "spec": [
+    "Proximal radius"
+   ],
+   "extra": false,
+   "status": "replaced",
+   "source": "BodyParts3D FMA23464, ICP-fitted to Z-Anatomy",
+   "materials": [
+    "bone",
+    "cartilage"
+   ],
+   "triangles": 1430,
+   "visible": true,
+   "moves_with": null,
+   "fit": {
+    "mean_mm": 0.94,
+    "max_mm": 3.97,
+    "bp3d": "FMA23464"
+   },
+   "cut_caps": 38
+  },
+  {
+   "id": "recurrent_interosseous_artery",
+   "name": "Recurrent interosseous artery",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Recurrent interosseous artery",
+   "atlas": "Recurrent interosseous artery.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "artery"
+   ],
+   "triangles": 1728,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "subtendinous_bursa_of_triceps_brachii_muscle",
+   "name": "Subtendinous bursa of triceps brachii muscle",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Subtendinous bursa of triceps brachii muscle",
+   "atlas": "Subtendinous bursa of triceps brachii muscle.r",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "bursa"
+   ],
+   "triangles": 1472,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "superficial_branch_of_radial_nerve",
+   "name": "Superficial branch of radial nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Superficial branch of radial nerve",
+   "atlas": "Superficial branch of radial nerve.r",
+   "kind": "curve",
+   "spec": [
+    "Superficial radial nerve"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 1090,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "superficial_head_of_pronator_teres",
+   "name": "Superficial head of pronator teres",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Superficial head of pronator teres",
+   "atlas": "Superficial head of pronator teres.r",
+   "kind": "mesh",
+   "spec": [
+    "Pronator teres"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 2562,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 10
+  },
+  {
+   "id": "superior_ulnar_collateral_artery",
+   "name": "Superior ulnar collateral artery",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Superior ulnar collateral artery",
+   "atlas": "Superior ulnar collateral artery.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "artery"
+   ],
+   "triangles": 1728,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "supinator_insertion",
+   "name": "Supinator (insertion)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Supinator (insertion)",
+   "atlas": "Supinator.er",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "insertion"
+   ],
+   "triangles": 1320,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "supinator_origin",
+   "name": "Supinator (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Supinator (origin)",
+   "atlas": "Supinator.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 484,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "supinator",
+   "name": "Supinator",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Supinator",
+   "atlas": "Supinator.r",
+   "kind": "mesh",
+   "spec": [
+    "Supinator"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 2754,
+   "visible": true,
+   "moves_with": null
+  },
+  {
+   "id": "triceps_brachii_muscle_insertion",
+   "name": "Triceps brachii muscle (insertion)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Triceps brachii muscle (insertion)",
+   "atlas": "Triceps brachii muscle.er",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "insertion"
+   ],
+   "triangles": 904,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "ulna",
+   "name": "Ulna",
+   "group": "bones",
+   "file": "models/bones.glb",
+   "node": "Ulna",
+   "atlas": "Ulna.r",
+   "kind": "mesh",
+   "spec": [
+    "Proximal ulna"
+   ],
+   "extra": false,
+   "status": "replaced",
+   "source": "BodyParts3D FMA23467, ICP-fitted to Z-Anatomy",
+   "materials": [
+    "bone",
+    "cartilage"
+   ],
+   "triangles": 2422,
+   "visible": true,
+   "moves_with": null,
+   "fit": {
+    "mean_mm": 0.75,
+    "max_mm": 4.3,
+    "bp3d": "FMA23467"
+   },
+   "cut_caps": 43
+  },
+  {
+   "id": "ulnar_artery",
+   "name": "Ulnar artery",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Ulnar artery",
+   "atlas": "Ulnar artery.r",
+   "kind": "curve",
+   "spec": [
+    "Ulnar artery"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "artery"
+   ],
+   "triangles": 1186,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "ulnar_collateral_ligament",
+   "name": "Ulnar collateral ligament",
+   "group": "ligaments",
+   "file": "models/ligaments.glb",
+   "node": "Ulnar collateral ligament",
+   "atlas": "Ulnar collateral ligament.r",
+   "kind": "mesh",
+   "spec": [
+    "MCL anterior bundle",
+    "MCL posterior bundle",
+    "MCL transverse bundle"
+   ],
+   "extra": false,
+   "status": "partial",
+   "source": "Z-Anatomy",
+   "materials": [
+    "ligament"
+   ],
+   "triangles": 608,
+   "visible": true,
+   "moves_with": null,
+   "note": "one atlas object for the whole MCL; anterior, posterior and transverse bundles not separated",
+   "smoothed_max_mm": 0.3
+  },
+  {
+   "id": "ulnar_head_of_extensor_carpi_ulnaris",
+   "name": "Ulnar head of extensor carpi ulnaris",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Ulnar head of extensor carpi ulnaris",
+   "atlas": "Ulnar head of extensor carpi ulnaris.r",
+   "kind": "mesh",
+   "spec": [
+    "ECU"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 1160,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3,
+   "cut_caps": 38
+  },
+  {
+   "id": "ulnar_head_of_flexor_carpi_ulnaris_origin",
+   "name": "Ulnar head of flexor carpi ulnaris (origin)",
+   "group": "attachments",
+   "file": "models/attachments.glb",
+   "node": "Ulnar head of flexor carpi ulnaris (origin)",
+   "atlas": "Ulnar head of flexor carpi ulnaris.or",
+   "kind": "mesh",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "origin"
+   ],
+   "triangles": 2317,
+   "visible": false,
+   "moves_with": null
+  },
+  {
+   "id": "ulnar_head_of_flexor_carpi_ulnaris",
+   "name": "Ulnar head of flexor carpi ulnaris",
+   "group": "muscles",
+   "file": "models/muscles.glb",
+   "node": "Ulnar head of flexor carpi ulnaris",
+   "atlas": "Ulnar head of flexor carpi ulnaris.r",
+   "kind": "mesh",
+   "spec": [
+    "FCU"
+   ],
+   "extra": false,
+   "status": "smoothed",
+   "source": "Z-Anatomy",
+   "materials": [
+    "muscle",
+    "tendon"
+   ],
+   "triangles": 4424,
+   "visible": true,
+   "moves_with": null,
+   "smoothed_max_mm": 0.3,
+   "cut_caps": 74
+  },
+  {
+   "id": "ulnar_nerve",
+   "name": "Ulnar nerve",
+   "group": "nerves",
+   "file": "models/nerves.glb",
+   "node": "Ulnar nerve",
+   "atlas": "Ulnar nerve.r",
+   "kind": "curve",
+   "spec": [
+    "Ulnar nerve"
+   ],
+   "extra": false,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "nerve"
+   ],
+   "triangles": 1316,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 44
+  },
+  {
+   "id": "ulnar_veins",
+   "name": "Ulnar veins",
+   "group": "vessels",
+   "file": "models/vessels.glb",
+   "node": "Ulnar veins",
+   "atlas": "Ulnar veins.r",
+   "kind": "curve",
+   "spec": [],
+   "extra": true,
+   "status": "ok",
+   "source": "Z-Anatomy",
+   "materials": [
+    "vein"
+   ],
+   "triangles": 898,
+   "visible": true,
+   "moves_with": null,
+   "cut_caps": 22
+  },
+  {
+   "id": "lateral_ulnar_collateral_ligament_lucl",
+   "name": "Lateral ulnar collateral ligament (LUCL)",
+   "group": "ligaments",
+   "file": null,
+   "node": null,
+   "atlas": null,
+   "spec": [
+    "Lateral ulnar collateral ligament (LUCL)"
+   ],
+   "extra": false,
+   "status": "missing",
+   "todo": "build as a band/tube between published attachment points (sources: owner, Session 2 question 3)"
+  },
+  {
+   "id": "accessory_lateral_collateral_ligament",
+   "name": "Accessory lateral collateral ligament",
+   "group": "ligaments",
+   "file": null,
+   "node": null,
+   "atlas": null,
+   "spec": [
+    "Accessory lateral collateral ligament"
+   ],
+   "extra": false,
+   "status": "missing",
+   "todo": "build as a band/tube between published attachment points (sources: owner, Session 2 question 3)"
+  },
+  {
+   "id": "bicipital_aponeurosis",
+   "name": "Bicipital aponeurosis",
+   "group": "muscles",
+   "file": null,
+   "node": null,
+   "atlas": null,
+   "spec": [
+    "Bicipital aponeurosis"
+   ],
+   "extra": false,
+   "status": "missing",
+   "todo": "build as a band/tube between published attachment points (sources: owner, Session 2 question 3)"
+  },
+  {
+   "id": "radial_recurrent_artery_leash_of_henry",
+   "name": "Radial recurrent artery (leash of Henry)",
+   "group": "vessels",
+   "file": null,
+   "node": null,
+   "atlas": null,
+   "spec": [
+    "Radial recurrent artery (leash of Henry)"
+   ],
+   "extra": false,
+   "status": "missing",
+   "todo": "build as a band/tube between published attachment points (sources: owner, Session 2 question 3)"
+  }
+ ]
+}

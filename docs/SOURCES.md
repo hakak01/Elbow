@@ -1,0 +1,28 @@
+# Sources for the missing / partial structures (answer to Session 2, question 3)
+
+All checked in PubMed on 2026-12-07. **Open** = free full text (PubMed Central); Claude can read it directly.
+**Owner** = paywalled: download the PDF through your hospital/university library and put it in `data/upload/`
+(git-ignored, never committed: the PDFs are copyrighted; only the numbers we use are written into data/*.json).
+
+| Structure | Main source (what it gives) | Access |
+|---|---|---|
+| LUCL | Camp CL et al. J Shoulder Elbow Surg 2019;28(4):665–670. PMID 30527739, doi 10.1016/j.jse.2018.09.019. CT-digitised, 10 elbows: origin centre 10.7 mm distal to lateral epicondyle, 8.2 mm from capitellar margin; insertion centre 3.3 mm distal to supinator-crest apex; footprint areas 26.0 / 22.9 mm². Also RCL and annular ligament. | Owner |
+| LUCL, RCL (check) | Bernholt DL et al. Orthop J Sports Med 2020;8(10):2325967120961373. PMID 33195726, PMC7607793, doi 10.1177/2325967120961373. LUCL humeral footprint 7.1 mm anterior / 9.8 mm distal to lateral epicondyle; ulnar centre 1.4 mm anterior / 2.4 mm proximal to supinator tubercle. | Open |
+| LUCL (classic) | Cohen MS, Hastings H. J Bone Joint Surg Am 1997;79(2):225–233. PMID 9052544. Olsen BS et al. J Shoulder Elbow Surg 1996;5(2):103–112. PMID 8742873. Imatani J et al. J Shoulder Elbow Surg 1999;8(6):625–627. PMID 10633901. | Owner |
+| Accessory LCL | Martin BF. J Anat 1958;92(3):473–482. PMID 13563324, PMC1245018 (classic description). Barnes JW et al. "The annular ligament – revisited." J Shoulder Elbow Surg 2018;27(1):e16–e19. PMID 28993111, doi 10.1016/j.jse.2017.07.031 (19 elbows; band widths 3.6–3.9 mm). | Martin: Open. Barnes: Owner |
+| MCL anterior, posterior, transverse bundles | Camp CL et al. Orthop J Sports Med 2018;6(3):2325967118762751. PMID 29637082, PMC5888833, doi 10.1177/2325967118762751. All 3 bundles, CT-digitised footprints (AB insertion 29.7 mm long, 187.6 mm²; PB, TL areas). | Open |
+| MCL anterior bundle (check) | Frangiamore SJ et al. Am J Sports Med 2018;46(3):687–694. PMID 29266961, doi 10.1177/0363546517743749 (AB 8.5 mm distal, 7.8 mm lateral to medial epicondyle; 1.5 mm distal to sublime tubercle). Dugas JR et al. J Shoulder Elbow Surg 2007;16(5):657–660. PMID 17583541, doi 10.1016/j.jse.2006.11.009. Saengsirinavin P et al. Indian J Orthop 2022;56(8):1417–1423. PMID 35928665, PMC9283635 (56 elbows, AB width 6.2 mm). | Frangiamore, Dugas: Owner. Saengsirinavin: Open |
+| MCL (review / classic) | Labott JR et al. World J Orthop 2018;9(6):78–84. PMID 29984194, PMC6033709. Morrey BF, An KN. Clin Orthop Relat Res 1985;(201):84–90. PMID 4064425. | Labott: Open. Morrey: Owner |
+| Bicipital aponeurosis | Eames MH et al. J Bone Joint Surg Am 2007;89(5):1044–1049. PMID 17473142, doi 10.2106/JBJS.D.02992 (3 layers, wraps the ulnar flexors). Snoeck O et al. Surg Radiol Anat 2014;36(7):713–719. PMID 24414231, doi 10.1007/s00276-013-1254-6 (50 cadavers). Caetano EB et al. Rev Bras Ortop 2018;53(1):75–81. PMID 29367910, PMC5771790 (length 4.5–6.2 cm, width 0.5–2.6 cm). Blasi M et al. Skeletal Radiol 2019;48(3):395–404. PMID 30187110, doi 10.1007/s00256-018-3043-0 (width 11.2 mm, thickness 0.85 mm). | Caetano: Open. Others: Owner |
+| Radial recurrent artery (leash of Henry) | Zeltser DW, Strauch RJ. J Shoulder Elbow Surg 2016;25(2):283–288. PMID 26620279, doi 10.1016/j.jse.2015.08.042 (17 arms: crosses volar to the biceps tendon 4 mm proximal and 15.4 mm volar to the tuberosity). Yamaguchi K et al. J Bone Joint Surg Am 1997;79(11):1653–1662. PMID 9384425, doi 10.2106/00004623-199711000-00007 (lateral arcade: joins the radial collateral a.). | Owner |
+| Textbooks (to settle conflicts) | Morrey's The Elbow and Its Disorders, 5th ed. (Elsevier 2018), anatomy chapter. Gray's Anatomy, 42nd ed. (Elsevier 2020), elbow and cubital fossa. | Owner |
+
+## How they will be used (next ligament session)
+1. Mark the needed bony landmarks on the BodyParts3D bones: supinator crest apex / tubercle, sublime tubercle,
+   capitellar articular margin, radiocapitellar and ulnohumeral joint lines (plus the ones in data/landmarks.json).
+2. Place each footprint centre by the published mm distances (mean values), scaled by transepicondylar width
+   where the paper gives it; footprint size from the published areas.
+3. Build each ligament as a flat band (published width/thickness) from origin footprint to insertion footprint,
+   wrapped over the bone so it never passes through it; the artery and aponeurosis as tubes/sheets along the
+   described course. Every point gets its source in data/structures.json; where two papers disagree, use the one
+   with CT digitisation (Camp) and report the difference.

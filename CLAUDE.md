@@ -19,8 +19,12 @@
 - BodyParts3D mirror (more detailed bones): data/raw/bp3d, STL in mm. Clone with --filter=blob:none, check out single files. NEVER run `git ls-tree -l` on it.
 
 ## File map
-- SPEC.md (full task), PROGRESS.md, CREDITS.md, INVENTORY.md (Session 1 report)
-- tools/zdump.py — bpy: every atlas object → data/raw/z_objects.tsv (box, triangles, crop triangles, edge mm)
-- tools/inventory.py — matches data/needed.json against the dump → INVENTORY.md + short summary
-- data/needed.json — Version 1 structure list with Z-Anatomy name patterns and findings
-- Planned: models/*.glb, data/structures.json, landmarks.json, checks.json, src/*.js, index.html
+- SPEC.md (full task), PROGRESS.md, CREDITS.md, INVENTORY.md (Session 1 report), docs/SOURCES.md (papers for missing items)
+- tools/zdump.py — bpy: every atlas object → data/raw/z_objects.tsv; tools/inventory.py → INVENTORY.md
+- tools/build_models.py — Session 2 build (bpy, ~35 s): extract → bone swap → landmarks → crop → smooth → export
+  models/*.glb (meshopt), data/raw/models_raw/*.glb (uncompressed, for Python tools), data/landmarks.json, data/structures.json
+- tools/ecfg.py (what goes in, groups, materials, colours), landmarks.py (fits; runs alone on data/raw/bones_full.npz),
+  crop.py (cut + caps), structures.py; from Shoul3er-vr: boneswap.py, subdiv.py, glbio.py
+- data/needed.json (SPEC list + name patterns), landmarks.json, structures.json
+- Frames: atlas = metres, +z up, +y posterior; model/glTF = (atlas x, z, -y): +y up, +z anterior; right arm lateral = -x
+- data/upload/ = owner's PDFs (git-ignored, never commit). Planned: data/checks.json, src/*.js, index.html
