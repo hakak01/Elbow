@@ -1,6 +1,7 @@
-# PROGRESS (updated 2026-12-08, fix C option A done; ligament session merged to main)
+# PROGRESS (updated 2026-12-08, fix C option A done and merged to main)
 
-## Fix C, option A (owner: 12 yes, 13 yes, 16 "A with Ablove", 17 yes = ligament session merged to main)
+## Fix C, option A (owner: 12 yes, 13 yes, 16 "A with Ablove", 17 yes = ligament session merged to main;
+## 18 yes = keep the 4.6 mm nerve move, fix the 90 deg gap in fix B; 19 later; 20 yes = merged to main)
 - Problem found: the atlas front capsule ran INSIDE the brachialis over the whole front of the joint (~500 of 3456
   capsule points, from 8 mm below to 41 mm above the coronoid tip); the brachialis touched the ulna 5-6 mm below the tip.
 - tools/fix_coronoid.py (run after build_ligaments, before build_rig; ~4 min). Works in the rig rest pose (joint
@@ -162,18 +163,15 @@ C. Median nerve rest course ~5 mm closer to the coronoid in extension (Hackl); c
 D. Calfee: settle the view from the PDF; then re-route the deep branch in the supinator only with a source.
 
 ## Open questions for the owner
-4-13, 16, 17 answered (see the sections above). Still open:
+4-13, 16-20 answered (see the sections above). Still open:
 8. PIN enters the supinator 14 mm below the RC joint in the atlas (Calfee implies ~21 mm): fix only with a source.
 14. PB lengthens 4.3 mm from 0 to 90 deg (Camp: isometric; Morrey & An: lengthens). Keep it, or upload a paper with
     the PB origin position (Morrey & An 1985, or Camp 2018 Fig. 3)? Same for the transverse bundle.
 15. Accessory LCL: upload Barnes 2018 or Martin 1958 (PDF) if you want it built.
-18. Fix C trade-off: at 90 deg the median nerve is 0.8 mm from the capsule (Miller 10 mm). Keep the full 4.6 mm nerve
-    move (Hackl extension PASS) and solve 90 deg in fix B (flexion shapes)? My advice: yes. Or move it less (3 mm:
-    extension ~7.5, still PASS).
-19. Capsule thickness: atlas 0.5 mm; Shimura / Nimura 1.7-2.6 mm at the tip. Thicken it near the coronoid? It would
-    push the brachialis and nerve ~1-2 mm forward (median-tip extension ~7.5-8.5, near the FAIL edge at 8.0).
-20. Merge this session to main?
+19 (LATER, owner): capsule thickness is the atlas 0.5 mm; Shimura 2016 / Nimura 2024 give 1.7-2.6 mm at the tip.
+    Thickening it pushes the brachialis and nerve ~1-2 mm forward (median-tip extension ~7.5-8.5, FAIL edge 8.0).
 
 ## Next
-- Owner answers 18-20; then Session 5 (VR viewer), then corrective shapes (fix B: capsule folding in deep flexion,
-  median nerve away from the capsule at 90 deg, Hackl 90 deg rows).
+- Session 5 (VR viewer), then corrective shapes (fix B: capsule folding in deep flexion, median nerve away from the
+  capsule at 90 deg (Miller 10 mm; now 0.8), Hackl 90 deg rows). Keep the 4.6 mm nerve move (owner 18).
+- Later (owner 19): thicker capsule near the coronoid tip (1.7-2.6 mm).
