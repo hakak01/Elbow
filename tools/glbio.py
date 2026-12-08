@@ -131,3 +131,44 @@ def append(path, objects, colours, drop=()):
         fh.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(blob)))
         fh.write(struct.pack('<II', len(js), 0x4E4F534A)); fh.write(js)
         fh.write(struct.pack('<II', len(blob), 0x004E4942)); fh.write(bytes(blob))
+
+
+def set_positions(path, new):
+    """Overwrite vertex positions (and normals) of existing nodes in place, same vertex counts (Elbow fix C).
+    new: {node name: [verts per primitive]}. Running it twice with the same data gives the same file."""
+    b = bytearray(open(path, 'rb').read()); n = struct.unpack('<I', b[12:16])[0]
+    j = json.loads(bytes(b[20:20 + n])); binp = 20 + n + 8
+    def put(i, arr):
+        a = j['accessors'][i]; bv = j['bufferViews'][a['bufferView']]
+        assert a['componentType'] == 5126 and a['count'] == len(arr) and bv.get('byteStride', 12) == 12
+        off = binp + bv.get('byteOffset', 0) + a.get('byteOffset', 0)
+        arr = np.ascontiguousarray(arr, np.float32); b[off:off + arr.nbytes] = arr.tobytes()
+        a['min'] = arr.min(0).tolist(); a['max'] = arr.max(0).tolist()
+    for nd in j['nodes']:
+        if nd.get('name') not in new or 'mesh' not in nd:
+            continue
+        for p, v in zip(j['meshes'][nd['mesh']]['primitives'], new[nd['name']]):
+            put(p['attributes']['POSITION'], v)
+            if 'NORMAL' in p['attributes']:
+                ia = j['accessors'][p['indices']]; ib = j['bufferViews'][ia['bufferView']]
+                off = binp + ib.get('byteOffset', 0) + ia.get('byteOffset', 0)
+                f = np.frombuffer(bytes(b), CT[ia['componentType']], ia['count'], off).astype(np.int64).reshape(-1, 3)
+                put(p['attributes']['NORMAL'], vertex_normals(np.asarray(v, float), f))
+    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
+    rest = bytes(b[20 + n:])                                            # binary chunk (header + data)
+    with open(path, 'wb') as fh:
+        fh.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + len(rest)))
+        fh.write(struct.pack('<II', len(js), 0x4E4F534A)); fh.write(js); fh.write(rest)
+
+
+def extras(path, **kv):
+    """Read (and with keywords, set) asset.extras of a GLB, e.g. a marker that a fix was applied."""
+    b = open(path, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]
+    j = json.loads(b[20:20 + n]); ex = j.setdefault('asset', {}).setdefault('extras', {})
+    if kv:
+        ex.update(kv)
+        js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
+        with open(path, 'wb') as fh:
+            fh.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + len(b) - 20 - n))
+            fh.write(struct.pack('<II', len(js), 0x4E4F534A)); fh.write(js); fh.write(b[20 + n:])
+    return ex

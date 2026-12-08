@@ -25,7 +25,9 @@ lateral capsulo-aponeurotic membrane 4.8 +/- 1.2 mm, anterior / posterior humero
 Not built (no free source with positions): MCL transverse bundle, accessory LCL. Camp 2019 (LUCL/RCL, owner PDF)
 would allow a CT-based cross-check of the Bernholt footprints.
 
-Fix C sources (capsule and brachialis on the coronoid; proposal in PROGRESS.md, not applied):
+Fix C sources (capsule and brachialis on the coronoid). Option A APPLIED 2026-12-08 with the owner's choice, Ablove
+(tools/fix_coronoid.py, data/fix_coronoid.json; check rows cap_cor_ab, bra_cor_ab in data/checks.json). Weber,
+Shimura/Nimura and Omid were not used for positions (alternatives in the check notes):
 | Item | Source | Access |
 |---|---|---|
 | Capsule 2.36 +/- 0.39 mm, brachialis 10.13 +/- 1.6 mm below the coronoid tip (histology, n = 8) | Ablove RH et al. Clin Orthop Relat Res 2006;449:259-261. PMID 16672900, doi 10.1097/01.blo.0000218729.59838.bc | abstract |

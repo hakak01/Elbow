@@ -1,4 +1,32 @@
-# PROGRESS (updated 2026-12-07, ligament session done; fix C measured, waiting for the owner)
+# PROGRESS (updated 2026-12-08, fix C option A done; ligament session merged to main)
+
+## Fix C, option A (owner: 12 yes, 13 yes, 16 "A with Ablove", 17 yes = ligament session merged to main)
+- Problem found: the atlas front capsule ran INSIDE the brachialis over the whole front of the joint (~500 of 3456
+  capsule points, from 8 mm below to 41 mm above the coronoid tip); the brachialis touched the ulna 5-6 mm below the tip.
+- tools/fix_coronoid.py (run after build_ligaments, before build_rig; ~4 min). Works in the rig rest pose (joint
+  closed) and writes back to the atlas pose with the same weights build_rig uses (error < 0.01 mm):
+  1. Capsule front wall laid back onto the bones as a taut sheet (spans the fossae, ~0.5 mm sag), attached on the
+     coronoid from 2.36 mm below the tip (Ablove 2006: 2.36 +/- 0.39); above that line ~1.1 mm off the tip. Median
+     move 3.4 mm (max 7.4). Mesh refined near the tip (6912 -> 19782 triangles) so it can wrap the tip. Thickness
+     kept at the atlas 0.5 mm (Shimura: 1.7-2.6 mm, not modelled).
+  2. Brachialis: deep surface >= 1.5 mm in front of the capsule (0.5 gap + 1.0 because capsule and muscle follow the
+     bones differently when the elbow straightens), >= 1.3 mm off the ulna above 10.13 mm (Ablove), and laid on the
+     ulna below that where the capsule ends (~11 mm).
+  3. Median nerve moved towards the coronoid tip (smooth bump, 15 mm wide) until it meets the brachialis: 4.6 mm.
+- Checks: 81 rows (2 new: cap_cor_ab, bra_cor_ab): 43 PASS, 25 FAIL, 12 INFO, 1 OWNER (was 41 / 25 / 12 / 1).
+  New PASS: capsule attaches 2.16 mm below the tip (Ablove 2.36, pass 1.58-3.14); brachialis reaches the ulna 11.1 mm
+  (10.13, 6.93-13.33); median nerve-coronoid tip in extension 6.4 mm (Hackl 5.4, 2.8-8.0; was 10.5 FAIL).
+  Changed, still PASS: median-tip at 90 deg 8.8 -> 5.5 (9.1, 4.5-13.7); median-anterior trochlea (M2) 7.3 -> 4.8 (4.8).
+  Newly FAIL: mil_cap_med_flex: median nerve-capsule 3.2 mm straight but 0.8 mm at 90 deg (Miller: 2-4 -> 10).
+  Still FAIL: mil_cap_med_90 2.6 -> 0.8 (Miller 10, 6-13); med_cor_diff -0.9 (Hackl +3.7: the gap should GROW with
+  flexion). Both need flexion shapes (fix B).
+- Overlaps (posed): capsule points inside the brachialis: extension 196, 90 deg 76, 140 deg 98 of ~10k (max 0.7 mm
+  deep; atlas had ~14 % of the capsule inside, several mm). Median nerve inside the brachialis: 1 / 7 / 77 points.
+  The atlas nerve already ran inside other structures; after the move: deep head of pronator teres 34 -> 56 points
+  (1.5 -> 1.9 mm deep), ulnar artery 36 -> 51 (1.3 -> 1.6), superficial head of pronator teres 191 -> 177 (5.3 -> 3.6).
+- Bone collisions (points newly > 1 mm in bone, check_rig): extension unchanged. Ligaments (mostly capsule): 90 deg
+  89-108 -> 107-149, 140 deg 146-165 -> 298-355 (~3 % of the capsule), where the coronoid enters its fossa (the real
+  capsule folds there: fix B). Brachialis at 140 deg 620 -> ~696.
 
 ## Ligament session (free papers only; nothing else in the rig changed)
 - Built 4 bands between published footprints (tools/build_ligaments.py -> ligfoot.py, band.py), replacing the atlas
@@ -30,16 +58,6 @@
   INFO (by construction): PB origin-AB origin 5.9; PB length 0 deg; LUCL insertion 24.6 below the RC line;
   atlas annular ligament centre 17.0 above the tubercle (Bernholt 17.3).
 - Not built (TODO, need sources): MCL transverse bundle (no origin position in free text), accessory LCL.
-
-## Fix C (measured, NOT applied: owner decision needed, question 16)
-- With the atlas UCL sheet gone, the line coronoid tip -> median nerve (extension, 10.7 mm to the nerve centre)
-  crosses: brachialis 1.5-4.1 mm, capsule 4.9-5.4 mm, then ~4 mm of empty space. At 90 deg: 8.9 mm, brachialis only.
-- Wrong layer order in the atlas: brachialis reaches the ulna 5.2 mm from the coronoid tip, the capsule 8.2 mm.
-  Papers: capsule 2.36 +/- 0.39 mm below the tip (Ablove 2006, histology, n = 8), 5.9 (Weber 2009), ~5-6 incl.
-  cartilage (Shimura 2016 / Nimura 2024, n = 17); brachialis 10.13 +/- 1.6 (Ablove), 12.1 (Weber). Capsule
-  thickness at the tip 1.7 / 2.6 mm (Shimura, 2 samples); anterior humeroradial capsule 1.3 +/- 0.4 (Fukai).
-- Dry run (not saved): median nerve 2 / 4 mm towards the tip (smooth, 15 mm wide): Hackl extension 10.5 -> 8.7 / 7.0
-  (5.4, pass 2.8-8.0), 90 deg 8.8 -> 7.2 / 5.8 (9.1, pass 4.5-13.7), Miller rows unchanged. 4 mm touches the capsule.
 
 ## Session 4 follow-up 5 (owner answers to questions 9-11; nothing rebuilt, checks still 30 / 21 / 8 / 1)
 - Q9 yes: Arrigoni rows measure the PIN (deep branch) only (kept; pin_rh_sup stays FAIL).
@@ -144,19 +162,18 @@ C. Median nerve rest course ~5 mm closer to the coronoid in extension (Hackl); c
 D. Calfee: settle the view from the PDF; then re-route the deep branch in the supinator only with a source.
 
 ## Open questions for the owner
-4-11 answered (see the follow-up sections). 8 still open: PIN enters the supinator 14 mm below the RC joint in the
-atlas (Calfee implies ~21 mm): fix only with a source (TODO).
-12. Camp 2018 says "AB origin 5.4 mm from the centre of the PB INSERTION"; I read it as PB ORIGIN (the PB insertion is
-    16 mm away on the olecranon). OK?
-13. Frangiamore (via Labott): "7.8 mm lateral (anterior)" to the medial epicondyle: used as ANTERIOR. OK?
-14. PB lengthens 4.3 mm from 0 to 90 deg (Camp: isometric; Morrey & An: lengthens). Keep it, or can you upload a
-    paper with the PB origin position (Morrey & An 1985, or Camp 2018 Fig. 3)? Same for the transverse bundle.
+4-13, 16, 17 answered (see the sections above). Still open:
+8. PIN enters the supinator 14 mm below the RC joint in the atlas (Calfee implies ~21 mm): fix only with a source.
+14. PB lengthens 4.3 mm from 0 to 90 deg (Camp: isometric; Morrey & An: lengthens). Keep it, or upload a paper with
+    the PB origin position (Morrey & An 1985, or Camp 2018 Fig. 3)? Same for the transverse bundle.
 15. Accessory LCL: upload Barnes 2018 or Martin 1958 (PDF) if you want it built.
-16. Fix C: A) next session rebuild the capsule near the coronoid (attach it X mm below the tip, deep to the
-    brachialis), move the brachialis insertion edge down to ~10-12 mm, then move the median nerve towards the tip;
-    B) only move the nerve now (3.5 mm); C) wait and do it with fix B (flexion shapes). If A: which capsule number,
-    Ablove 2.4 mm (histology) or Weber 5.9 / Shimura ~5 mm?
-17. Merge this session to main?
+18. Fix C trade-off: at 90 deg the median nerve is 0.8 mm from the capsule (Miller 10 mm). Keep the full 4.6 mm nerve
+    move (Hackl extension PASS) and solve 90 deg in fix B (flexion shapes)? My advice: yes. Or move it less (3 mm:
+    extension ~7.5, still PASS).
+19. Capsule thickness: atlas 0.5 mm; Shimura / Nimura 1.7-2.6 mm at the tip. Thicken it near the coronoid? It would
+    push the brachialis and nerve ~1-2 mm forward (median-tip extension ~7.5-8.5, near the FAIL edge at 8.0).
+20. Merge this session to main?
 
 ## Next
-- Owner answers 12-17 -> fix C; then Session 5 (VR viewer), then corrective shapes (fix B).
+- Owner answers 18-20; then Session 5 (VR viewer), then corrective shapes (fix B: capsule folding in deep flexion,
+  median nerve away from the capsule at 90 deg, Hackl 90 deg rows).

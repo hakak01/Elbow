@@ -36,7 +36,16 @@
   Bands are laid in the rig rest pose, moved back to the atlas pose with rig_weights band weights, appended to
   data/raw/models_raw/ligaments.glb (glbio.append) -> data/ligaments.json + structures.json entries.
   ecfg.REPLACED leaves out the atlas 'Ulnar collateral ligament' and 'Radial collateral ligament'.
-  Full rebuild order: build_models -> build_ligaments -> build_rig -> opensim_axes -> check_rig -> check -> sections
+  Full rebuild order: build_models -> build_ligaments -> fix_coronoid -> build_rig -> opensim_axes -> check_rig
+  -> check -> sections
+- tools/fix_coronoid.py — fix C option A (~4 min, AFTER build_ligaments, BEFORE build_rig): anterior capsule laid
+  onto the bones deep to the brachialis, attached 2.36 mm below the coronoid tip (Ablove 2006); brachialis off the
+  ulna above 10.13 mm and on it below; median nerve moved towards the tip until it meets the brachialis. Works in
+  the rig REST pose: restmap.py (atlas <-> rest with the exact build_rig weights; coronoid Frame), hfield.py (lines along one
+  direction, taut-sheet 'membrane', red-green refine, winding number, shell partner, attach_tip). Capsule triangles
+  near the tip refined 6912 -> ~19.8k. Writes models_raw ligaments/muscles/nerves.glb in place (glbio.set_positions /
+  append) with asset.extras.fix_coronoid = true: a 2nd run refuses (rerun build_models + build_ligaments first).
+  Report: data/fix_coronoid.json.
 - tools/opensim_axes.py — Holzbaur 2005 axis check (data/raw/opensim/: Arm26 + MyoArm downloads) → rig.json opensim_check
 - tools/check_rig.py — poses the rig, bone/tissue collision table → data/raw/check_rig.txt + rig.json collision_check
 - tools/check.py — Session 4 accuracy checks (~4 s, after build_rig.py): data/checks.json (definitions, pass ranges,
@@ -44,11 +53,12 @@
   Calfee lateral view + supinator SDF): tools/check_pin.py. Miller 1995 slices (nerve-capsule/bone in 1 mm slices,
   median of the 5 possible 5 mm grids): tools/check_miller.py. Geometry: tools/check_geom.py
   (posed landmarks, nerve centre lines by Laplacian shrink of the tubes, Cyl = angle around the forearm axis).
-  Ligament rows (lig_*): tools/check_lig.py (footprints from data/ligaments.json, posed with the rig).
+  Ligament rows (lig_*): tools/check_lig.py (footprints from data/ligaments.json, posed with the rig); also the
+  Ablove rows cap_cor_ab / bra_cor_ab (attach_tip: first tissue point < 0.5 mm from the ulna, sagittal slab).
   'PIN' = Z-Anatomy 'Deep branch of radial nerve' (its 'Posterior interosseous nerve' object runs deeper, from 27 mm).
 - tools/sections.py — check 5: 5 mm slices at 90° flexion → data/raw/sections_90.svg + .txt (nerve-bone distances)
 - data/needed.json (SPEC list + name patterns), landmarks.json, structures.json (moves_with = mean skin weights), rig.json,
-  ligaments.json (ligament landmarks + footprints, rest pose)
+  ligaments.json (ligament landmarks + footprints, rest pose), fix_coronoid.json (fix C constants, sources, results)
 - Frames: atlas = metres, +z up, +y posterior; model/glTF = (atlas x, z, -y): +y up, +z anterior; right arm lateral = -x
 - Rig angles: flexion + = flexion (0 = straight); rotation + = supination, 0 = thumb up at 90° (radial styloid method)
 - data/upload/ = owner's PDFs (git-ignored, never commit). Planned: src/*.js, index.html

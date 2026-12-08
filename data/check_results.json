@@ -154,19 +154,19 @@
   },
   {
    "id": "med_cor_ext",
-   "model": 10.472,
+   "model": 6.445,
    "expected": 5.4,
    "range": [
     2.8,
     8.0
    ],
    "unit": "mm",
-   "result": "FAIL",
-   "note": "model 10.7, x0.982 size; to nerve surface 9.1 mm (tube radius 1.5 mm); sagittal view 9.7 mm (nerve 4.6 mm medial there)"
+   "result": "PASS",
+   "note": "model 6.6, x0.982 size; to nerve surface 5.0 mm (tube radius 1.5 mm); sagittal view 6.0 mm (nerve 2.9 mm medial there)"
   },
   {
    "id": "med_cor_90",
-   "model": 8.751,
+   "model": 5.516,
    "expected": 9.1,
    "range": [
     4.5,
@@ -174,11 +174,11 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "model 8.9, x0.982 size; to nerve surface 7.3 mm (tube radius 1.6 mm); sagittal view 5.5 mm (nerve 12.1 mm medial there)"
+   "note": "model 5.6, x0.982 size; to nerve surface 4.0 mm (tube radius 1.6 mm); sagittal view 3.5 mm (nerve 4.9 mm medial there)"
   },
   {
    "id": "med_cor_diff",
-   "model": -1.721,
+   "model": -0.928,
    "expected": "+3.7 (95% CI of the mean change 2.04-5.36)",
    "range": [
     2.04,
@@ -262,7 +262,7 @@
   },
   {
    "id": "med_tro_ext",
-   "model": 15.843,
+   "model": 21.047,
    "expected": 22,
    "range": [
     -16,
@@ -270,7 +270,7 @@
    ],
    "unit": "%",
    "result": "PASS",
-   "note": "crosses the slice 19.7 mm in front of the flexion axis"
+   "note": "crosses the slice 16.8 mm in front of the flexion axis"
   },
   {
    "id": "med_tro_90",
@@ -282,7 +282,7 @@
    ],
    "unit": "%",
    "result": "FAIL",
-   "note": "does not cross the slice in front of the joint: closest to the flexion axis 9.3 mm above the slice (19.2 mm in front)"
+   "note": "does not cross the slice in front of the joint: closest to the flexion axis 8.2 mm above the slice (16.9 mm in front)"
   },
   {
    "id": "med_tro_diff",
@@ -298,7 +298,7 @@
   },
   {
    "id": "med_ant_ext",
-   "model": 7.262,
+   "model": 4.803,
    "expected": 4.8,
    "range": [
     1.8,
@@ -306,7 +306,7 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "model 7.4, x0.982 size; crosses the slice 19.7 mm in front of the flexion axis"
+   "note": "model 4.9, x0.982 size; crosses the slice 16.8 mm in front of the flexion axis"
   },
   {
    "id": "med_ant_90",
@@ -318,7 +318,7 @@
    ],
    "unit": "mm",
    "result": "FAIL",
-   "note": "does not cross the slice in front of the joint: closest to the flexion axis 9.3 mm above the slice (19.2 mm in front)"
+   "note": "does not cross the slice in front of the joint: closest to the flexion axis 8.2 mm above the slice (16.9 mm in front)"
   },
   {
    "id": "med_ant_diff",
@@ -396,7 +396,7 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "18 points"
+   "note": "16 points"
   },
   {
    "id": "rot_med_90",
@@ -408,7 +408,7 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "100 points"
+   "note": "109 points"
   },
   {
    "id": "rot_rad_ext",
@@ -556,7 +556,7 @@
   },
   {
    "id": "mil_cap_rad_90",
-   "model": 10.096,
+   "model": 11.691,
    "expected": "7.2 mm (5-10; 6 elbows, Table II)",
    "range": [
     5,
@@ -564,7 +564,7 @@
    ],
    "unit": "mm",
    "result": "FAIL",
-   "note": "5 mm grid starts: 10.1@+15 0.0@+11 0.8@+12 11.5@+13 11.0@+14; 1 mm slices: 0.0 at +11; level:mm +25:26.3 +20:22.9 +15:10.1 +10:15.3 +5:19.8 +0:25.2 -5:37.3 -10:69.9"
+   "note": "5 mm grid starts: 11.7@+15 0.0@+11 0.8@+12 13.3@+13 12.7@+14; 1 mm slices: 0.0 at +11; level:mm +25:27.0 +20:23.6 +15:11.7 +10:15.3 +5:19.8 +0:25.2 -5:37.3 -10:69.9"
   },
   {
    "id": "mil_cap_uln_90",
@@ -580,7 +580,7 @@
   },
   {
    "id": "mil_cap_med_90",
-   "model": 2.58,
+   "model": 0.832,
    "expected": "10.0 mm (6-13; 6 elbows, Table II)",
    "range": [
     6,
@@ -588,7 +588,7 @@
    ],
    "unit": "mm",
    "result": "FAIL",
-   "note": "5 mm grid starts: 2.1@+5 1.8@+6 2.6@+7 4.9@+8 7.2@+9; 1 mm slices: 1.8 at +6; level:mm +25:21.0 +20:16.3 +15:11.3 +10:7.9 +5:2.1"
+   "note": "5 mm grid starts: 1.9@+5 1.0@+6 0.8@+7 0.7@+8 0.7@+9; 1 mm slices: 0.7 at +8; level:mm +25:21.6 +20:16.3 +15:12.8 +10:2.4 +5:1.9"
   },
   {
    "id": "mil_bone_rad_90",
@@ -616,7 +616,7 @@
   },
   {
    "id": "mil_bone_med_90",
-   "model": 17.607,
+   "model": 17.601,
    "expected": "13.2 mm (9-18; 6 elbows, Table I)",
    "range": [
     9,
@@ -624,11 +624,11 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "at +20 mm; capsule-level slices every 5 mm, level:mm +25:20.4 +20:17.6 +15:14.5 +10:11.6 +5:1.0"
+   "note": "at +21 mm; capsule-level slices every 5 mm, level:mm +25:20.1 +20:17.0 +15:13.9 +10:9.5 +5:2.3"
   },
   {
    "id": "mil_cap_med_rad",
-   "model": -7.515,
+   "model": -10.859,
    "expected": "> 0 (paper about 3 mm; no-saline means 10.0 - 7.2)",
    "range": [
     0,
@@ -640,12 +640,12 @@
   },
   {
    "id": "mil_cap_rad_0",
-   "model": 0.579,
+   "model": 0.991,
    "expected": "3-4 mm (1 pair, Table II)",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "5 mm grid starts: 0.6@-10 0.5@-9 1.3@-3 0.1@-17 0.6@-6; 1 mm slices: 0.1 at -17; level:mm +25:26.1 +20:22.4 +15:18.6 +10:13.8 +5:7.8 +0:2.6 -5:0.8 -10:0.6 -15:1.8 -20:10.6"
+   "note": "5 mm grid starts: 0.1@-15 2.0@-9 1.3@-13 1.0@-12 0.0@-16; 1 mm slices: 0.0 at -16; level:mm +25:27.0 +20:23.4 +15:20.2 +10:15.1 +5:9.7 +0:6.3 -5:3.9 -10:1.6 -15:0.1 -20:12.0"
   },
   {
    "id": "mil_cap_uln_0",
@@ -654,20 +654,20 @@
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "5 mm grid starts: 5.2@+0 5.2@+1 5.2@+2 5.3@+3 5.2@-1; 1 mm slices: 5.2 at +1; level:mm +25:30.1 +20:21.9 +15:16.5 +10:11.8 +5:6.1 +0:5.2 -5:6.7 -10:10.0 -15:15.5 -20:25.7"
+   "note": "5 mm grid starts: 5.2@+0 5.2@+1 5.2@+2 5.3@+3 5.2@-1; 1 mm slices: 5.2 at +1; level:mm +25:29.9 +20:21.9 +15:16.5 +10:11.8 +5:6.1 +0:5.2 -5:6.7 -10:10.0 -15:15.5 -20:25.7"
   },
   {
    "id": "mil_cap_med_0",
-   "model": 1.948,
+   "model": 3.184,
    "expected": "2-4 mm (1 pair, Table II)",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "5 mm grid starts: 1.9@-5 1.9@-4 1.9@-3 2.1@-2 2.2@-6; 1 mm slices: 1.9 at -4; level:mm +25:20.7 +20:15.8 +15:12.2 +10:9.0 +5:5.3 +0:2.8 -5:1.9 -10:3.4 -15:4.4 -20:11.4"
+   "note": "5 mm grid starts: 3.4@-15 3.1@-14 3.0@-13 3.2@-12 3.6@-6; 1 mm slices: 3.0 at -13; level:mm +25:21.5 +20:16.2 +15:12.6 +10:9.2 +5:4.8 +0:4.0 -5:3.6 -10:3.7 -15:3.4 -20:8.3"
   },
   {
    "id": "mil_cap_rad_flex",
-   "model": 9.517,
+   "model": 10.7,
    "expected": "> 0 (paper: 7.2 mm at 90 deg vs 3-4 mm straight)",
    "range": [
     0,
@@ -679,14 +679,14 @@
   },
   {
    "id": "mil_cap_med_flex",
-   "model": 0.633,
+   "model": -2.352,
    "expected": "> 0 (paper: 10.0 mm at 90 deg vs 2-4 mm straight)",
    "range": [
     0,
     null
    ],
    "unit": "mm",
-   "result": "PASS",
+   "result": "FAIL",
    "note": ""
   },
   {
@@ -904,6 +904,30 @@
    "unit": "mm",
    "result": "INFO",
    "note": "centre = mean of the atlas mesh vertices"
+  },
+  {
+   "id": "cap_cor_ab",
+   "model": 2.157,
+   "expected": 2.36,
+   "range": [
+    1.58,
+    3.14
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "tissue within 0.5 mm of the ulna counts as attached"
+  },
+  {
+   "id": "bra_cor_ab",
+   "model": 11.111,
+   "expected": 10.13,
+   "range": [
+    6.93,
+    13.33
+   ],
+   "unit": "mm",
+   "result": "PASS",
+   "note": "tissue within 0.5 mm of the ulna counts as attached"
   },
   {
    "id": "sections_90",

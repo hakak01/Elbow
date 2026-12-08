@@ -22,7 +22,8 @@
   "camp2018": "Camp CL, Fu M, Jahandar H, et al. Quantitative anatomic analysis of the medial ulnar collateral ligament complex of the elbow. Orthop J Sports Med 2018;6(3):2325967118762751. PMID 29637082, PMC5888833, doi 10.1177/2325967118762751. FULL TEXT read (open). 10 elbows, CT-digitised, full supination; mean +/- SD. AB origin-ME apex 11.7 +/- 1.4, origin-trochlear margin 13.9 +/- 1.7, AB origin-\"PB insertion\" 5.4 +/- 0.9, sublime apex-ulnar margin 5.9 +/- 1.7, AB insertion centroid 7.6 +/- 2.4 distal to the apex; Table 3 origin-insertion: AB (apparent) 20.3 +/- 2.6 (0 deg), 22.6 +/- 2.3 (90), change 2.3 (95% CI 0.01-4.59); AB (centroid) 27.2 +/- 4.3, 29.5 +/- 4.3, change 2.2 (1.23-3.21); PB 16.4 +/- 2.2, 16.0 +/- 1.8, change -0.4 (-1.50 to 2.30).",
   "bernholt2020": "Bernholt DL, Lacheta L, Goldenberg BT, et al. Quantitative and qualitative analyses of the lateral ligamentous complex and extensor tendon origins of the elbow. Orthop J Sports Med 2020;8(10):2325967120961373. PMID 33195726, PMC7607793, doi 10.1177/2325967120961373. FULL TEXT read (open). 10 male elbows, full extension + supination, mean (95% CI of the mean). Pass range = mean +/- 2 SD with SD = CI half-width x sqrt(10) / 2.262.",
   "frangiamore2018": "Frangiamore SJ et al. Am J Sports Med 2018;46(3):687-694. PMID 29266961 (paywalled): AB origin 8.5 mm distal, 7.8 mm \"lateral (anterior)\" to the medial epicondyle, as quoted by Labott JR et al. World J Orthop 2018;9(6):78-84, PMC6033709 (open). Used to PLACE the AB origin.",
-  "weber2009": "Weber MF et al. Skeletal Radiol 2009;38(1):61-67. PMID 18704400, doi 10.1007/s00256-008-0556-y (abstract): AB attachment flush with the articular margin in 63.6% of 11 elbows."
+  "weber2009": "Weber MF et al. Skeletal Radiol 2009;38(1):61-67. PMID 18704400, doi 10.1007/s00256-008-0556-y (abstract): AB attachment flush with the articular margin in 63.6% of 11 elbows.",
+  "ablove2006": "Ablove RH, Moy OJ, Howard C, Peimer CA, S'Doia S. Ulnar coronoid process anatomy: possible implications for elbow instability. Clin Orthop Relat Res 2006;449:259-261. PMID 16672900, doi 10.1097/01.blo.0000218729.59838.bc. Histology, 8 elbows. ABSTRACT only (owner chose these numbers, 2026-12-08)."
  },
  "checks": [
   {
@@ -1442,6 +1443,42 @@
    "unit": "mm",
    "source": "bernholt2020",
    "how": "atlas annular ligament (not rebuilt); paper gives no spread"
+  },
+  {
+   "id": "cap_cor_ab",
+   "label": "Capsule attaches below the coronoid tip",
+   "measure": "attach_tip",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 2.36,
+   "range": [
+    1.58,
+    3.14
+   ],
+   "unit": "mm",
+   "source": "ablove2006",
+   "tissue": "Articular capsule of elbow joint",
+   "assumption": "Mean +/- 2 SD (2.36 +/- 0.39 mm). Model: first capsule point within 0.5 mm of the ulna, straight distance from the coronoid tip, sagittal slab +/- 2 mm through the tip. Weber 2009 (MRI) gives 5.9 mm, Shimura 2016 ~5-6 mm incl. cartilage: owner chose Ablove."
+  },
+  {
+   "id": "bra_cor_ab",
+   "label": "Brachialis reaches the ulna below the coronoid tip",
+   "measure": "attach_tip",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 10.13,
+   "range": [
+    6.93,
+    13.33
+   ],
+   "unit": "mm",
+   "source": "ablove2006",
+   "tissue": "Brachialis muscle",
+   "assumption": "Mean +/- 2 SD (10.13 +/- 1.6 mm). Model: first brachialis point within 0.5 mm of the ulna, same slab. Weber 2009: 12.1 mm."
   },
   {
    "id": "sections_90",

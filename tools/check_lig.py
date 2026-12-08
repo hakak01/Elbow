@@ -3,7 +3,8 @@
 import os, json
 import numpy as np
 from check_geom import ROOT
-from rgeom import MM, xf, unit
+from rgeom import MM, xf, unit, SDF
+from hfield import attach_tip
 
 _LIG = None
 
@@ -49,4 +50,15 @@ def annular_level(M, Ms, c):
     return float((C - _pt(M, Ms, 'supinator_tubercle')) @ pd / MM), 'centre = mean of the atlas mesh vertices'
 
 
-LIG_MEASURES = dict(lig_len=lig_len, lig_static=lig_static, lig_level=lig_level, annular_level=annular_level)
+def attach_tip_mm(M, Ms, c):
+    """Fix C (Ablove 2006, sagittal sections): straight distance from the coronoid tip to the first part of a tissue
+    lying on the ulna (< 0.5 mm), in the sagittal slab through the tip (+/- 2 mm)."""
+    us = SDF(M.bone('ulna', Ms), M.bones['ulna'][1])
+    t = c.get('touch_mm', 0.5)
+    d = attach_tip(M.verts(c['tissue'], Ms), M.tis[c['tissue']]['F'], us, M.point('coronoid_tip', Ms),
+                   M.flex_axis, touch=t * MM)
+    return d, 'tissue within %.1f mm of the ulna counts as attached' % t
+
+
+LIG_MEASURES = dict(lig_len=lig_len, lig_static=lig_static, lig_level=lig_level, annular_level=annular_level,
+                    attach_tip=attach_tip_mm)

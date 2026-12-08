@@ -356,7 +356,7 @@
     "radial_head_to_capitellum_surface_mm": 4.7,
     "tissue_vertices_newly_in_bone": {
      "muscles": 2908,
-     "ligaments": 108,
+     "ligaments": 149,
      "nerves": 327,
      "vessels": 711
     },
@@ -395,7 +395,7 @@
     "radial_head_to_capitellum_surface_mm": 4.9,
     "tissue_vertices_newly_in_bone": {
      "muscles": 1215,
-     "ligaments": 89,
+     "ligaments": 107,
      "nerves": 129,
      "vessels": 313
     },
@@ -434,14 +434,14 @@
     "radial_head_to_capitellum_surface_mm": 5.4,
     "tissue_vertices_newly_in_bone": {
      "muscles": 106,
-     "ligaments": 90,
+     "ligaments": 126,
      "nerves": 0,
      "vessels": 0
     },
     "worst": [
      [
       "Articular capsule of elbow joint",
-      90
+      126
      ],
      [
       "Ulnar head of flexor carpi ulnaris",
@@ -472,9 +472,9 @@
     },
     "radial_head_to_capitellum_surface_mm": 4.7,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 3767,
-     "ligaments": 165,
-     "nerves": 756,
+     "muscles": 3843,
+     "ligaments": 355,
+     "nerves": 729,
      "vessels": 1337
     },
     "worst": [
@@ -484,19 +484,19 @@
      ],
      [
       "Brachialis muscle",
-      618
+      694
      ],
      [
       "Brachioradialis muscle",
       426
      ],
      [
-      "Median cubital vein",
-      214
+      "Articular capsule of elbow joint",
+      333
      ],
      [
-      "Superficial head of pronator teres",
-      213
+      "Median cubital vein",
+      214
      ]
     ]
    },
@@ -511,15 +511,15 @@
     },
     "radial_head_to_capitellum_surface_mm": 4.9,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 2548,
-     "ligaments": 153,
-     "nerves": 543,
+     "muscles": 2624,
+     "ligaments": 298,
+     "nerves": 516,
      "vessels": 932
     },
     "worst": [
      [
       "Brachialis muscle",
-      620
+      696
      ],
      [
       "Long head of biceps brachii",
@@ -534,8 +534,8 @@
       407
      ],
      [
-      "Median cubital vein",
-      216
+      "Articular capsule of elbow joint",
+      284
      ]
     ]
    },
@@ -550,15 +550,19 @@
     },
     "radial_head_to_capitellum_surface_mm": 5.4,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 1097,
-     "ligaments": 146,
-     "nerves": 409,
+     "muscles": 1173,
+     "ligaments": 334,
+     "nerves": 382,
      "vessels": 620
     },
     "worst": [
      [
       "Brachialis muscle",
-      621
+      697
+     ],
+     [
+      "Articular capsule of elbow joint",
+      325
      ],
      [
       "Median cubital vein",
@@ -571,14 +575,10 @@
      [
       "Brachioradialis muscle",
       152
-     ],
-     [
-      "Brachial artery",
-      142
      ]
     ]
    }
   ],
-  "tissue_vertices_in_bone_at_rest": 2359
+  "tissue_vertices_in_bone_at_rest": 2415
  }
 }
