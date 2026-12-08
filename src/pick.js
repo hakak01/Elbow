@@ -47,7 +47,12 @@ export class Picker {
   posed(m) {
     const q = this.meta(m); this.bones(m, q);
     if (q.v === this.version) return q;
-    const src = m.geometry.attributes.position.array, dst = q.pos;
+    let src = m.geometry.attributes.position.array; const dst = q.pos;
+    const mp = m.geometry.morphAttributes.position, mi = m.morphTargetInfluences;
+    if (mp && mi && mi.some((x) => x)) {   // corrective shapes (relative), before skinning as on the GPU
+      src = (q.morphed = q.morphed || new Float32Array(src.length)); src.set(m.geometry.attributes.position.array);
+      mp.forEach((a, t) => { const w = mi[t], d = a.array; if (w) for (let i = 0; i < src.length; i++) src[i] += w * d[i]; });
+    }
     if (!m.isSkinnedMesh) dst.set(src); else {
       const { K, idx, w } = q;
       for (let i = 0, n = src.length / 3; i < n; i++) {

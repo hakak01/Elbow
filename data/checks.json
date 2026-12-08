@@ -23,7 +23,11 @@
   "bernholt2020": "Bernholt DL, Lacheta L, Goldenberg BT, et al. Quantitative and qualitative analyses of the lateral ligamentous complex and extensor tendon origins of the elbow. Orthop J Sports Med 2020;8(10):2325967120961373. PMID 33195726, PMC7607793, doi 10.1177/2325967120961373. FULL TEXT read (open). 10 male elbows, full extension + supination, mean (95% CI of the mean). Pass range = mean +/- 2 SD with SD = CI half-width x sqrt(10) / 2.262.",
   "frangiamore2018": "Frangiamore SJ et al. Am J Sports Med 2018;46(3):687-694. PMID 29266961 (paywalled): AB origin 8.5 mm distal, 7.8 mm \"lateral (anterior)\" to the medial epicondyle, as quoted by Labott JR et al. World J Orthop 2018;9(6):78-84, PMC6033709 (open). Used to PLACE the AB origin.",
   "weber2009": "Weber MF et al. Skeletal Radiol 2009;38(1):61-67. PMID 18704400, doi 10.1007/s00256-008-0556-y (abstract): AB attachment flush with the articular margin in 63.6% of 11 elbows.",
-  "ablove2006": "Ablove RH, Moy OJ, Howard C, Peimer CA, S'Doia S. Ulnar coronoid process anatomy: possible implications for elbow instability. Clin Orthop Relat Res 2006;449:259-261. PMID 16672900, doi 10.1097/01.blo.0000218729.59838.bc. Histology, 8 elbows. ABSTRACT only (owner chose these numbers, 2026-12-08)."
+  "ablove2006": "Ablove RH, Moy OJ, Howard C, Peimer CA, S'Doia S. Ulnar coronoid process anatomy: possible implications for elbow instability. Clin Orthop Relat Res 2006;449:259-261. PMID 16672900, doi 10.1097/01.blo.0000218729.59838.bc. Histology, 8 elbows. ABSTRACT only (owner chose these numbers, 2026-12-08).",
+  "unlu2006": "Unlu MC, Kesmezacar H, Akgun I, Ogut T, Uzun I. Anatomic relationship between elbow arthroscopy portals and neurovascular structures in different elbow and forearm positions. J Shoulder Elbow Surg 2006;15(4):457-462. PMID 16831651, doi 10.1016/j.jse.2005.09.012. FULL TEXT read (owner's PDF, 2026-12-08). 20 fresh elbows, joint distended with saline, 4 mm Steinmann pins placed at 90 deg flexion + midpronation, then 5 positions; calipers to 1 mm. Portals: anterolateral 3 cm distal + 1 cm anterior to the lateral epicondyle, aimed at the joint centre; anteromedial 2 cm distal + 2 cm anterior to the medial epicondyle; superomedial 1 cm proximal + 1 cm anterior to the medial epicondyle. Tables I-III (mean +/- SD): radial n.-anterolateral 4.8 +/- 2.6 (90), 2.0 +/- 1.5 (full ext)*, 2.6 +/- 1.2 (full flex)*, 3.3 (90 sup), 5.9 (90 pro); median n.-anteromedial 12.9 / 7.9* / 16.2* / 13.9 / 15.1; median-superomedial 13.8 / 8.9* / 17.1* / 13.8 / 14.1; brachial a.-anteromedial 16.6 / 11.5* / 20.3*; ulnar n.-anteromedial 22.1 / 17.7* / 25.4*. * = differs from 90 deg (P < .05). Flexion angle of 'full flexion' not given. Model: pins as stated, see tools/check_flex.py.",
+  "hackl2015inj": "Hackl M, Wegmann K, Lappen S, Helf C, Burkhart KJ, Muller LP. The course of the posterior interosseous nerve in relation to the proximal radius: is there a reliable landmark? Injury 2015;46(4):687-692. PMID 25677826, doi 10.1016/j.injury.2015.01.028. FULL TEXT read (owner's PDF, 2026-12-08). 6 fresh-frozen arms, radiopaque thread on the PIN, supinator intact, 3-D scans in full extension and ~60 deg (no difference, so extension used), pronation / neutral / supination. Axial view through the radial head surface: PIN 7.7 (SD 3.1) mm in front of the head (A1), 11.2 (SD 4.5) mm medial of its centre (A2); rotation did not change them. Sagittal view, PIN crosses the centre of the radius (D2) 61.8 (2.9) pro, 48.7 (5.8) neutral, 41.1 (3.6) sup mm below the radial head surface; difference pro-sup 20.7 (4.4). Coronal view, crosses the front of the radius centre (B2) 33.4 (5.9) pro, 28.9 (5.4) neutral, 16.9 (5.0) sup; pro-sup 16.5 (5.0).",
+  "murray1995": "Murray WM, Delp SL, Buchanan TS. Variation of muscle moment arms with elbow and forearm position. J Biomech 1995;28(5):513-525. PMID 7775488, doi 10.1016/0021-9290(94)00114-j. FULL TEXT read (owner's PDF, 2026-12-08). Tendon excursion in 2 specimens + a computer model (transepicondylar width 6.1 cm, like this model's 6.5). Text: biceps peak ~4.0 cm at 90 deg (model 3.5 at 110); brachialis up to ~3 cm (male), 2.5 at 90 (female); brachioradialis ~6 cm at 100-120; pronator teres model ~1 cm at 75, specimens 1-3 (male), 0-2 (female); triceps ~2.5 cm in the first 40 deg. Table 4 (literature, neutral forearm, peak magnitude / angle): brachioradialis 4.0-8.0 cm (>105 deg), biceps 3.5-5.0 (>80), brachialis 2.0-3.5 (>105), pronator teres 1.0-3.0 (>75), triceps 2.5-3.5 (0-40). Table 2: moment arms change 25-86% from 25 to 120 deg.",
+  "wright2001": "Wright TW, Glowczewskie F Jr, Cowin D, Wheeler DL. Ulnar nerve excursion and strain at the elbow and wrist associated with upper extremity motion. J Hand Surg Am 2001;26(4):655-662. PMID 11466640, doi 10.1053/jhsu.2001.26140. FULL TEXT read (owner's PDF, 2026-12-08). 10 arms; elbow 10 -> 90 deg: ulnar nerve just proximal to the cubital tunnel moves 5.1 +/- 1.7 mm distally, strain +29 +/- 11% (tension)."
  },
  "checks": [
   {
@@ -1479,6 +1483,682 @@
    "source": "ablove2006",
    "tissue": "Brachialis muscle",
    "assumption": "Mean +/- 2 SD (10.13 +/- 1.6 mm). Model: first brachialis point within 0.5 mm of the ulna, same slab. Weber 2009: 12.1 mm."
+  },
+  {
+   "id": "unl_med_amp_ext",
+   "label": "Median nerve to AMP portal pin, ext",
+   "measure": "portal",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 7.9,
+   "range": null,
+   "unit": "mm",
+   "source": "unlu2006",
+   "nerve": "median",
+   "portal": "AMP",
+   "scale": "ted",
+   "how": "distance from the nerve centre line to the pin axis (pin from the portal entry to the joint centre, made at 90 deg neutral; AMP/ALP pins ride with the forearm, SMP with the arm)",
+   "assumption": "paper: distended joint, caliper distance pin-nerve (edges not stated), midpronation; \"full flexion\" angle not given (model 140). Absolute mm = INFO; the direction of change = PASS/FAIL rows."
+  },
+  {
+   "id": "unl_med_amp_90",
+   "label": "Median nerve to AMP portal pin, 90",
+   "measure": "portal",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": 12.9,
+   "range": null,
+   "unit": "mm",
+   "source": "unlu2006",
+   "nerve": "median",
+   "portal": "AMP",
+   "scale": "ted",
+   "how": "distance from the nerve centre line to the pin axis (pin from the portal entry to the joint centre, made at 90 deg neutral; AMP/ALP pins ride with the forearm, SMP with the arm)",
+   "assumption": "paper: distended joint, caliper distance pin-nerve (edges not stated), midpronation; \"full flexion\" angle not given (model 140). Absolute mm = INFO; the direction of change = PASS/FAIL rows."
+  },
+  {
+   "id": "unl_med_amp_ff",
+   "label": "Median nerve to AMP portal pin, ff",
+   "measure": "portal",
+   "pose": [
+    140,
+    "neutral"
+   ],
+   "expected": 16.2,
+   "range": null,
+   "unit": "mm",
+   "source": "unlu2006",
+   "nerve": "median",
+   "portal": "AMP",
+   "scale": "ted",
+   "how": "distance from the nerve centre line to the pin axis (pin from the portal entry to the joint centre, made at 90 deg neutral; AMP/ALP pins ride with the forearm, SMP with the arm)",
+   "assumption": "paper: distended joint, caliper distance pin-nerve (edges not stated), midpronation; \"full flexion\" angle not given (model 140). Absolute mm = INFO; the direction of change = PASS/FAIL rows."
+  },
+  {
+   "id": "unl_med_smp_ext",
+   "label": "Median nerve to SMP portal pin, ext",
+   "measure": "portal",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 8.9,
+   "range": null,
+   "unit": "mm",
+   "source": "unlu2006",
+   "nerve": "median",
+   "portal": "SMP",
+   "scale": "ted",
+   "how": "distance from the nerve centre line to the pin axis (pin from the portal entry to the joint centre, made at 90 deg neutral; AMP/ALP pins ride with the forearm, SMP with the arm)",
+   "assumption": "paper: distended joint, caliper distance pin-nerve (edges not stated), midpronation; \"full flexion\" angle not given (model 140). Absolute mm = INFO; the direction of change = PASS/FAIL rows."
+  },
+  {
+   "id": "unl_med_smp_90",
+   "label": "Median nerve to SMP portal pin, 90",
+   "measure": "portal",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": 13.8,
+   "range": null,
+   "unit": "mm",
+   "source": "unlu2006",
+   "nerve": "median",
+   "portal": "SMP",
+   "scale": "ted",
+   "how": "distance from the nerve centre line to the pin axis (pin from the portal entry to the joint centre, made at 90 deg neutral; AMP/ALP pins ride with the forearm, SMP with the arm)",
+   "assumption": "paper: distended joint, caliper distance pin-nerve (edges not stated), midpronation; \"full flexion\" angle not given (model 140). Absolute mm = INFO; the direction of change = PASS/FAIL rows."
+  },
+  {
+   "id": "unl_med_smp_ff",
+   "label": "Median nerve to SMP portal pin, ff",
+   "measure": "portal",
+   "pose": [
+    140,
+    "neutral"
+   ],
+   "expected": 17.1,
+   "range": null,
+   "unit": "mm",
+   "source": "unlu2006",
+   "nerve": "median",
+   "portal": "SMP",
+   "scale": "ted",
+   "how": "distance from the nerve centre line to the pin axis (pin from the portal entry to the joint centre, made at 90 deg neutral; AMP/ALP pins ride with the forearm, SMP with the arm)",
+   "assumption": "paper: distended joint, caliper distance pin-nerve (edges not stated), midpronation; \"full flexion\" angle not given (model 140). Absolute mm = INFO; the direction of change = PASS/FAIL rows."
+  },
+  {
+   "id": "unl_rad_alp_ext",
+   "label": "Radial nerve to ALP portal pin, ext",
+   "measure": "portal",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 2.0,
+   "range": null,
+   "unit": "mm",
+   "source": "unlu2006",
+   "nerve": "radial",
+   "portal": "ALP",
+   "scale": "ted",
+   "how": "distance from the nerve centre line to the pin axis (pin from the portal entry to the joint centre, made at 90 deg neutral; AMP/ALP pins ride with the forearm, SMP with the arm)",
+   "assumption": "paper: distended joint, caliper distance pin-nerve (edges not stated), midpronation; \"full flexion\" angle not given (model 140). Absolute mm = INFO; the direction of change = PASS/FAIL rows."
+  },
+  {
+   "id": "unl_rad_alp_90",
+   "label": "Radial nerve to ALP portal pin, 90",
+   "measure": "portal",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": 4.8,
+   "range": null,
+   "unit": "mm",
+   "source": "unlu2006",
+   "nerve": "radial",
+   "portal": "ALP",
+   "scale": "ted",
+   "how": "distance from the nerve centre line to the pin axis (pin from the portal entry to the joint centre, made at 90 deg neutral; AMP/ALP pins ride with the forearm, SMP with the arm)",
+   "assumption": "paper: distended joint, caliper distance pin-nerve (edges not stated), midpronation; \"full flexion\" angle not given (model 140). Absolute mm = INFO; the direction of change = PASS/FAIL rows."
+  },
+  {
+   "id": "unl_rad_alp_ff",
+   "label": "Radial nerve to ALP portal pin, ff",
+   "measure": "portal",
+   "pose": [
+    140,
+    "neutral"
+   ],
+   "expected": 2.6,
+   "range": null,
+   "unit": "mm",
+   "source": "unlu2006",
+   "nerve": "radial",
+   "portal": "ALP",
+   "scale": "ted",
+   "how": "distance from the nerve centre line to the pin axis (pin from the portal entry to the joint centre, made at 90 deg neutral; AMP/ALP pins ride with the forearm, SMP with the arm)",
+   "assumption": "paper: distended joint, caliper distance pin-nerve (edges not stated), midpronation; \"full flexion\" angle not given (model 140). Absolute mm = INFO; the direction of change = PASS/FAIL rows."
+  },
+  {
+   "id": "unl_med_amp_d90",
+   "label": "Median-AMP distance grows 0 -> 90",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+5.0 (7.9 -> 12.9, P < .05)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "source": "unlu2006",
+   "of": [
+    "unl_med_amp_90",
+    "unl_med_amp_ext"
+   ]
+  },
+  {
+   "id": "unl_med_amp_dff",
+   "label": "Median-AMP distance grows 90 -> full flexion",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+3.3 (12.9 -> 16.2, P < .05)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "source": "unlu2006",
+   "of": [
+    "unl_med_amp_ff",
+    "unl_med_amp_90"
+   ]
+  },
+  {
+   "id": "unl_med_smp_d90",
+   "label": "Median-SMP distance grows 0 -> 90",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+4.9 (8.9 -> 13.8, P < .05)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "source": "unlu2006",
+   "of": [
+    "unl_med_smp_90",
+    "unl_med_smp_ext"
+   ]
+  },
+  {
+   "id": "unl_med_smp_dff",
+   "label": "Median-SMP distance grows 90 -> full flexion",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+3.3 (13.8 -> 17.1, P < .05)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "source": "unlu2006",
+   "of": [
+    "unl_med_smp_ff",
+    "unl_med_smp_90"
+   ]
+  },
+  {
+   "id": "unl_rad_alp_d90",
+   "label": "Radial-ALP distance grows 0 -> 90",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+2.8 (2.0 -> 4.8, P < .05)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "source": "unlu2006",
+   "of": [
+    "unl_rad_alp_90",
+    "unl_rad_alp_ext"
+   ]
+  },
+  {
+   "id": "unl_rad_alp_dff",
+   "label": "Radial-ALP distance falls 90 -> full flexion",
+   "measure": "diff",
+   "pose": null,
+   "expected": "-2.2 (4.8 -> 2.6, P < .05)",
+   "range": [
+    null,
+    0
+   ],
+   "unit": "mm",
+   "source": "unlu2006",
+   "of": [
+    "unl_rad_alp_ff",
+    "unl_rad_alp_90"
+   ]
+  },
+  {
+   "id": "hki_a1",
+   "label": "PIN in front of radial head (joint surface level), ext",
+   "measure": "rh_surface",
+   "what": "A1",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 7.7,
+   "range": [
+    1.5,
+    13.9
+   ],
+   "unit": "mm",
+   "source": "hackl2015inj",
+   "nerve": "radial",
+   "scale": "ted",
+   "how": "nerve (radial + deep branch) where it crosses the plane of the radial head joint surface (perpendicular to the forearm rotation axis): anterior offset minus the front of the head on the anteroposterior line. Pass = mean +/- 2 SD."
+  },
+  {
+   "id": "hki_a2",
+   "label": "PIN medial of radial head centre (joint surface level), ext",
+   "measure": "rh_surface",
+   "what": "A2",
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 11.2,
+   "range": [
+    2.2,
+    20.2
+   ],
+   "unit": "mm",
+   "source": "hackl2015inj",
+   "nerve": "radial",
+   "scale": "ted",
+   "how": "as hki_a1: offset towards the ulna (medial) from the radial head centre. Pass = mean +/- 2 SD."
+  },
+  {
+   "id": "hki_d2_pro",
+   "label": "PIN crosses radius centre, lateral view, ext",
+   "measure": "radius_lateral",
+   "view": "lateral",
+   "margin": false,
+   "pose": [
+    0,
+    "pronation"
+   ],
+   "expected": 61.8,
+   "range": [
+    56.0,
+    67.6
+   ],
+   "unit": "mm",
+   "source": "hackl2015inj",
+   "nerve": "PIN",
+   "scale": null,
+   "how": "full extension; lateral view fixed to the ulna, radius centre line = forearm rotation axis; distance along it from the radial head joint surface to where the PIN centre crosses it on the lateral side. Pass = mean +/- 2 SD."
+  },
+  {
+   "id": "hki_d2_neu",
+   "label": "PIN crosses radius centre, lateral view, ext",
+   "measure": "radius_lateral",
+   "view": "lateral",
+   "margin": false,
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 48.7,
+   "range": [
+    37.1,
+    60.3
+   ],
+   "unit": "mm",
+   "source": "hackl2015inj",
+   "nerve": "PIN",
+   "scale": null,
+   "how": "full extension; lateral view fixed to the ulna, radius centre line = forearm rotation axis; distance along it from the radial head joint surface to where the PIN centre crosses it on the lateral side. Pass = mean +/- 2 SD."
+  },
+  {
+   "id": "hki_d2_sup",
+   "label": "PIN crosses radius centre, lateral view, ext",
+   "measure": "radius_lateral",
+   "view": "lateral",
+   "margin": false,
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 41.1,
+   "range": [
+    33.9,
+    48.3
+   ],
+   "unit": "mm",
+   "source": "hackl2015inj",
+   "nerve": "PIN",
+   "scale": null,
+   "how": "full extension; lateral view fixed to the ulna, radius centre line = forearm rotation axis; distance along it from the radial head joint surface to where the PIN centre crosses it on the lateral side. Pass = mean +/- 2 SD."
+  },
+  {
+   "id": "hki_d2_diff",
+   "label": "PIN crossing more distal in pronation (lateral view)",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+20.7 (95% CI of the mean, n = 6)",
+   "range": [
+    16.1,
+    25.3
+   ],
+   "unit": "mm",
+   "source": "hackl2015inj",
+   "of": [
+    "hki_d2_pro",
+    "hki_d2_sup"
+   ]
+  },
+  {
+   "id": "hki_b2_pro",
+   "label": "PIN crosses radius centre, coronal view, ext",
+   "measure": "radius_lateral",
+   "view": "coronal",
+   "margin": false,
+   "pose": [
+    0,
+    "pronation"
+   ],
+   "expected": 33.4,
+   "range": [
+    21.6,
+    45.2
+   ],
+   "unit": "mm",
+   "source": "hackl2015inj",
+   "nerve": "PIN",
+   "scale": null,
+   "how": "full extension; coronal view fixed to the ulna, radius centre line = forearm rotation axis; distance along it from the radial head joint surface to where the PIN centre crosses it on the front side. Pass = mean +/- 2 SD."
+  },
+  {
+   "id": "hki_b2_neu",
+   "label": "PIN crosses radius centre, coronal view, ext",
+   "measure": "radius_lateral",
+   "view": "coronal",
+   "margin": false,
+   "pose": [
+    0,
+    "neutral"
+   ],
+   "expected": 28.9,
+   "range": [
+    18.1,
+    39.7
+   ],
+   "unit": "mm",
+   "source": "hackl2015inj",
+   "nerve": "PIN",
+   "scale": null,
+   "how": "full extension; coronal view fixed to the ulna, radius centre line = forearm rotation axis; distance along it from the radial head joint surface to where the PIN centre crosses it on the front side. Pass = mean +/- 2 SD."
+  },
+  {
+   "id": "hki_b2_sup",
+   "label": "PIN crosses radius centre, coronal view, ext",
+   "measure": "radius_lateral",
+   "view": "coronal",
+   "margin": false,
+   "pose": [
+    0,
+    "supination"
+   ],
+   "expected": 16.9,
+   "range": [
+    6.9,
+    26.9
+   ],
+   "unit": "mm",
+   "source": "hackl2015inj",
+   "nerve": "PIN",
+   "scale": null,
+   "how": "full extension; coronal view fixed to the ulna, radius centre line = forearm rotation axis; distance along it from the radial head joint surface to where the PIN centre crosses it on the front side. Pass = mean +/- 2 SD."
+  },
+  {
+   "id": "hki_b2_diff",
+   "label": "PIN crossing more distal in pronation (coronal view)",
+   "measure": "diff",
+   "pose": null,
+   "expected": "+16.5 (95% CI of the mean, n = 6)",
+   "range": [
+    11.3,
+    21.7
+   ],
+   "unit": "mm",
+   "source": "hackl2015inj",
+   "of": [
+    "hki_b2_pro",
+    "hki_b2_sup"
+   ]
+  },
+  {
+   "id": "mom_bic_90",
+   "label": "Biceps flexion moment arm, 90",
+   "measure": "moment_arm",
+   "muscle": "biceps",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": "peak 3.5-5.0 cm at > 80 deg",
+   "range": [
+    35,
+    50
+   ],
+   "unit": "mm",
+   "source": "murray1995",
+   "scale": null,
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Pass = Table 4 range (literature peaks, neutral forearm)."
+  },
+  {
+   "id": "mom_bra_120",
+   "label": "Brachialis flexion moment arm, 120",
+   "measure": "moment_arm",
+   "muscle": "brachialis",
+   "pose": [
+    120,
+    "neutral"
+   ],
+   "expected": "peak 2.0-3.5 cm at > 105 deg",
+   "range": [
+    20,
+    35
+   ],
+   "unit": "mm",
+   "source": "murray1995",
+   "scale": null,
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Pass = Table 4 range (literature peaks, neutral forearm)."
+  },
+  {
+   "id": "mom_brd_120",
+   "label": "Brachioradialis flexion moment arm, 120",
+   "measure": "moment_arm",
+   "muscle": "brachioradialis",
+   "pose": [
+    120,
+    "neutral"
+   ],
+   "expected": "peak 4.0-8.0 cm at > 105 deg",
+   "range": [
+    40,
+    80
+   ],
+   "unit": "mm",
+   "source": "murray1995",
+   "scale": null,
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Pass = Table 4 range (literature peaks, neutral forearm)."
+  },
+  {
+   "id": "mom_pt_90",
+   "label": "Pronator teres flexion moment arm, 90",
+   "measure": "moment_arm",
+   "muscle": "pronator_teres",
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": "peak 1.0-3.0 cm at > 75 deg",
+   "range": [
+    10,
+    30
+   ],
+   "unit": "mm",
+   "source": "murray1995",
+   "scale": null,
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Pass = Table 4 range (literature peaks, neutral forearm)."
+  },
+  {
+   "id": "mom_tri_20",
+   "label": "Triceps flexion moment arm, 20",
+   "measure": "moment_arm",
+   "muscle": "triceps",
+   "pose": [
+    20,
+    "neutral"
+   ],
+   "expected": "2.5-3.5 cm at 0-40 deg (specimens ~2.2-2.5, Fig. 4)",
+   "range": [
+    20,
+    35
+   ],
+   "unit": "mm",
+   "source": "murray1995",
+   "scale": null,
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Extensor: lengthening, reported as a positive size. Pass = Table 4 range (literature peaks, neutral forearm).",
+   "sign": -1
+  },
+  {
+   "id": "mom_bic_20",
+   "label": "Biceps flexion moment arm, 20",
+   "measure": "moment_arm",
+   "muscle": "biceps",
+   "pose": [
+    20,
+    "neutral"
+   ],
+   "expected": "smaller than at 90 (Fig. 4)",
+   "range": null,
+   "unit": "mm",
+   "source": "murray1995",
+   "scale": null,
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Info: compared with the larger angle in the next row."
+  },
+  {
+   "id": "mom_bic_inc",
+   "label": "Biceps moment arm grows with flexion",
+   "measure": "diff",
+   "pose": null,
+   "expected": "> 0 (Fig. 4; Table 2: changes 40-86% between 25 and 120 deg)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "source": "murray1995",
+   "of": [
+    "mom_bic_90",
+    "mom_bic_20"
+   ]
+  },
+  {
+   "id": "mom_bra_30",
+   "label": "Brachialis flexion moment arm, 30",
+   "measure": "moment_arm",
+   "muscle": "brachialis",
+   "pose": [
+    30,
+    "neutral"
+   ],
+   "expected": "smaller than at 120 (Fig. 4)",
+   "range": null,
+   "unit": "mm",
+   "source": "murray1995",
+   "scale": null,
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Info: compared with the larger angle in the next row."
+  },
+  {
+   "id": "mom_bra_inc",
+   "label": "Brachialis moment arm grows with flexion",
+   "measure": "diff",
+   "pose": null,
+   "expected": "> 0 (Fig. 4; Table 2: changes 40-86% between 25 and 120 deg)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "source": "murray1995",
+   "of": [
+    "mom_bra_120",
+    "mom_bra_30"
+   ]
+  },
+  {
+   "id": "mom_brd_30",
+   "label": "Brachioradialis flexion moment arm, 30",
+   "measure": "moment_arm",
+   "muscle": "brachioradialis",
+   "pose": [
+    30,
+    "neutral"
+   ],
+   "expected": "smaller than at 120 (Fig. 4)",
+   "range": null,
+   "unit": "mm",
+   "source": "murray1995",
+   "scale": null,
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Info: compared with the larger angle in the next row."
+  },
+  {
+   "id": "mom_brd_inc",
+   "label": "Brachioradialis moment arm grows with flexion",
+   "measure": "diff",
+   "pose": null,
+   "expected": "> 0 (Fig. 4; Table 2: changes 40-86% between 25 and 120 deg)",
+   "range": [
+    0,
+    null
+   ],
+   "unit": "mm",
+   "source": "murray1995",
+   "of": [
+    "mom_brd_120",
+    "mom_brd_30"
+   ]
+  },
+  {
+   "id": "uln_len_90",
+   "label": "Ulnar nerve path lengthens 10 -> 90",
+   "measure": "nerve_length",
+   "ref": 10,
+   "pose": [
+    90,
+    "neutral"
+   ],
+   "expected": "nerve at the elbow slides 5.1 +/- 1.7 mm distally; strain +29 +/- 11%",
+   "range": null,
+   "unit": "mm",
+   "source": "wright2001",
+   "nerve": "ulnar",
+   "how": "path length of the ulnar nerve centre line from 40 mm above to 40 mm below the flexion axis level: 90 minus 10 deg",
+   "assumption": "the model nerve is stretched with the skin weights and does not slide; real nerve: excursion + strain. INFO."
   },
   {
    "id": "sections_90",

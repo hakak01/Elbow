@@ -8,7 +8,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-import rig_axes
+import rig_axes, corrective
 from rgeom import SDF, xf, MM
 
 BONES = ('humerus', 'ulna', 'radius')
@@ -35,7 +35,8 @@ def main():
     sdfs = [SDF(*bv[b]) for b in BONES]
     t = np.load(os.path.join(ROOT, 'data/raw/rig_rest.npz'))
     names, groups = list(t['names']), list(t['groups'])
-    tis = [(n, g, t['U%d' % i], t['W%d' % i]) for i, (n, g) in enumerate(zip(names, groups))
+    Dc = corrective.load()                          # fix B corrective shapes (empty before build_flex.py)
+    tis = [(n, g, t['U%d' % i], t['W%d' % i], Dc.get(i)) for i, (n, g) in enumerate(zip(names, groups))
            if g not in ('bones', 'attachments')]
     P = {k: np.array(v) for k, v in json.load(open(os.path.join(ROOT, 'data/landmarks.json')))['points'].items()}
     rest = rig['flexion']['rest_deg'], rig['rotation']['rest_deg']
@@ -55,8 +56,9 @@ def main():
             os.path.join(ROOT, 'data/landmarks.json')))['checks']['capitellum_radius_mm']
         cnt = {'muscles': 0, 'ligaments': 0, 'nerves': 0, 'vessels': 0}
         worst = []
-        for n, g, U, W in tis:
-            Q = rig_axes.skin(Ms, W, U, rig['joints']['names'])
+        cw = corrective.influences(rig['flexion']['rest_deg'], fl)
+        for n, g, U, W, D in tis:
+            Q = rig_axes.skin(Ms, W, corrective.rest(U, D, cw), rig['joints']['names'])
             D = inside(sdfs, Ms, Q).max(1) > DEPTH
             if label.startswith('rest'):
                 base[n] = D

@@ -78,5 +78,15 @@ PMC6774249 (review: 90 deg flexion moves all nerves away from the anteromedial p
 Trauma 1995;9(5):427-429, PMID 8537847 (PIN 36.2 / 46.7 / 56.9 mm from the radial head, sup / neutral / pro);
 Hohenberger GM et al. Surg Radiol Anat 2018;40(9):1025-1030, PMID 29619502 (PIN exit 60.3 sup / 62.7 mm pro);
 Marshall PD et al. J Bone Joint Surg Br 1993;75(1):129-131, PMID 8421009 (pronation moves the PIN away).
+Received 2026-12-08 (owner PDFs in data/upload/, never committed; only the numbers used are in data/checks.json
+and data/flex.json): unlu2006, hackl2015injury, murray1995, odriscoll1990, wright2001.
+- Used to BUILD fix B (tools/build_flex.py): Hackl 2015 CORR 90 deg changes (median-coronoid tip +3.7, radial-anterior
+  radial head +3.0 mm) and Unlu 2006 ratios full flexion / 90 deg (median 1.66, radial 0.21) for the 140 deg key;
+  O'Driscoll 1990 (capsule least tense at 80 +/- 8 deg = slack in flexion) and Wright 1996 abstract (median nerve
+  slack in flexion) for the shape rule: soft tissue in front of the joint moves away from the axis, the capsule stays
+  on the bone.
+- Used only as CHECK rows (data/checks.json): Unlu portal distances, Hackl Injury PIN A1/A2/D2/B2, Murray moment arms,
+  Wright 2001 ulnar nerve strain (+29 +/- 11 % from 10 to 90 deg; the model nerve does not slide, INFO only).
+- Not received: thoreux2006, gelberman1998, diliberti2000, wright1996 (abstract only). Still wanted if available.
 No paper found with brachialis shape in deep flexion: the muscle shapes will keep volume (modelling rule) and use
 Murray 1995 for the tendon line.

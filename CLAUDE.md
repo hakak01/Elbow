@@ -36,8 +36,8 @@
   Bands are laid in the rig rest pose, moved back to the atlas pose with rig_weights band weights, appended to
   data/raw/models_raw/ligaments.glb (glbio.append) -> data/ligaments.json + structures.json entries.
   ecfg.REPLACED leaves out the atlas 'Ulnar collateral ligament' and 'Radial collateral ligament'.
-  Full rebuild order: build_models -> build_ligaments -> fix_coronoid -> build_rig -> opensim_axes -> check_rig
-  -> check -> sections
+  Full rebuild order: build_models -> build_ligaments -> fix_coronoid -> build_rig -> build_flex -> opensim_axes
+  -> check_rig -> check -> sections
 - tools/fix_coronoid.py — fix C option A (~4 min, AFTER build_ligaments, BEFORE build_rig): anterior capsule laid
   onto the bones deep to the brachialis, attached 2.36 mm below the coronoid tip (Ablove 2006); brachialis off the
   ulna above 10.13 mm and on it below; median nerve moved towards the tip until it meets the brachialis. Works in
@@ -46,6 +46,15 @@
   near the tip refined 6912 -> ~19.8k. Writes models_raw ligaments/muscles/nerves.glb in place (glbio.set_positions /
   append) with asset.extras.fix_coronoid = true: a 2nd run refuses (rerun build_models + build_ligaments first).
   Report: data/fix_coronoid.json.
+- tools/build_flex.py — fix B (~15 min, AFTER build_rig): flexion corrective shapes = glTF morph targets 'flex45',
+  'flex90', 'flex115', 'flex140' on muscles/nerves/vessels/ligaments (relative, rest frame, applied BEFORE skinning;
+  weight = hat functions over [rest 13.99, 45, 90, 115, 140], same at every rotation: tools/corrective.py, src/rig.js
+  influences()). Per key (forearm neutral): flexfield.py push (tissue in front of the joint moved away from the flexion
+  axis, amplitude fitted to Hackl/Unlu nerve targets) + collide (out of bone, spread over the mesh). Writes
+  data/raw/correctives.npz (read by check_geom / check_rig), data/raw/models_flex/*.glb, models/*.glb, rig.json
+  'correctives', data/flex.json (report), data/raw/flex_log.txt. Reads data/raw/models_rig/*.glb (build_rig output).
+- tools/check_flex.py — fix B check measures (Unlu portal pins, Murray moment arm by excursion, Hackl Injury PIN at
+  the radial head surface, Wright 2001 ulnar nerve length), used by check.py.
 - tools/opensim_axes.py — Holzbaur 2005 axis check (data/raw/opensim/: Arm26 + MyoArm downloads) → rig.json opensim_check
 - tools/check_rig.py — poses the rig, bone/tissue collision table → data/raw/check_rig.txt + rig.json collision_check
 - tools/check.py — Session 4 accuracy checks (~4 s, after build_rig.py): data/checks.json (definitions, pass ranges,

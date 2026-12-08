@@ -79,10 +79,13 @@ def radius_lateral(M, Ms, c):
     drawn from the capitellum to the radial styloid (supination), Lister's tubercle (neutral) or ulnar head
     (pronation) = here the forearm rotation axis seen from lateral (fixed to the ulna). The PIN crosses it where
     its anterior offset in the view changes sign on the lateral (visible) side. -> distance along the axis from
-    the radiocapitellar joint to the proximal margin of the nerve (centre - radius / sin(crossing angle))."""
+    the radiocapitellar joint to the proximal margin of the nerve (centre - radius / sin(crossing angle)).
+    c['view'] = 'coronal': seen from the front (Hackl 2015 Injury B2); c['margin'] = False: to the nerve centre."""
     cy = Cyl(M, Ms); top = _top(M)
     C, rad = M.chain(NERVES[c['nerve']], Ms)
     Q = C - cy.o; a, l, h = Q @ cy.e1, Q @ cy.e2, Q @ cy.r
+    if c.get('view') == 'coronal':                   # Hackl 2015 Injury B2: seen from the front, front side visible
+        a, l = l, a
     rs = M.point('radial_styloid', Ms) - cy.o
     sty = 'radial styloid %.1f mm %s of the axis in this view' % (abs(rs @ cy.e1) / MM,
                                                                      'anterior' if rs @ cy.e1 > 0 else 'posterior')
@@ -92,7 +95,7 @@ def radius_lateral(M, Ms, c):
             hc, lc = h[i] + f * (h[i + 1] - h[i]), l[i] + f * (l[i + 1] - l[i])
             if lc > 0 and hc > top:
                 d = np.array([h[i + 1] - h[i], a[i + 1] - a[i]]); sn = abs(d[1]) / np.linalg.norm(d)
-                m = min(rad / max(sn, 1e-3), 5 * MM)
+                m = min(rad / max(sn, 1e-3), 5 * MM) if c.get('margin', True) else 0.0   # Hackl: thread = centre
                 return float((hc - m - top) / MM), 'centre crosses at %.1f mm, %.0f deg to the axis; %s' % (
                     (hc - top) / MM, np.degrees(np.arcsin(sn)), sty)
     return None, 'no crossing on the lateral side (anterior offset %.1f..%.1f mm); %s' % (a.min() / MM, a.max() / MM, sty)

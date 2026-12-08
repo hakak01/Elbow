@@ -3,6 +3,8 @@
 // - rotation: the radius also turns (rot - rotation.rest_deg) about rotation.axis (radial head -> ulnar head centre);
 // - twist joints flex1..5 (children of the humerus) turn k/6 of the flexion change, rot1..5 (children of the ulna)
 //   k/6 of the rotation change, so tissue blended between two bones turns part of the way round the axis.
+// - fix B corrective shapes: glTF morph targets 'flex45' ... 'flex140' (rig.json correctives, made by
+//   tools/build_flex.py), weighted by flexion as tools/corrective.py influences(); applied before skinning.
 // Angles: flexion 0 = straight, + = flexion; rotation 0 = thumb up, + = supination, - = pronation.
 import * as THREE from 'three';
 
@@ -26,13 +28,38 @@ export function prepareSkins(scene) {
       .multiply(m.bindMatrix);
     const pos = m.geometry.attributes.position, a = new Float32Array(pos.count * 3);
     for (let i = 0; i < pos.count; i++) v.fromBufferAttribute(pos, i).applyMatrix4(Q).toArray(a, i * 3);
-    m.geometry.setAttribute('position', new THREE.BufferAttribute(a, 3));
+    m.geometry.setAttribute('position', new THREE.BufferAttribute(a, 3)); prepareMorphs(m, Q);
     m.geometry.computeBoundingBox(); m.geometry.computeBoundingSphere();
     m.bind(shared, m.matrixWorld); m.frustumCulled = false;
   }
   // the other files' copies of the skeleton are no longer used
   for (const o of [...scene.children]) if (o.isBone && o !== bones[0]) o.removeFromParent();
+  shared.meshes = sk;
   return shared;
+}
+
+// meshopt stores morph deltas quantized like the positions: undo with the linear part of the position fix Q
+// (from Shoul3er-vr js/wrap.js)
+function prepareMorphs(m, Q) {
+  const mp = m.geometry.morphAttributes.position; if (!mp) return;
+  const L = new THREE.Matrix3().setFromMatrix4(Q), v = new THREE.Vector3();
+  m.geometry.morphAttributes.position = mp.map((a) => {
+    const o = new Float32Array(a.count * 3);
+    for (let i = 0; i < a.count; i++) v.fromBufferAttribute(a, i).applyMatrix3(L).toArray(o, i * 3);
+    return new THREE.BufferAttribute(o, 3);
+  });
+}
+
+// weights of the corrective shapes at absolute flexion f: hat functions over [rest, ...keys] (tools/corrective.py)
+export function influences(C, f) {
+  const nodes = [C.rest_deg, ...C.keys_deg], w = C.keys_deg.map(() => 0), n = nodes.length;
+  if (f <= nodes[0]) return w;
+  if (f >= nodes[n - 1]) { w[w.length - 1] = 1; return w; }
+  let i = 0; while (f > nodes[i + 1]) i++;
+  const t = (f - nodes[i]) / (nodes[i + 1] - nodes[i]);
+  if (i > 0) w[i - 1] = 1 - t;
+  w[i] = t;
+  return w;
 }
 
 export class Rig {
@@ -49,6 +76,9 @@ export class Rig {
     this.rest = { flex: F.rest_deg, rot: R.rest_deg };
     this.presets = data.presets || {};
     this.version = 0; this.onPose = () => {}; this.anim = null;
+    this.corr = data.correctives || null;   // corrective shapes: meshes that carry them + their target indices
+    this.morphs = !this.corr ? [] : (skel.meshes || []).filter((m) => m.morphTargetDictionary)
+      .map((m) => ({ m, idx: this.corr.names.map((n) => m.morphTargetDictionary[n]) }));
     this.ok = this.names.every((n) => this.bone[n]);
     if (!this.ok) console.warn('rig joints missing in the models');
     this.set(...(this.presets['extension (anatomical position)'] || [this.rest.flex, this.rest.rot]));
@@ -76,6 +106,10 @@ export class Rig {
       const b = this.bone[n], pa = this.parent[n];
       const local = pa ? M().copy(W[pa]).invert().multiply(W[n]) : W[n];
       local.decompose(b.position, b.quaternion, b.scale);
+    }
+    if (this.corr) {
+      this.cw = influences(this.corr, flex);
+      for (const { m, idx } of this.morphs) idx.forEach((k, i) => { if (k !== undefined) m.morphTargetInfluences[k] = this.cw[i]; });
     }
     this.version++; this.onPose();
   }

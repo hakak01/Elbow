@@ -25,6 +25,22 @@ for name, (f, r) in rig['presets'].items():
 print(json.dumps(out))`], { encoding: 'utf8' });
 if (py.status) { console.log(py.stderr); process.exit(1); }
 const expect = JSON.parse(py.stdout);
+// fix B: nerve vertices with the corrective shapes (tools/corrective.py + rig_axes.skin), incl. between two keys
+const pyc = spawnSync('python3', ['-I', '-c', `
+import sys, json; sys.path.insert(0, 'tools'); import numpy as np, rig_axes, corrective as CO
+rig = json.load(open('data/rig.json')); t = np.load('data/raw/rig_rest.npz'); names = list(t['names']); D = CO.load()
+out = {}
+for nm in ('Median nerve', 'Radial nerve'):
+    i = names.index(nm); U, W = t['U%d' % i], t['W%d' % i]; s = np.arange(0, len(U), max(1, len(U) // 100))
+    o = {'rest': U[s].tolist()}
+    for f in (90, 102, 140):
+        w = CO.influences(rig['flexion']['rest_deg'], f)
+        o[str(f)] = rig_axes.skin(rig_axes.pose(rig, f, 0), W[s], CO.rest(U[s], D[i][:, s] if i in D else None, w),
+                                  rig['joints']['names']).tolist()
+    out[nm] = o
+print(json.dumps(out))`], { encoding: 'utf8', maxBuffer: 1 << 26 });
+if (pyc.status) { console.log(pyc.stderr); process.exit(1); }
+const corrExpect = JSON.parse(pyc.stdout);
 
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const p = await b.newPage({ viewport: { width: 1000, height: 750 } });
@@ -41,7 +57,7 @@ try { await p.waitForFunction(() => window.app && window.app.ready, null, { time
 catch (e) { console.log('LOAD FAILED\n' + errs.join('\n')); srv.kill(); process.exit(1); }
 const loadS = (Date.now() - t0) / 1000;
 
-const res = await p.evaluate(async ({ expect, L, MARKS }) => {
+const res = await p.evaluate(async ({ expect, L, MARKS, corrExpect }) => {
   const A = app.anatomy, R = app.rig, r = { poses: {} }, wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
   const THREE = A.root.constructor.prototype.constructor && (await import('three'));
   r.structures = A.structs.length; r.tris = app.stats.tris;
@@ -78,6 +94,25 @@ const res = await p.evaluate(async ({ expect, L, MARKS }) => {
       for (let i = 0; i < q.pos.length; i += 3) out = Math.max(out, Math.hypot(q.pos[i] - c.x, q.pos[i + 1] - c.y, q.pos[i + 2] - c.z) - rr);
     }
     r.poses[name] = { landmark_mm: +worst.toFixed(4), skin_mm: +skin.toFixed(4), sphere_out_mm: +(out * 1000).toFixed(4) };
+  }
+  // fix B corrective shapes: CPU-posed nerve vertices (picker, same maths as the GPU) vs Python, nearest rest vertex
+  r.corr = { morphMeshes: R.morphs.length };
+  const toModel = new THREE.Matrix4().copy(A.center.matrixWorld).invert();
+  for (const [nm, E] of Object.entries(corrExpect)) {
+    const s = A.structs.find((x) => x.name === nm), pts = [];
+    for (const m of s.meshes) { const g = m.geometry.attributes.position;
+      for (let i = 0; i < g.count; i++) pts.push([m, i, new THREE.Vector3().fromBufferAttribute(g, i).applyMatrix4(m.bindMatrix)]); }
+    const near = E.rest.map((x) => { const v = new THREE.Vector3(...x); let b = null, bd = 1e9;
+      for (const q of pts) { const d = q[2].distanceTo(v); if (d < bd) { bd = d; b = q; } } return [b, bd]; });
+    const res = { rest_match_mm: +(Math.max(...near.map((x) => x[1])) * 1000).toFixed(3) };
+    for (const f of ['90', '102', '140']) {
+      R.set(+f, 0); A.root.updateMatrixWorld(true); let worst = 0, moved = 0;
+      near.forEach(([[m, i]], k) => { const pos = app.picker.posed(m).pos;
+        const got = new THREE.Vector3().fromArray(pos, i * 3).applyMatrix4(m.matrixWorld).applyMatrix4(toModel);
+        worst = Math.max(worst, got.distanceTo(new THREE.Vector3(...E[f][k])) * 1000); });
+      res[f] = +worst.toFixed(3);
+    }
+    r.corr[nm] = res;
   }
   // picking at 90 neutral, bones only: ray from lateral at the radial head centre must hit the radius
   R.set(90, 0); for (const k in A.layers) A.layers[k].on = k === 'bones'; A.apply(); A.root.updateMatrixWorld(true);
@@ -182,7 +217,7 @@ const res = await p.evaluate(async ({ expect, L, MARKS }) => {
   let n = 0; for (let i = 0; i < px.length; i += 4) if (Math.abs(px[i] - 0x20) + Math.abs(px[i + 1] - 0x24) + Math.abs(px[i + 2] - 0x2b) > 30) n++;
   r.drawn_pct = +(100 * n / (w * hh)).toFixed(1); r.draw_calls = app.renderer.info.render.calls;
   return r;
-}, { expect, L, MARKS });
+}, { expect, L, MARKS, corrExpect });
 
 // desktop: drag the forearm with the mouse (Move tab open): drag = flexion, Shift + drag = rotation, click = select
 const spot = () => p.evaluate(async () => {
@@ -210,6 +245,9 @@ const ok = (c) => (c ? 'PASS' : 'FAIL');
 console.log(`load ${loadS.toFixed(1)} s · ${res.structures} structures · ${Math.round(res.tris)} triangles · draw calls ${res.draw_calls}`);
 console.log('layers', JSON.stringify(res.layers));
 for (const [k, v] of Object.entries(res.poses)) console.log(ok(v.landmark_mm < 0.01 && v.skin_mm < 0.05 && v.sphere_out_mm <= 0), 'pose', k, JSON.stringify(v));
+for (const [k, v] of Object.entries(res.corr)) if (k !== 'morphMeshes') console.log(ok(v.rest_match_mm < 0.05 &&
+  v['90'] < 0.1 && v['102'] < 0.1 && v['140'] < 0.1), 'fix B corrective shapes,', k, '(max mm vs Python at 90 / 102 / 140 deg):',
+  JSON.stringify(v), '· meshes with shapes', res.corr.morphMeshes);
 console.log(ok(res.pick_lateral === 'Radius'), 'pick (bones only, from lateral at radial head):', res.pick_lateral, res.pick_ms_bones + ' ms');
 console.log('INFO pick all layers:', res.pick_all, res.pick_ms_all + ' ms (after pose change), again', res.pick_ms_again + ' ms; with lateral half cut away:', res.pick_clip);
 console.log(ok(res.preset_sup[0] === 90 && res.preset_sup[1] === 85), 'preset button 90° supination ->', res.preset_sup.join(' / '));

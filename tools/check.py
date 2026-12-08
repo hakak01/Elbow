@@ -9,6 +9,7 @@ from check_geom import Model, ROOT, Cyl, crossings, seg_dist, slice_mesh, ROT, N
 from check_pin import PIN_MEASURES
 from check_miller import MILLER_MEASURES
 from check_lig import LIG_MEASURES
+from check_flex import FLEX_MEASURES
 from rgeom import MM, xf
 
 def radial_head_anterior(M, Ms):
@@ -93,7 +94,8 @@ def rotation_shift(M, Ms, c):
 
 
 MEASURES = dict(nerve_point=nerve_point, ml_percent=ml_percent, axial_ant=axial_ant, articular_width=articular_width,
-                rotation_shift=rotation_shift, **PIN_MEASURES, **MILLER_MEASURES, **LIG_MEASURES)
+                rotation_shift=rotation_shift, **PIN_MEASURES, **MILLER_MEASURES, **LIG_MEASURES,
+                **FLEX_MEASURES)
 
 
 def main():

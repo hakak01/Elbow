@@ -5,7 +5,7 @@ import os, json
 import numpy as np
 from scipy.spatial import cKDTree
 from scipy.sparse.csgraph import dijkstra
-import glbio, rig_axes, landmarks
+import glbio, rig_axes, landmarks, corrective
 from rgeom import weld, unit, xf, MM
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -36,6 +36,7 @@ class Model:
         self.cart = np.load(os.path.join(RAW, 'bones_full.npz'))['humerus_c']   # same faces as bones_rig
         t = np.load(os.path.join(RAW, 'rig_rest.npz'))
         names = list(t['names'])
+        Dc = corrective.load()                                                 # fix B shapes (may be empty)
         self.jn = self.rig['joints']['names']
         self.flex_axis = unit(np.array(self.rig['flexion']['axis']))          # points lateral
         self.J = np.array(self.rig['flexion']['point'])
@@ -52,11 +53,14 @@ class Model:
                 i = names.index(n)
                 idx = cKDTree(t['U%d' % i]).query(U)[1]                       # welded order -> rig_rest order
                 F = np.vstack([mp[f] for mp, (v, f, m) in zip(maps, prims)])
-                self.tis[n] = dict(U=U, W=t['W%d' % i][idx], A=A, F=F, group=g)
+                self.tis[n] = dict(U=U, W=t['W%d' % i][idx], A=A, F=F, group=g,
+                                   D=Dc[i][:, idx] if i in Dc else None, rest_idx=idx, rest_i=i)
 
     # ---- posing
-    def pose(self, flex, rot):
-        return rig_axes.pose(self.rig, flex, rot)
+    def pose(self, flex, rot, correct=True):
+        Ms = rig_axes.pose(self.rig, flex, rot)
+        Ms['_w'] = corrective.influences(self.rig['flexion']['rest_deg'], flex) if correct else 0
+        return Ms
 
     def point(self, name, Ms):
         return xf(Ms[BONE_OF.get(name, 'humerus')], self.P[name])
@@ -66,7 +70,8 @@ class Model:
 
     def verts(self, name, Ms):
         T = self.tis[name]
-        return rig_axes.skin(Ms, T['W'], T['U'], self.jn)
+        X = rig_axes.skin(Ms, T['W'], corrective.rest(T['U'], T['D'], Ms.get('_w', 0)), self.jn)
+        return X + T['E'] if 'E' in T else X                                    # E: trial displacement (build_flex)
 
     def tissue(self, group, Ms):
         """All posed vertices of one group (e.g. 'muscles')."""
