@@ -21,6 +21,11 @@ from rgeom import MM, weld
 RAW, DATA, MODELS = (os.path.join(ROOT, p) for p in ('data/raw', 'data', 'models'))
 GROUPS = ('muscles', 'nerves', 'vessels', 'ligaments')
 ITERS = dict(muscles=15, nerves=40, vessels=40, ligaments=15)
+ANCHORED = {'Deep branch of radial nerve': 'Radial nerve'}   # keeps its course away from the fork (Hackl 2015 Injury)
+ANCHOR_MM = 40.0
+GROUP_PUSH = dict(muscles=1.0, nerves=1.0, vessels=1.0, ligaments=0.0)   # capsule/ligaments stay on the bone (only bone
+# collision relief): O'Driscoll 1990, capsule least tense at 80 deg = slack in flexion; Miller 1995, nerve-capsule gap opens
+FITS = os.path.join(RAW, 'flex_fits.json')                          # pass-1 amplitudes (nerves only); python3 build_flex.py --reuse
 UNLU = dict(med=(7.9, 12.9, 16.2), rad=(2.0, 4.8, 2.6))   # Unlu 2006 Tables I-II: full ext, 90 deg, full flexion
 TARGETS = {
     'median': dict(nerve='median', target='coronoid_tip', d90=3.7,
@@ -48,7 +53,7 @@ def target_change(t, fl):
     return float(np.interp(fl, [0, 90, 140], [0, t['d90'], t['dff']]))
 
 
-def bisect(f, hi=12.0, n=10):
+def bisect(f, hi=14.0, n=10):
     """Smallest a in [0, hi] (mm) with f(a) >= 0 (f increasing); 0 if f(0) >= 0. If the goal cannot be reached
     (another part of the nerve becomes the closest one), the smallest a within 0.3 mm of the best reachable.
     -> (a, free): free = the push does not change the distance at all, so the target does not set a."""
@@ -88,6 +93,7 @@ def main():
     spec = json.load(open(os.path.join(DATA, 'checks.json')))
     sc = M.info['transepicondylar_mm'] / spec['scales']['ted']['value']
     B = FF.Bones(M)
+    SCALE = {n: FF.anchor_fade(M.tis[n]['U'], M.tis[a]['U'], 0, ANCHOR_MM) for n, a in ANCHORED.items()}
     rig = M.rig
     Ms0 = M.pose(rig['flexion']['rest_deg'], rig['rotation']['rest_deg'], False)     # identity (stored shape)
     d0 = {n: B.dist(M.verts(n, Ms0), Ms0)[0] for n in M.tis}
@@ -97,7 +103,11 @@ def main():
     nerves = sorted(set(NERVES['median'] + NERVES['radial']))              # the fitted nerves
     rest_D = {n: np.zeros((len(CO.KEYS), len(T['U']), 3)) for n, T in M.tis.items()}
     report, fits = [], []
-    for npass in (1, 2):
+    reuse = '--reuse' in sys.argv and os.path.exists(FITS)
+    if reuse:
+        fits = [tuple(tuple(x) for x in f) for f in json.load(open(FITS))]; amps = smooth(fits)
+        log('reusing pass-1 amplitudes from', FITS)
+    for npass in ((2,) if reuse else (1, 2)):
       for ki, key in enumerate(CO.KEYS):
         for T in M.tis.values():
             T.pop('E', None)                                            # plain skin at every key
@@ -108,15 +118,15 @@ def main():
         def apply(am, al, objs, rounds=1):
             for n in objs:
                 T = M.tis[n]
-                E = FF.push(M, Ms, X0[n], DB[n][0], am, al, FF.BONE_FADE[T['group']])
+                E = FF.push(M, Ms, X0[n], DB[n][0], am, al, FF.BONE_FADE[T['group']], DB[n][1], T['A'], SCALE.get(n, 1.0) * GROUP_PUSH[T['group']])
                 for _ in range(rounds):
                     d, nr = B.dist(X0[n] + E, Ms)
                     E = E + FF.collide(X0[n] + E, np.minimum(d0[n], FF.CLEAR * MM) - d, nr, T['A'], ITERS[T['group']])
                 T['E'] = E
         before = {k: meas(k, Ms) for k in TARGETS}
         goal = {k: base[k] + target_change(TARGETS[k], key) for k in TARGETS}
-        fit_m = lambda al: bisect(lambda a: (apply(a, al, nerves), meas('median', Ms) - goal['median'])[1])
-        fit_l = lambda am: bisect(lambda a: (apply(am, a, nerves), meas('radial', Ms) - goal['radial'])[1])
+        fit_m = lambda al: bisect(lambda a: (apply(a, al, nerves, 2), meas('median', Ms) - goal['median'])[1])
+        fit_l = lambda am: bisect(lambda a: (apply(am, a, nerves, 2), meas('radial', Ms) - goal['radial'])[1])
         if npass == 1:                                                  # pass 1: fit both amplitudes
             (am, fm), (al, fl) = (0.0, False), (0.0, False)
             for _ in range(2):
@@ -125,7 +135,7 @@ def main():
             fits.append(((am, fm), (al, fl)))
             log('fit %3d: A_med %.2f%s A_lat %.2f%s' % (key, am, ' (free)' * fm, al, ' (free)' * fl))
             if ki == len(CO.KEYS) - 1:
-                amps = smooth(fits)
+                amps = smooth(fits); json.dump(fits, open(FITS, 'w'))
             continue
         (am, fm), (al, fl) = fits[ki]                                   # pass 2: smoothed free amplitudes
         if fl and not fm:
@@ -198,6 +208,9 @@ def save(M, rest_D, report, base):
                                   'stays closest), the amplitude is not set by the target ("follows the change curve"): '
                                   'a(k) = a(r) * change(k) / change(r), r = the nearest earlier key set by its target; '
                                   'then the other side is refitted (pass 2).',
+                   anchored={k: dict(follows=v, fades_to_zero_mm=ANCHOR_MM) for k, v in ANCHORED.items()},
+                   group_push=GROUP_PUSH,
+                   direction='nearest bone surface normal (smoothed over the mesh), mixed with away-from-axis on the medial side: dir_mix medial/lateral = %s (fitted to Miller 1995 median-capsule)' % (FF.DIR_MIX,),
                    field=dict(r_full_mm=FF.R_FULL, r_zero_mm=FF.R_ZERO, side_full_mm=FF.S_FULL, side_zero_mm=FF.S_ZERO,
                               phi_fade_deg=FF.PHI_FADE, bone_fade_mm=FF.BONE_FADE, med_lat_blend_mm=FF.MED_LAT,
                               clearance_mm=FF.CLEAR)),

@@ -67,19 +67,19 @@
   },
   {
    "id": "pin_rh_pro",
-   "model": null,
+   "model": -17.098,
    "expected": "medial (10/10 elbows)",
    "range": [
     null,
     0
    ],
    "unit": "mm, + lateral",
-   "result": "FAIL",
-   "note": "no nerve points level with the radial head"
+   "result": "PASS",
+   "note": "7 centre-line points"
   },
   {
    "id": "pin_rh_sup",
-   "model": null,
+   "model": -2.125,
    "expected": "lateral (10/10 elbows)",
    "range": [
     0,
@@ -87,50 +87,50 @@
    ],
    "unit": "mm, + lateral",
    "result": "FAIL",
-   "note": "no nerve points level with the radial head"
+   "note": "7 centre-line points"
   },
   {
    "id": "pin_rhd_pro",
-   "model": 16.448,
+   "model": 13.536,
    "expected": "paper 8.4 +/- 2.0 mm = 0.14 +/- 0.04 TED (fluid, no capsule)",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "to nerve surface 14.5 mm (tube radius 1.9 mm); sagittal view 7.6 mm (nerve 14.6 mm medial there)"
+   "note": "to nerve surface 11.5 mm (tube radius 2.0 mm); sagittal view 1.8 mm (nerve 17.8 mm medial there)"
   },
   {
    "id": "pin_rhd_neu",
-   "model": 13.035,
+   "model": 11.753,
    "expected": "paper 11.3 +/- 3.4 mm = 0.18 +/- 0.06 TED (fluid, no capsule)",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "to nerve surface 11.1 mm (tube radius 1.9 mm); sagittal view 9.8 mm (nerve 8.6 mm medial there)"
+   "note": "to nerve surface 9.8 mm (tube radius 2.0 mm); sagittal view 7.3 mm (nerve 11.5 mm medial there)"
   },
   {
    "id": "pin_rhd_sup",
-   "model": 12.694,
+   "model": 11.932,
    "expected": "paper 15.7 +/- 5.2 mm = 0.25 +/- 0.08 TED (fluid, no capsule)",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "to nerve surface 10.7 mm (tube radius 2.0 mm); sagittal view 12.6 mm (nerve 1.8 mm medial there)"
+   "note": "to nerve surface 9.9 mm (tube radius 2.0 mm); sagittal view 11.6 mm (nerve 3.8 mm medial there)"
   },
   {
    "id": "pin_rhd_sup_neu",
-   "model": -0.341,
+   "model": 0.179,
    "expected": "> 0 (paper +4.4 mm, P <= .01)",
    "range": [
     0,
     null
    ],
    "unit": "mm",
-   "result": "FAIL",
+   "result": "PASS",
    "note": ""
   },
   {
    "id": "pin_rhd_sup_pro",
-   "model": -3.754,
+   "model": -1.604,
    "expected": "> 0 (paper +7.3 mm, P <= .001)",
    "range": [
     0,
@@ -142,7 +142,7 @@
   },
   {
    "id": "pin_rhd_neu_pro",
-   "model": -3.413,
+   "model": -1.784,
    "expected": "> 0 (paper +2.9 mm, P <= .01)",
    "range": [
     0,
@@ -166,7 +166,7 @@
   },
   {
    "id": "med_cor_90",
-   "model": 10.151,
+   "model": 10.15,
    "expected": 9.1,
    "range": [
     4.5,
@@ -174,11 +174,11 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "model 10.3, x0.982 size; to nerve surface 8.7 mm (tube radius 1.6 mm); sagittal view 8.7 mm (nerve 6.9 mm medial there)"
+   "note": "model 10.3, x0.982 size; to nerve surface 8.7 mm (tube radius 1.6 mm); sagittal view 5.6 mm (nerve 11.2 mm medial there)"
   },
   {
    "id": "med_cor_diff",
-   "model": 3.706,
+   "model": 3.705,
    "expected": "+3.7 (95% CI of the mean change 2.04-5.36)",
    "range": [
     2.04,
@@ -202,7 +202,7 @@
   },
   {
    "id": "rad_rh_90",
-   "model": 8.251,
+   "model": 9.454,
    "expected": 7.7,
    "range": [
     2.3,
@@ -210,11 +210,11 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "model 8.4, x0.982 size; to nerve surface 6.1 mm (tube radius 2.3 mm); sagittal view 7.9 mm (nerve 3.1 mm lateral there)"
+   "note": "model 9.6, x0.982 size; to nerve surface 7.3 mm (tube radius 2.3 mm); sagittal view 7.3 mm (nerve 11.5 mm medial there)"
   },
   {
    "id": "rad_rh_diff",
-   "model": 1.798,
+   "model": 3.001,
    "expected": "+3.0 (95% CI 0.96-5.04)",
    "range": [
     0.96,
@@ -246,7 +246,7 @@
    ],
    "unit": "%",
    "result": "FAIL",
-   "note": "does not cross the slice in front of the joint: closest to the flexion axis 18.4 mm above the slice (22.7 mm in front)"
+   "note": "does not cross the slice in front of the joint: closest to the flexion axis 20.0 mm above the slice (12.1 mm in front)"
   },
   {
    "id": "rad_cap_diff",
@@ -282,7 +282,7 @@
    ],
    "unit": "%",
    "result": "FAIL",
-   "note": "does not cross the slice in front of the joint: closest to the flexion axis 10.8 mm above the slice (22.2 mm in front)"
+   "note": "does not cross the slice in front of the joint: closest to the flexion axis 13.0 mm above the slice (18.4 mm in front)"
   },
   {
    "id": "med_tro_diff",
@@ -318,7 +318,7 @@
    ],
    "unit": "mm",
    "result": "FAIL",
-   "note": "does not cross the slice in front of the joint: closest to the flexion axis 10.8 mm above the slice (22.2 mm in front)"
+   "note": "does not cross the slice in front of the joint: closest to the flexion axis 13.0 mm above the slice (18.4 mm in front)"
   },
   {
    "id": "med_ant_diff",
@@ -354,7 +354,7 @@
    ],
    "unit": "mm",
    "result": "FAIL",
-   "note": "does not cross the slice in front of the joint: closest to the flexion axis 18.4 mm above the slice (22.7 mm in front)"
+   "note": "does not cross the slice in front of the joint: closest to the flexion axis 20.0 mm above the slice (12.1 mm in front)"
   },
   {
    "id": "rad_ant_diff",
@@ -408,7 +408,7 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "95 points"
+   "note": "87 points"
   },
   {
    "id": "rot_rad_ext",
@@ -436,7 +436,7 @@
   },
   {
    "id": "pin_rad_sup",
-   "model": 31.033,
+   "model": 24.409,
    "expected": 32,
    "range": [
     17,
@@ -444,11 +444,11 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "model 30.7, x1.012 size; centre crosses at 32.9 mm, 61 deg to the axis; radial styloid 6.8 mm anterior of the axis in this view"
+   "note": "model 24.1, x1.012 size; centre crosses at 27.2 mm, 41 deg to the axis; radial styloid 6.8 mm anterior of the axis in this view"
   },
   {
    "id": "pin_rad_neu",
-   "model": 32.256,
+   "model": 29.274,
    "expected": 42,
    "range": [
     25,
@@ -456,11 +456,11 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "model 31.9, x1.012 size; centre crosses at 36.9 mm, 19 deg to the axis; radial styloid 37.9 mm anterior of the axis in this view"
+   "note": "model 28.9, x1.012 size; centre crosses at 33.9 mm, 14 deg to the axis; radial styloid 37.9 mm anterior of the axis in this view"
   },
   {
    "id": "pin_rad_pro",
-   "model": 43.414,
+   "model": 43.058,
    "expected": 56,
    "range": [
     31,
@@ -468,11 +468,11 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "model 42.9, x1.012 size; centre crosses at 47.9 mm, 12 deg to the axis; radial styloid 3.1 mm anterior of the axis in this view"
+   "note": "model 42.6, x1.012 size; centre crosses at 47.6 mm, 11 deg to the axis; radial styloid 3.1 mm anterior of the axis in this view"
   },
   {
    "id": "pin_rad_shift",
-   "model": 12.382,
+   "model": 18.649,
    "expected": "+24 +/- 8 (20 arms)",
    "range": [
     8,
@@ -484,19 +484,19 @@
   },
   {
    "id": "pin_rad_shift_ns",
-   "model": 1.224,
+   "model": 4.864,
    "expected": "+11 +/- 4",
    "range": [
     3,
     19
    ],
    "unit": "mm",
-   "result": "FAIL",
+   "result": "PASS",
    "note": ""
   },
   {
    "id": "pin_rad_shift_pn",
-   "model": 11.158,
+   "model": 13.784,
    "expected": "+13 +/- 7",
    "range": [
     -1,
@@ -508,7 +508,7 @@
   },
   {
    "id": "pin_sup_exit",
-   "model": 68.133,
+   "model": 68.131,
    "expected": 58,
    "range": [
     38,
@@ -516,23 +516,23 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "model 67.3, x1.012 size; enters 23.4 mm, leaves 67.3 mm below the joint; 50.8 mm straight, 59.7 mm along the nerve; 2 separate runs"
+   "note": "model 67.3, x1.012 size; enters 13.8 mm, leaves 67.3 mm below the joint; 60.9 mm straight, 70.3 mm along the nerve; 4 separate runs"
   },
   {
    "id": "pin_sup_len",
-   "model": 51.439,
+   "model": 61.595,
    "expected": 37,
    "range": [
     21,
     53
    ],
    "unit": "mm",
-   "result": "PASS",
-   "note": "model 50.8, x1.012 size; enters 23.4 mm, leaves 67.3 mm below the joint; 50.8 mm straight, 59.7 mm along the nerve; 2 separate runs"
+   "result": "FAIL",
+   "note": "model 60.9, x1.012 size; enters 13.8 mm, leaves 67.3 mm below the joint; 60.9 mm straight, 70.3 mm along the nerve; 4 separate runs"
   },
   {
    "id": "pin_sup_keep_pro",
-   "model": 0.816,
+   "model": 0.854,
    "expected": "position within the supinator constant",
    "range": [
     0.8,
@@ -540,11 +540,11 @@
    ],
    "unit": "fraction",
    "result": "PASS",
-   "note": "31 of 38 points still inside, 10 newly inside"
+   "note": "35 of 41 points still inside, 10 newly inside"
   },
   {
    "id": "pin_sup_keep_sup",
-   "model": 0.789,
+   "model": 0.756,
    "expected": "position within the supinator constant",
    "range": [
     0.8,
@@ -552,19 +552,19 @@
    ],
    "unit": "fraction",
    "result": "FAIL",
-   "note": "30 of 38 points still inside, 2 newly inside"
+   "note": "31 of 41 points still inside, 2 newly inside"
   },
   {
    "id": "mil_cap_rad_90",
-   "model": 0.458,
+   "model": 7.626,
    "expected": "7.2 mm (5-10; 6 elbows, Table II)",
    "range": [
     5,
     10
    ],
    "unit": "mm",
-   "result": "FAIL",
-   "note": "5 mm grid starts: 14.2@+15 1.0@+11 0.5@+12 0.1@+13 0.1@+14; 1 mm slices: 0.1 at +14; level:mm +25:20.1 +20:17.6 +15:14.2 +10:22.6 +5:22.9 +0:25.8 -5:37.3 -10:69.9"
+   "result": "PASS",
+   "note": "5 mm grid starts: 8.4@+25 0.4@+11 0.0@+12 8.4@+23 7.6@+24; 1 mm slices: 0.0 at +12; level:mm +25:8.4 +20:15.2 +15:15.8 +10:16.7 +5:19.9 +0:25.2 -5:37.3 -10:69.9"
   },
   {
    "id": "mil_cap_uln_90",
@@ -576,23 +576,23 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "5 mm grid starts: 5.3@+0 5.2@+1 5.3@+2 5.4@+3 5.3@-1; 1 mm slices: 5.2 at +1; level:mm +25:29.7 +20:24.4 +15:19.0 +10:13.8 +5:6.2 +0:5.3 -5:6.5 -10:9.5 -15:15.2 -20:45.3"
+   "note": "5 mm grid starts: 5.3@+0 5.2@+1 5.3@+2 5.4@+3 5.3@-1; 1 mm slices: 5.2 at +1; level:mm +25:29.9 +20:24.4 +15:19.0 +10:13.8 +5:6.2 +0:5.3 -5:6.5 -10:9.5 -15:15.2 -20:45.3"
   },
   {
    "id": "mil_cap_med_90",
-   "model": 3.435,
+   "model": 10.099,
    "expected": "10.0 mm (6-13; 6 elbows, Table II)",
    "range": [
     6,
     13
    ],
    "unit": "mm",
-   "result": "FAIL",
-   "note": "5 mm grid starts: 4.9@+10 11.2@+11 0.7@+7 1.0@+8 3.4@+9; 1 mm slices: 0.7 at +7; level:mm +25:23.2 +20:19.5 +15:11.7 +10:4.9"
+   "result": "PASS",
+   "note": "5 mm grid starts: 9.2@+10 10.1@+11 10.9@+12 11.6@+13 9.5@+9; 1 mm slices: 9.2 at +10; level:mm +25:23.9 +20:18.6 +15:12.8 +10:9.2"
   },
   {
    "id": "mil_bone_rad_90",
-   "model": 13.162,
+   "model": 7.941,
    "expected": "10.5 mm (7-15; 6 elbows, Table I)",
    "range": [
     7,
@@ -600,7 +600,7 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "at +10 mm; capsule-level slices every 5 mm, level:mm +25:20.5 +20:25.9 +15:22.6 +10:13.2 +5:3.6 +0:3.4 -5:6.1 -10:8.9"
+   "note": "at +25 mm; capsule-level slices every 5 mm, level:mm +25:7.9 +20:15.9 +15:17.4 +10:14.1 +5:4.3 +0:3.0 -5:6.1 -10:8.9"
   },
   {
    "id": "mil_bone_uln_90",
@@ -616,7 +616,7 @@
   },
   {
    "id": "mil_bone_med_90",
-   "model": 17.8,
+   "model": 17.069,
    "expected": "13.2 mm (9-18; 6 elbows, Table I)",
    "range": [
     9,
@@ -624,11 +624,11 @@
    ],
    "unit": "mm",
    "result": "PASS",
-   "note": "at +17 mm; capsule-level slices every 5 mm, level:mm +25:22.8 +20:20.7 +15:17.3 +10:11.9"
+   "note": "at +19 mm; capsule-level slices every 5 mm, level:mm +25:23.0 +20:19.3 +15:14.3 +10:10.2"
   },
   {
    "id": "mil_cap_med_rad",
-   "model": 2.977,
+   "model": 2.473,
    "expected": "> 0 (paper about 3 mm; no-saline means 10.0 - 7.2)",
    "range": [
     0,
@@ -667,19 +667,19 @@
   },
   {
    "id": "mil_cap_rad_flex",
-   "model": -0.533,
+   "model": 6.635,
    "expected": "> 0 (paper: 7.2 mm at 90 deg vs 3-4 mm straight)",
    "range": [
     0,
     null
    ],
    "unit": "mm",
-   "result": "FAIL",
+   "result": "PASS",
    "note": ""
   },
   {
    "id": "mil_cap_med_flex",
-   "model": 0.251,
+   "model": 6.915,
    "expected": "> 0 (paper: 10.0 mm at 90 deg vs 2-4 mm straight)",
    "range": [
     0,
@@ -940,21 +940,21 @@
   },
   {
    "id": "unl_med_amp_90",
-   "model": 11.102,
+   "model": 9.629,
    "expected": 12.9,
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "model 11.3, x0.982 size; centre line to pin axis; pin entry 53 mm from the joint centre, nerve tube radius 1.6 mm"
+   "note": "model 9.8, x0.982 size; centre line to pin axis; pin entry 53 mm from the joint centre, nerve tube radius 1.6 mm"
   },
   {
    "id": "unl_med_amp_ff",
-   "model": 15.969,
+   "model": 16.896,
    "expected": 16.2,
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "model 16.3, x0.982 size; centre line to pin axis; pin entry 53 mm from the joint centre, nerve tube radius 2.0 mm"
+   "note": "model 17.2, x0.982 size; centre line to pin axis; pin entry 53 mm from the joint centre, nerve tube radius 2.1 mm"
   },
   {
    "id": "unl_med_smp_ext",
@@ -967,21 +967,21 @@
   },
   {
    "id": "unl_med_smp_90",
-   "model": 19.66,
+   "model": 15.798,
    "expected": 13.8,
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "model 20.0, x0.982 size; centre line to pin axis; pin entry 47 mm from the joint centre, nerve tube radius 1.6 mm"
+   "note": "model 16.1, x0.982 size; centre line to pin axis; pin entry 47 mm from the joint centre, nerve tube radius 1.6 mm"
   },
   {
    "id": "unl_med_smp_ff",
-   "model": 11.683,
+   "model": 11.462,
    "expected": 17.1,
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "model 11.9, x0.982 size; centre line to pin axis; pin entry 47 mm from the joint centre, nerve tube radius 2.0 mm"
+   "note": "model 11.7, x0.982 size; centre line to pin axis; pin entry 47 mm from the joint centre, nerve tube radius 2.1 mm"
   },
   {
    "id": "unl_rad_alp_ext",
@@ -994,25 +994,25 @@
   },
   {
    "id": "unl_rad_alp_90",
-   "model": 9.515,
+   "model": 8.529,
    "expected": 4.8,
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "model 9.7, x0.982 size; centre line to pin axis; pin entry 36 mm from the joint centre, nerve tube radius 2.3 mm"
+   "note": "model 8.7, x0.982 size; centre line to pin axis; pin entry 36 mm from the joint centre, nerve tube radius 2.3 mm"
   },
   {
    "id": "unl_rad_alp_ff",
-   "model": 4.099,
+   "model": 3.782,
    "expected": 2.6,
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "model 4.2, x0.982 size; centre line to pin axis; pin entry 36 mm from the joint centre, nerve tube radius 2.2 mm"
+   "note": "model 3.8, x0.982 size; centre line to pin axis; pin entry 36 mm from the joint centre, nerve tube radius 2.3 mm"
   },
   {
    "id": "unl_med_amp_d90",
-   "model": 6.821,
+   "model": 5.349,
    "expected": "+5.0 (7.9 -> 12.9, P < .05)",
    "range": [
     0,
@@ -1024,7 +1024,7 @@
   },
   {
    "id": "unl_med_amp_dff",
-   "model": 4.867,
+   "model": 7.266,
    "expected": "+3.3 (12.9 -> 16.2, P < .05)",
    "range": [
     0,
@@ -1036,7 +1036,7 @@
   },
   {
    "id": "unl_med_smp_d90",
-   "model": 5.013,
+   "model": 1.15,
    "expected": "+4.9 (8.9 -> 13.8, P < .05)",
    "range": [
     0,
@@ -1048,7 +1048,7 @@
   },
   {
    "id": "unl_med_smp_dff",
-   "model": -7.977,
+   "model": -4.336,
    "expected": "+3.3 (13.8 -> 17.1, P < .05)",
    "range": [
     0,
@@ -1060,7 +1060,7 @@
   },
   {
    "id": "unl_rad_alp_d90",
-   "model": -3.015,
+   "model": -4.001,
    "expected": "+2.8 (2.0 -> 4.8, P < .05)",
    "range": [
     0,
@@ -1072,7 +1072,7 @@
   },
   {
    "id": "unl_rad_alp_dff",
-   "model": -5.416,
+   "model": -4.748,
    "expected": "-2.2 (4.8 -> 2.6, P < .05)",
    "range": [
     null,
@@ -1204,43 +1204,43 @@
   },
   {
    "id": "mom_bic_90",
-   "model": 3.919,
+   "model": 4.986,
    "expected": "peak 3.5-5.0 cm at > 80 deg; paper range [35, 50] mm",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "path 212.9 -> 212.2 mm from 85 to 95 deg; muscle Long head of biceps brachii, Short head of biceps brachii"
+   "note": "path 213.4 -> 212.5 mm from 85 to 95 deg; muscle Long head of biceps brachii, Short head of biceps brachii"
   },
   {
    "id": "mom_bra_120",
-   "model": -5.703,
+   "model": -2.062,
    "expected": "peak 2.0-3.5 cm at > 105 deg; paper range [20, 35] mm",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "path 178.3 -> 179.3 mm from 115 to 125 deg; muscle Brachialis muscle"
+   "note": "path 178.6 -> 178.9 mm from 115 to 125 deg; muscle Brachialis muscle"
   },
   {
    "id": "mom_brd_120",
-   "model": -11.618,
+   "model": -1.895,
    "expected": "peak 4.0-8.0 cm at > 105 deg; paper range [40, 80] mm",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "path 232.3 -> 234.4 mm from 115 to 125 deg; muscle Brachioradialis muscle"
+   "note": "path 237.1 -> 237.4 mm from 115 to 125 deg; muscle Brachioradialis muscle"
   },
   {
    "id": "mom_pt_90",
-   "model": -2.881,
+   "model": -4.277,
    "expected": "peak 1.0-3.0 cm at > 75 deg; paper range [10, 30] mm",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "path 178.7 -> 179.2 mm from 85 to 95 deg; muscle Superficial head of pronator teres"
+   "note": "path 178.7 -> 179.5 mm from 85 to 95 deg; muscle Superficial head of pronator teres"
   },
   {
    "id": "mom_tri_20",
-   "model": 16.638,
+   "model": 16.712,
    "expected": "2.5-3.5 cm at 0-40 deg (specimens ~2.2-2.5, Fig. 4); paper range [20, 35] mm",
    "range": null,
    "unit": "mm",
@@ -1249,16 +1249,16 @@
   },
   {
    "id": "mom_bic_20",
-   "model": 1.302,
+   "model": 0.547,
    "expected": "smaller than at 90 (Fig. 4)",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "path 216.3 -> 216.1 mm from 15 to 25 deg; muscle Long head of biceps brachii, Short head of biceps brachii"
+   "note": "path 216.3 -> 216.2 mm from 15 to 25 deg; muscle Long head of biceps brachii, Short head of biceps brachii"
   },
   {
    "id": "mom_bic_inc",
-   "model": 2.617,
+   "model": 4.439,
    "expected": "> 0 (Fig. 4; Table 2: changes 40-86% between 25 and 120 deg)",
    "range": null,
    "unit": "mm",
@@ -1267,16 +1267,16 @@
   },
   {
    "id": "mom_bra_30",
-   "model": 12.39,
+   "model": 12.328,
    "expected": "smaller than at 120 (Fig. 4)",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "path 192.0 -> 189.8 mm from 25 to 35 deg; muscle Brachialis muscle"
+   "note": "path 191.9 -> 189.8 mm from 25 to 35 deg; muscle Brachialis muscle"
   },
   {
    "id": "mom_bra_inc",
-   "model": -18.093,
+   "model": -14.39,
    "expected": "> 0 (Fig. 4; Table 2: changes 40-86% between 25 and 120 deg)",
    "range": null,
    "unit": "mm",
@@ -1285,16 +1285,16 @@
   },
   {
    "id": "mom_brd_30",
-   "model": 14.304,
+   "model": 10.903,
    "expected": "smaller than at 120 (Fig. 4)",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "path 239.7 -> 237.2 mm from 25 to 35 deg; muscle Brachioradialis muscle"
+   "note": "path 240.2 -> 238.3 mm from 25 to 35 deg; muscle Brachioradialis muscle"
   },
   {
    "id": "mom_brd_inc",
-   "model": -25.922,
+   "model": -12.799,
    "expected": "> 0 (Fig. 4; Table 2: changes 40-86% between 25 and 120 deg)",
    "range": null,
    "unit": "mm",
@@ -1303,12 +1303,12 @@
   },
   {
    "id": "uln_len_90",
-   "model": 28.436,
+   "model": 28.355,
    "expected": "nerve at the elbow slides 5.1 +/- 1.7 mm distally; strain +29 +/- 11%",
    "range": null,
    "unit": "mm",
    "result": "INFO",
-   "note": "path 120.9 mm at 10 deg, 149.3 mm here (+24%); the model nerve does not slide along its bed (no excursion)"
+   "note": "path 120.9 mm at 10 deg, 149.2 mm here (+23%); the model nerve does not slide along its bed (no excursion)"
   },
   {
    "id": "sections_90",

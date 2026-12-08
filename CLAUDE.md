@@ -49,8 +49,10 @@
 - tools/build_flex.py — fix B (~15 min, AFTER build_rig): flexion corrective shapes = glTF morph targets 'flex45',
   'flex90', 'flex115', 'flex140' on muscles/nerves/vessels/ligaments (relative, rest frame, applied BEFORE skinning;
   weight = hat functions over [rest 13.99, 45, 90, 115, 140], same at every rotation: tools/corrective.py, src/rig.js
-  influences()). Per key (forearm neutral): flexfield.py push (tissue in front of the joint moved away from the flexion
-  axis, amplitude fitted to Hackl/Unlu nerve targets) + collide (out of bone, spread over the mesh). Writes
+  influences()). Per key (forearm neutral): flexfield.py push (tissue in front of the joint moved off the nearest bone along
+  its normal, mixed 50 % with away-from-axis on the medial side; capsule/ligaments not pushed; deep branch of the radial nerve
+  fades out within 40 mm of the fork; amplitudes fitted to the Hackl/Unlu nerve targets and kept in data/raw/flex_fits.json:
+  `build_flex.py --reuse` skips the fit, ~10 min) + collide (out of bone, spread over the mesh). Writes
   data/raw/correctives.npz (read by check_geom / check_rig), data/raw/models_flex/*.glb, models/*.glb, rig.json
   'correctives', data/flex.json (report), data/raw/flex_log.txt. Reads data/raw/models_rig/*.glb (build_rig output).
 - tools/check_flex.py — fix B check measures (Unlu portal pins, Murray moment arm by excursion, Hackl Injury PIN at

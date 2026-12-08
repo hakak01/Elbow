@@ -355,31 +355,31 @@
     },
     "radial_head_to_capitellum_surface_mm": 4.7,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 2591,
+     "muscles": 2554,
      "ligaments": 6,
-     "nerves": 322,
-     "vessels": 672
+     "nerves": 332,
+     "vessels": 650
     },
     "worst": [
      [
       "Humero-ulnar head of flexor digitorum superficialis",
-      960
+      958
      ],
      [
       "Brachioradialis muscle",
-      370
+      366
      ],
      [
       "Superficial head of pronator teres",
-      186
+      190
      ],
      [
       "Superficial branch of radial nerve",
-      171
+      178
      ],
      [
       "Radial veins",
-      163
+      168
      ]
     ]
    },
@@ -417,8 +417,8 @@
     },
     "radial_head_to_capitellum_surface_mm": 5.4,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 23,
-     "ligaments": 3,
+     "muscles": 22,
+     "ligaments": 2,
      "nerves": 0,
      "vessels": 0
     },
@@ -437,10 +437,10 @@
      ],
      [
       "Quadrate ligament",
-      2
+      1
      ],
      [
-      "Brachioradialis muscle",
+      "Articular capsule of elbow joint",
       1
      ]
     ]
@@ -456,31 +456,31 @@
     },
     "radial_head_to_capitellum_surface_mm": 4.7,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 2781,
+     "muscles": 2793,
      "ligaments": 6,
-     "nerves": 319,
-     "vessels": 663
+     "nerves": 329,
+     "vessels": 635
     },
     "worst": [
      [
       "Humero-ulnar head of flexor digitorum superficialis",
-      994
+      987
      ],
      [
       "Brachioradialis muscle",
-      326
+      337
      ],
      [
       "Superficial head of pronator teres",
-      213
-     ],
-     [
-      "Superficial branch of radial nerve",
-      168
+      219
      ],
      [
       "Radial veins",
-      164
+      166
+     ],
+     [
+      "Superficial branch of radial nerve",
+      162
      ]
     ]
    },
@@ -518,19 +518,19 @@
     },
     "radial_head_to_capitellum_surface_mm": 5.4,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 291,
+     "muscles": 284,
      "ligaments": 2,
      "nerves": 0,
-     "vessels": 16
+     "vessels": 12
     },
     "worst": [
      [
       "Long head of biceps brachii",
-      202
+      199
      ],
      [
       "Brachioradialis muscle",
-      63
+      60
      ],
      [
       "Superficial head of pronator teres",
@@ -538,11 +538,11 @@
      ],
      [
       "Cephalic vein",
-      16
+      12
      ],
      [
       "Brachial fascia",
-      5
+      4
      ]
     ]
    }

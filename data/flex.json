@@ -28,8 +28,8 @@
   {
    "flexion": 45,
    "amplitude_mm": {
-    "medial": 3.06,
-    "lateral": 4.16
+    "medial": 2.79,
+    "lateral": 2.95
    },
    "amplitude_set_by": {
     "medial": "target",
@@ -45,14 +45,14 @@
     "skin_only": 6.45,
     "corrected": 7.96
    },
-   "vertices_moved": 38903,
+   "vertices_moved": 29265,
    "vertices_still_in_bone_1mm": 0
   },
   {
    "flexion": 90,
    "amplitude_mm": {
-    "medial": 5.96,
-    "lateral": 11.52
+    "medial": 6.12,
+    "lateral": 9.54
    },
    "amplitude_set_by": {
     "medial": "target",
@@ -66,20 +66,20 @@
    "radial": {
     "goal": 9.45,
     "skin_only": 4.02,
-    "corrected": 8.25
+    "corrected": 9.45
    },
-   "vertices_moved": 36596,
+   "vertices_moved": 29425,
    "vertices_still_in_bone_1mm": 0
   },
   {
    "flexion": 115,
    "amplitude_mm": {
-    "medial": 7.55,
-    "lateral": 6.99
+    "medial": 10.16,
+    "lateral": 10.5
    },
    "amplitude_set_by": {
     "medial": "target",
-    "lateral": "follows the change curve"
+    "lateral": "target"
    },
    "median": {
     "goal": 11.37,
@@ -89,16 +89,16 @@
    "radial": {
     "goal": 8.27,
     "skin_only": 2.59,
-    "corrected": 4.3
+    "corrected": 6.15
    },
-   "vertices_moved": 34401,
+   "vertices_moved": 30052,
    "vertices_still_in_bone_1mm": 0
   },
   {
    "flexion": 140,
    "amplitude_mm": {
-    "medial": 11.14,
-    "lateral": 2.47
+    "medial": 13.14,
+    "lateral": 3.71
    },
    "amplitude_set_by": {
     "medial": "target",
@@ -107,18 +107,31 @@
    "median": {
     "goal": 12.59,
     "skin_only": 6.28,
-    "corrected": 10.07
+    "corrected": 11.79
    },
    "radial": {
     "goal": 7.1,
     "skin_only": 3.23,
-    "corrected": 4.3
+    "corrected": 4.31
    },
-   "vertices_moved": 33342,
+   "vertices_moved": 30163,
    "vertices_still_in_bone_1mm": 0
   }
  ],
  "amplitude_rule": "Amplitudes are fitted to the targets at each key (pass 1). Where a bigger push does not change the measured distance at all (another part of the nerve, near the bone, stays closest), the amplitude is not set by the target (\"follows the change curve\"): a(k) = a(r) * change(k) / change(r), r = the nearest earlier key set by its target; then the other side is refitted (pass 2).",
+ "anchored": {
+  "Deep branch of radial nerve": {
+   "follows": "Radial nerve",
+   "fades_to_zero_mm": 40.0
+  }
+ },
+ "group_push": {
+  "muscles": 1.0,
+  "nerves": 1.0,
+  "vessels": 1.0,
+  "ligaments": 0.0
+ },
+ "direction": "nearest bone surface normal (smoothed over the mesh), mixed with away-from-axis on the medial side: dir_mix medial/lateral = (0.5, 0.0) (fitted to Miller 1995 median-capsule)",
  "field": {
   "r_full_mm": 28,
   "r_zero_mm": 55,

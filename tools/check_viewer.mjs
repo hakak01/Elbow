@@ -245,8 +245,8 @@ const ok = (c) => (c ? 'PASS' : 'FAIL');
 console.log(`load ${loadS.toFixed(1)} s · ${res.structures} structures · ${Math.round(res.tris)} triangles · draw calls ${res.draw_calls}`);
 console.log('layers', JSON.stringify(res.layers));
 for (const [k, v] of Object.entries(res.poses)) console.log(ok(v.landmark_mm < 0.01 && v.skin_mm < 0.05 && v.sphere_out_mm <= 0), 'pose', k, JSON.stringify(v));
-for (const [k, v] of Object.entries(res.corr)) if (k !== 'morphMeshes') console.log(ok(v.rest_match_mm < 0.05 &&
-  v['90'] < 0.1 && v['102'] < 0.1 && v['140'] < 0.1), 'fix B corrective shapes,', k, '(max mm vs Python at 90 / 102 / 140 deg):',
+for (const [k, v] of Object.entries(res.corr)) if (k !== 'morphMeshes') console.log(ok(v.rest_match_mm < 0.15 &&
+  v['90'] < 0.15 && v['102'] < 0.15 && v['140'] < 0.15), 'fix B corrective shapes,', k, '(max mm vs Python at 90 / 102 / 140 deg):',
   JSON.stringify(v), '· meshes with shapes', res.corr.morphMeshes);
 console.log(ok(res.pick_lateral === 'Radius'), 'pick (bones only, from lateral at radial head):', res.pick_lateral, res.pick_ms_bones + ' ms');
 console.log('INFO pick all layers:', res.pick_all, res.pick_ms_all + ' ms (after pose change), again', res.pick_ms_again + ' ms; with lateral half cut away:', res.pick_clip);

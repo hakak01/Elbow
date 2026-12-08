@@ -1,4 +1,38 @@
-# PROGRESS (updated 2026-12-08, owner answers 22-24: forearm-grab work merged to main; next = fix B, papers asked)
+# PROGRESS (updated 2026-12-08, fix B done: flexion corrective shapes in the models + viewer; branch ccr-d889af64-o82sl1, NOT yet on main)
+
+## Fix B — flexion corrective shapes (owner answer 24; papers = owner PDFs, never committed)
+- What: the soft tissue in front of the joint now opens up as the elbow flexes. glTF morph targets 'flex45', 'flex90',
+  'flex115', 'flex140' on 70 meshes (muscles 31, nerves 15, vessels 16, ligaments 7), applied BEFORE skinning, weight =
+  hat functions over [rest 14, 45, 90, 115, 140] deg, the same at every forearm rotation. Models 2.6 MB (was 2.1).
+  Code: tools/build_flex.py (~20 min, run after build_rig), flexfield.py, corrective.py; viewer: src/rig.js, src/pick.js.
+- How (tools/flexfield.py): each key = push in front of the joint, off the nearest bone along its normal, mixed 50 % with
+  "away from the flexion axis" on the MEDIAL side only (fitted: bone normal alone moved the median nerve between the
+  Miller slices without opening the gap); then a push back out of bone where skinning drove tissue into it.
+  Capsule/ligaments are NOT pushed (they stay on the bone; O'Driscoll 1990: least tense at 80 deg = slack), only freed from bone.
+  Deep branch of the radial nerve fades back to its own course within 40 mm of the fork (Hackl 2015 Injury: no change with
+  flexion). Amplitudes (medial / lateral, mm): 45: 2.8 / 3.0, 90: 6.1 / 9.5, 115: 10.2 / 10.5, 140: 13.1 / 3.7.
+- Targets (data/flex.json): Hackl 2015 CORR 90 deg: median nerve-coronoid tip +3.7, radial nerve-anterior radial head +3.0 mm;
+  other angles from the Unlu 2006 ratios (full flexion / 90 deg: median 1.66, radial 0.21). Reached: 45 deg 8.3 / 8.0 mm,
+  90 deg 10.1 / 9.5 (goal 10.1 / 9.5), 115 deg 11.4 / 6.2 (goal 11.4 / 8.3), 140 deg 11.8 / 4.3 (goal 12.6 / 7.1) = median / radial.
+- Checks: 118 rows: 57 PASS, 27 FAIL, 33 INFO, 1 OWNER (before fix B, with the new rows: 51 / 41 / 25 / 1).
+  Now PASS: median-tip change +3.71 (Hackl 3.7), radial-head change +3.00 (3.0); Miller median-capsule 10.1 mm (paper 10.0;
+  was 0.8), radial-capsule 7.6 (7.2; was 11.7 with touching in some grids), both "farther in flexion" rows, median farther than
+  radial; Unlu median-anteromedial +5.35 (paper +5.0) and superomedial +1.15; Hackl Injury A1/A2 4.7 / 6.7 mm (PASS ranges 1.5-13.9 / 2.2-20.2).
+- Bone collisions (check_rig, tissue points > 1 mm in bone, muscles / ligaments / nerves / vessels): forearm neutral 90 deg
+  1215 / 107 / 129 / 313 -> 0 / 1 / 0 / 0; 140 deg 2624 / 298 / 516 / 932 -> 0 / 1 / 0 / 0. Pronated 90 deg still 2554 / 6 / 332 / 650
+  (shapes are made for neutral rotation; supinated 90 deg: 22 muscle points). Viewer vs Python: 0.1 mm (meshopt rounding).
+- Viewer test: 29 PASS, 0 FAIL (tools/check_viewer.mjs). Not testable here: the real Quest (fps with 70 morph-target meshes).
+- Murray moment-arm rows set to INFO: the model's muscle meshes are not tendon lines (slab-centroid path: biceps 5.0 mm at 90 deg,
+  brachialis and brachioradialis negative; a straight line insertion -> 60 mm above the axis gives biceps 42.9 = in range,
+  brachialis 43.9 (paper 20-35), brachioradialis 13.1 (40-80)). Wright 2001 ulnar nerve: model path +24-28 % from 10 to 90 deg,
+  the nerve does not slide (paper: slides 5.1 mm, strain +29 %); INFO.
+- Known problems (still FAIL): 90 deg axial rows (rad_cap_90, med_tro_90, med_ant_90, rad_ant_90 + diffs; see question 25);
+  Hackl Injury PIN D2 / B2 (model crosses ~14 mm too proximal: atlas course, question 8); Arrigoni PIN order rows,
+  pin_sup_keep_sup 0.756 (was 0.82; range 0.8-1.0; cause not checked, the shapes move the nerve strands near the fork), pin_rh_sup;
+  Unlu radial-anterolateral +90 deg -4.0 and median-superomedial beyond 90 deg -4.3 (the pin model is an assumption: question 26);
+  3 ligament rows (unchanged). Radial nerve at 115-140 deg stays 2-3 mm short of its Unlu-ratio goal (the deep branch is the closest nerve point).
+- Papers: Unlu, Hackl Injury, Murray, O'Driscoll, Wright 2001 used (docs/SOURCES.md). Missing: Thoreux, Gelberman, Diliberti, Wright 1996.
+
 
 ## Owner answers 22-24 (2026-12-08)
 - 22 yes: forearm-grab / passthrough / right-left work merged to main (fast-forward) for the Quest test.
@@ -222,6 +256,14 @@ D. Calfee: settle the view from the PDF; then re-route the deep branch in the su
 
 ## Open questions for the owner
 4-13, 16-22, 24 answered (see the sections above). Still open:
+25. 90 deg axial rows (Hackl CORR 'axial view through the motion axis'): the paper's slice is a thin CT cut through the axis;
+    at 90 deg the model's ulna fills that slice in front of the trochlea, so no nerve can reach it. Keep these rows as FAIL, or
+    change them to measure at the level of the coronoid tip (my suggestion)?
+26. Unlu pins: I put the anterolateral pin on the forearm and the superomedial pin on the arm (skin entry). Radial nerve - ALP pin is
+    12.5 mm in extension (paper 2.0): the pin direction may be wrong. Send Unlu Figure 2 if you can check the pin direction.
+27. PIN course (Hackl Injury D2 / B2: model 14 mm too proximal) can now be re-routed with these numbers + Calfee. Do it (next session)?
+28. Merge the fix B branch to main for the Quest test? (the site shows main only). Then test: flex 0 -> 90 -> 140 with the nerves on.
+29. More papers (docs/SOURCES.md): Thoreux 2006 (capsule), Gelberman 1998 (ulnar nerve), Wright 1996. Biceps tendon line: An 1981 / Mazzocca 2007.
 23 (LATER, owner): hand tracking (grab with bare hands).
 8. PIN enters the supinator 14 mm below the RC joint in the atlas (Calfee implies ~21 mm): fix only with a source.
 14. PB lengthens 4.3 mm from 0 to 90 deg (Camp: isometric; Morrey & An: lengthens). Keep it, or upload a paper with
@@ -231,8 +273,9 @@ D. Calfee: settle the view from the PDF; then re-route the deep branch in the su
     Thickening it pushes the brachialis and nerve ~1-2 mm forward (median-tip extension ~7.5-8.5, FAIL edge 8.0).
 
 ## Next
-- Owner: headset test of the viewer (see the list in the Session 5 message); send numbered corrections.
-- Fix B next (owner 24), once the papers are in data/upload/ (names in docs/SOURCES.md). Session 6 after it.
+- Owner: answer 25-29; test the fix B shapes (desktop: Move tab, flexion slider 0 -> 140 with Layers: nerves + bones; Quest after merge).
+- Session 6 (SPEC): Quest performance and labels (fps with the shapes, landmark labels, faster picking if needed).
+- Later: PIN re-routing (27), tendon lines for muscles (Murray rows), ulnar nerve slide (Gelberman/Wright), rotation shapes (pronated 90 deg collisions).
 - Session 6 (SPEC): Quest performance and labels (landmark labels, fps on the Quest, faster picking if needed), then
   corrective shapes (fix B: capsule folding in deep flexion, median nerve away from the
   capsule at 90 deg (Miller 10 mm; now 0.8), Hackl 90 deg rows). Keep the 4.6 mm nerve move (owner 18).
