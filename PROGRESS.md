@@ -25,6 +25,7 @@
   button and sliders; simulated VR controller (name, select, grip moves 100 mm with the hand); pixels drawn; 0 errors.
 - Not done here: real headset test (no Quest in the cloud), Quest fps. GitHub Pages must be switched on by the owner
   (the API is blocked from this session).
+- Owner 21 yes: Session 5 merged to main (fast-forward).
 
 
 ## Fix C, option A (owner: 12 yes, 13 yes, 16 "A with Ablove", 17 yes = ligament session merged to main;
