@@ -99,6 +99,8 @@ def main():
     report, fits = [], []
     for npass in (1, 2):
       for ki, key in enumerate(CO.KEYS):
+        for T in M.tis.values():
+            T.pop('E', None)                                            # plain skin at every key
         Ms = M.pose(key, 0, False)
         X0 = {n: M.verts(n, Ms) for n in M.tis}
         DB = {n: B.dist(X0[n], Ms) for n in M.tis}
