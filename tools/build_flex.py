@@ -50,20 +50,34 @@ def target_change(t, fl):
 
 def bisect(f, hi=12.0, n=10):
     """Smallest a in [0, hi] (mm) with f(a) >= 0 (f increasing); 0 if f(0) >= 0. If the goal cannot be reached
-    (another part of the nerve becomes the closest one), the smallest a within 0.3 mm of the best reachable."""
+    (another part of the nerve becomes the closest one), the smallest a within 0.3 mm of the best reachable.
+    -> (a, free): free = the push does not change the distance at all, so the target does not set a."""
     if f(0) >= 0:
-        return 0.0
+        return 0.0, False
     top = f(hi)
     if top < 0:
         f0 = f
         f = lambda a: f0(a) - (top - 0.3)
         if f(0) >= 0:
-            return 0.0
+            return 0.0, True
     lo = 0.0
     for _ in range(n):
         mid = 0.5 * (lo + hi)
         lo, hi = (lo, mid) if f(mid) >= 0 else (mid, hi)
-    return hi
+    return hi, False
+
+
+def smooth(fits):
+    """fits: per key ((a_med, free), (a_lat, free)). An amplitude the target does not set (free) follows the published
+    change curve: a(k) = a(r) * change(k) / change(r), r = the nearest earlier key where the target sets it."""
+    out = [[a for a, _ in f] for f in fits]
+    for side, t in enumerate(('median', 'radial')):
+        for ki, f in enumerate(fits):
+            r = [j for j in range(ki) if not fits[j][side][1]]
+            if f[side][1] and r:
+                r = r[-1]
+                out[ki][side] = fits[r][side][0] * target_change(TARGETS[t], CO.KEYS[ki]) / target_change(TARGETS[t], CO.KEYS[r])
+    return out
 
 
 def main():
@@ -82,8 +96,9 @@ def main():
     log('extension (0 deg) baseline: ' + ', '.join('%s %.2f mm' % kv for kv in base.items()))
     nerves = sorted(set(NERVES['median'] + NERVES['radial']))              # the fitted nerves
     rest_D = {n: np.zeros((len(CO.KEYS), len(T['U']), 3)) for n, T in M.tis.items()}
-    report = []
-    for ki, key in enumerate(CO.KEYS):
+    report, fits = [], []
+    for npass in (1, 2):
+      for ki, key in enumerate(CO.KEYS):
         Ms = M.pose(key, 0, False)
         X0 = {n: M.verts(n, Ms) for n in M.tis}
         DB = {n: B.dist(X0[n], Ms) for n in M.tis}
@@ -98,10 +113,22 @@ def main():
                 T['E'] = E
         before = {k: meas(k, Ms) for k in TARGETS}
         goal = {k: base[k] + target_change(TARGETS[k], key) for k in TARGETS}
-        am = al = 0.0
-        for _ in range(2):
-            am = bisect(lambda a: (apply(a, al, nerves), meas('median', Ms) - goal['median'])[1])
-            al = bisect(lambda a: (apply(am, a, nerves), meas('radial', Ms) - goal['radial'])[1])
+        fit_m = lambda al: bisect(lambda a: (apply(a, al, nerves), meas('median', Ms) - goal['median'])[1])
+        fit_l = lambda am: bisect(lambda a: (apply(am, a, nerves), meas('radial', Ms) - goal['radial'])[1])
+        if npass == 1:                                                  # pass 1: fit both amplitudes
+            (am, fm), (al, fl) = (0.0, False), (0.0, False)
+            for _ in range(2):
+                am, fm = fit_m(al)
+                al, fl = fit_l(am)
+            fits.append(((am, fm), (al, fl)))
+            log('fit %3d: A_med %.2f%s A_lat %.2f%s' % (key, am, ' (free)' * fm, al, ' (free)' * fl))
+            if ki == len(CO.KEYS) - 1:
+                amps = smooth(fits)
+            continue
+        (am, fm), (al, fl) = fits[ki]                                   # pass 2: smoothed free amplitudes
+        if fl and not fm:
+            am = fit_m(amps[ki][1])[0]
+        am, al = (amps[ki][0] if fm else am), amps[ki][1]
         apply(am, al, list(M.tis), rounds=2)
         after = {k: meas(k, Ms) for k in TARGETS}
         moved, inside = 0, 0
@@ -112,6 +139,8 @@ def main():
             d, _ = B.dist(X0[n] + E, Ms)
             inside += int(((d < -1 * MM) & (d < d0[n] - 1 * MM)).sum())
         row = dict(flexion=key, amplitude_mm=dict(medial=round(am, 2), lateral=round(al, 2)),
+                   amplitude_set_by=dict(medial='follows the change curve' if fm else 'target',
+                                         lateral='follows the change curve' if fl else 'target'),
                    **{k: dict(goal=round(goal[k], 2), skin_only=round(before[k], 2), corrected=round(after[k], 2))
                       for k in TARGETS}, vertices_moved=moved, vertices_still_in_bone_1mm=inside)
         report.append(row)
@@ -129,8 +158,11 @@ def save(M, rest_D, report, base):
         if np.abs(D).max() < 0.01 * MM:
             continue
         i = names.index(n); idx = M.tis[n]['rest_idx']
-        assert len(np.unique(idx)) == len(t['U%d' % i]) == len(idx), n
-        Dr = np.zeros_like(D); Dr[:, idx] = D
+        assert len(np.unique(idx)) == len(idx), n                       # no two vertices share a rest vertex
+        Ur = t['U%d' % i]; Dr = np.zeros((len(CO.KEYS), len(Ur), 3)); Dr[:, idx] = D
+        miss = np.setdiff1d(np.arange(len(Ur)), idx)                    # a few unused rest vertices: nearest one
+        if len(miss):
+            Dr[:, miss] = D[:, cKDTree(M.tis[n]['U']).query(Ur[miss])[1]]
         out['D%d' % i] = Dr.astype(np.float32); per_node[n] = (i, Dr)
     np.savez_compressed(CO.PATH, **out)
     os.makedirs(os.path.join(RAW, 'models_flex'), exist_ok=True)
@@ -159,6 +191,11 @@ def save(M, rest_D, report, base):
     json.dump(dict(_about='Fix B report (tools/build_flex.py). Distances in mm, check units (x size factor as '
                           'tools/check.py), forearm neutral.', extension_baseline={k: round(v, 2) for k, v in base.items()},
                    targets=TARGETS, sources=SOURCES, keys=report,
+                   amplitude_rule='Amplitudes are fitted to the targets at each key (pass 1). Where a bigger push does '
+                                  'not change the measured distance at all (another part of the nerve, near the bone, '
+                                  'stays closest), the amplitude is not set by the target ("follows the change curve"): '
+                                  'a(k) = a(r) * change(k) / change(r), r = the nearest earlier key set by its target; '
+                                  'then the other side is refitted (pass 2).',
                    field=dict(r_full_mm=FF.R_FULL, r_zero_mm=FF.R_ZERO, side_full_mm=FF.S_FULL, side_zero_mm=FF.S_ZERO,
                               phi_fade_deg=FF.PHI_FADE, bone_fade_mm=FF.BONE_FADE, med_lat_blend_mm=FF.MED_LAT,
                               clearance_mm=FF.CLEAR)),
