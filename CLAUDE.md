@@ -61,4 +61,13 @@
   ligaments.json (ligament landmarks + footprints, rest pose), fix_coronoid.json (fix C constants, sources, results)
 - Frames: atlas = metres, +z up, +y posterior; model/glTF = (atlas x, z, -y): +y up, +z anterior; right arm lateral = -x
 - Rig angles: flexion + = flexion (0 = straight); rotation + = supination, 0 = thumb up at 90° (radial styloid method)
-- data/upload/ = owner's PDFs (git-ignored, never commit). Planned: src/*.js, index.html
+- data/upload/ = owner's PDFs (git-ignored, never commit).
+- Viewer (Session 5; site = repo root on GitHub Pages, https://hakak01.github.io/Elbow/; .nojekyll): index.html (importmap
+  three@0.170.0 from jsDelivr) + src/: main.js (load models/*.glb + data/structures.json + data/rig.json, desktop orbit,
+  mouse names, loop), rig.js (prepareSkins from Shoul3er-vr; Rig = rig_axes.pose() in JS, presets from rig.json),
+  anatomy.js (layers = structures.json groups, ghost, hide/isolate, cutting plane), looks.js (colours = structures.json
+  colours, cut faces), pick.js (CPU picking of skinned meshes: posed copies, nearest-sphere first; VR name label),
+  menu.js (Move / Layers / Search / Tools + info panel), panel.js (canvas UI, from Shoul3er-vr), xr.js (Quest: wrist menu,
+  pointer, grip move, two-hand scale). Viewer reads only models/, data/structures.json, data/rig.json.
+- tools/check_viewer.mjs — headless viewer test (Playwright; CDN blocked here, so three@0.170.0 from data/raw/node3:
+  `cd data/raw/node3 && npm init -y && npm install three@0.170.0`). Run `node tools/check_viewer.mjs` from the repo root.

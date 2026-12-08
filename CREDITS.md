@@ -13,3 +13,7 @@ Structures built by this project (marked approximate) are also CC BY-SA 4.0; the
   `arm26.osim` + bone meshes (github.com/opensim-org/opensim-models, CC BY 3.0, "adapted from a model originally created
   by Kate Holzbaur") and MyoArm `myoarm_r_chain.xml` (github.com/MyoHub/myo_sim, Apache-2.0, converted from MoBL-ARMS).
   Used only to compute the comparison numbers in data/rig.json (`opensim_check`).
+
+## Viewer
+- three.js (MIT licence, https://threejs.org), loaded from the jsDelivr CDN at run time; not stored in this repo.
+- Viewer code adapted from the owner's Shoul3er-vr repo (panel, menu, WebXR, anatomy registry, skin preparation).

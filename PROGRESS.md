@@ -1,4 +1,31 @@
-# PROGRESS (updated 2026-12-08, fix C option A done and merged to main)
+# PROGRESS (updated 2026-12-08, Session 5: VR viewer + desktop fallback built; waiting for headset test)
+
+## Session 5 — Quest 3 VR viewer + desktop fallback (no model or rig file changed)
+- Site = repo root: index.html + src/*.js (plain ES modules, three.js 0.170.0 from jsDelivr, no build step), .nojekyll.
+  Address once GitHub Pages is on: https://hakak01.github.io/Elbow/ . Reuses the Shoul3er-vr viewer (panel, menu, WebXR,
+  anatomy registry, prepareSkins); new: src/rig.js (same maths as tools/rig_axes.py pose()), src/pick.js.
+- Loads the 6 models/*.glb (2.1 MB) + data/structures.json + data/rig.json: 105 structures, 248,649 triangles
+  (limit 500k), 104 draw calls, all skinned to one 13-joint skeleton.
+- Panel (desktop on screen; VR on the left controller): Move = flexion slider 0-140, rotation slider -80 (pronation) to
+  +85 (supination), presets full extension (0/+85), 90 pronation (90/-80), 90 neutral (90/0), 90 supination (90/+85),
+  animated 0.8 s. Layers = bones, ligaments & capsule, muscles & tendons, nerves, vessels, origins/insertions (off at
+  start): show toggle + ghost (opacity) slider each. Search (on-panel keyboard). Tools = cutting plane off / axial /
+  sagittal / coronal + position + flip (model axes, i.e. fixed to the humerus), names on pointing on/off, fps.
+  Info panel: name, layer, status, source, "moves with" (rig weights), Hide/Show, Ghost, Isolate, Show all, Focus.
+- VR: Enter VR / Enter MR (passthrough) buttons; Exit VR button at the bottom of the menu. Elbow placed life size 45 cm in
+  front, 25 cm below eye level, anterior side towards you. Grip = grab/turn, both grips = scale (0.5-12x). Right pointer:
+  name label at the pointed spot (once the pointer slows, < ~10 deg/s), trigger = select or press menu buttons.
+- Colours from structures.json (SPEC): bone ivory, muscle red, tendon white, nerve yellow, artery red, vein blue;
+  capsule/ligament off-white. Antebrachial and brachial fascia hidden at start (they cover everything; find them in Search).
+- Picking skinned meshes on the CPU (no extra library): posed vertex copies only after a pose change and only for
+  meshes whose posed bounding sphere the ray crosses; nearest first, early stop. Desktop test: ~6 ms per pick,
+  ~15 ms just after a pose change (was 17 / 60 ms with plain three.js raycasting). Quest speed not yet measured.
+- tools/check_viewer.mjs (headless Chromium, software GL) all PASS: the 4 presets match tools/rig_axes.py pose() for 5
+  landmarks (0.0000 mm) and skinned bone vertices (0.0001 mm); picking from lateral at the radial head = Radius; preset
+  button and sliders; simulated VR controller (name, select, grip moves 100 mm with the hand); pixels drawn; 0 errors.
+- Not done here: real headset test (no Quest in the cloud), Quest fps. GitHub Pages must be switched on by the owner
+  (the API is blocked from this session).
+
 
 ## Fix C, option A (owner: 12 yes, 13 yes, 16 "A with Ablove", 17 yes = ligament session merged to main;
 ## 18 yes = keep the 4.6 mm nerve move, fix the 90 deg gap in fix B; 19 later; 20 yes = merged to main)
@@ -172,6 +199,8 @@ D. Calfee: settle the view from the PDF; then re-route the deep branch in the su
     Thickening it pushes the brachialis and nerve ~1-2 mm forward (median-tip extension ~7.5-8.5, FAIL edge 8.0).
 
 ## Next
-- Session 5 (VR viewer), then corrective shapes (fix B: capsule folding in deep flexion, median nerve away from the
+- Owner: headset test of the viewer (see the list in the Session 5 message); send numbered corrections.
+- Session 6 (SPEC): Quest performance and labels (landmark labels, fps on the Quest, faster picking if needed), then
+  corrective shapes (fix B: capsule folding in deep flexion, median nerve away from the
   capsule at 90 deg (Miller 10 mm; now 0.8), Hackl 90 deg rows). Keep the 4.6 mm nerve move (owner 18).
 - Later (owner 19): thicker capsule near the coronoid tip (1.7-2.6 mm).
