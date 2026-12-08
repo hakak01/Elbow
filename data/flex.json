@@ -1,0 +1,140 @@
+{
+ "_about": "Fix B report (tools/build_flex.py). Distances in mm, check units (x size factor as tools/check.py), forearm neutral.",
+ "extension_baseline": {
+  "median": 6.44,
+  "radial": 6.45
+ },
+ "targets": {
+  "median": {
+   "nerve": "median",
+   "target": "coronoid_tip",
+   "d90": 3.7,
+   "dff": 6.1419999999999995
+  },
+  "radial": {
+   "nerve": "radial",
+   "target": "radial_head_anterior",
+   "d90": 3.0,
+   "dff": 0.642857142857143
+  }
+ },
+ "sources": {
+  "hackl2015": "Hackl M et al. Clin Orthop Relat Res 2015;473:3627-34 (owner PDF): extension -> 90 deg, median nerve-coronoid tip +3.7 mm (5.4 -> 9.1), radial nerve-anterior radial head +3.0 mm (4.7 -> 7.7).",
+  "unlu2006": "Unlu MC et al. J Shoulder Elbow Surg 2006;15:457-62 (owner PDF), distended cadaver elbows, nerve to portal pin: median-anteromedial 7.9 / 12.9 / 16.2 mm, radial-anterolateral 2.0 / 4.8 / 2.6 mm (full extension / 90 deg / full flexion). Used only as the ratio of the full-flexion change to the 90 deg change (median 1.66, radial 0.21), applied to the Hackl 90 deg change.",
+  "wright1996": "Wright TW et al. J Bone Joint Surg Am 1996;78:1897-903 (abstract): the median nerve at the elbow wrinkles (slack) in flexion: it bows away, it is not stretched across the joint.",
+  "odriscoll1990": "O'Driscoll SW et al. Arthroscopy 1990;6:100-3 (owner PDF): capsule capacity 23 +/- 4 ml, least tension at 80 +/- 8 deg: the anterior capsule is slack in flexion (folds, lies on the bone)."
+ },
+ "keys": [
+  {
+   "flexion": 45,
+   "amplitude_mm": {
+    "medial": 3.06,
+    "lateral": 4.16
+   },
+   "amplitude_set_by": {
+    "medial": "target",
+    "lateral": "target"
+   },
+   "median": {
+    "goal": 8.29,
+    "skin_only": 5.91,
+    "corrected": 8.3
+   },
+   "radial": {
+    "goal": 7.95,
+    "skin_only": 6.45,
+    "corrected": 7.96
+   },
+   "vertices_moved": 38903,
+   "vertices_still_in_bone_1mm": 0
+  },
+  {
+   "flexion": 90,
+   "amplitude_mm": {
+    "medial": 5.96,
+    "lateral": 11.52
+   },
+   "amplitude_set_by": {
+    "medial": "target",
+    "lateral": "target"
+   },
+   "median": {
+    "goal": 10.14,
+    "skin_only": 5.52,
+    "corrected": 10.15
+   },
+   "radial": {
+    "goal": 9.45,
+    "skin_only": 4.02,
+    "corrected": 8.25
+   },
+   "vertices_moved": 36596,
+   "vertices_still_in_bone_1mm": 0
+  },
+  {
+   "flexion": 115,
+   "amplitude_mm": {
+    "medial": 7.55,
+    "lateral": 6.99
+   },
+   "amplitude_set_by": {
+    "medial": "target",
+    "lateral": "follows the change curve"
+   },
+   "median": {
+    "goal": 11.37,
+    "skin_only": 5.97,
+    "corrected": 11.37
+   },
+   "radial": {
+    "goal": 8.27,
+    "skin_only": 2.59,
+    "corrected": 4.3
+   },
+   "vertices_moved": 34401,
+   "vertices_still_in_bone_1mm": 0
+  },
+  {
+   "flexion": 140,
+   "amplitude_mm": {
+    "medial": 11.14,
+    "lateral": 2.47
+   },
+   "amplitude_set_by": {
+    "medial": "target",
+    "lateral": "follows the change curve"
+   },
+   "median": {
+    "goal": 12.59,
+    "skin_only": 6.28,
+    "corrected": 10.07
+   },
+   "radial": {
+    "goal": 7.1,
+    "skin_only": 3.23,
+    "corrected": 4.3
+   },
+   "vertices_moved": 33342,
+   "vertices_still_in_bone_1mm": 0
+  }
+ ],
+ "amplitude_rule": "Amplitudes are fitted to the targets at each key (pass 1). Where a bigger push does not change the measured distance at all (another part of the nerve, near the bone, stays closest), the amplitude is not set by the target (\"follows the change curve\"): a(k) = a(r) * change(k) / change(r), r = the nearest earlier key set by its target; then the other side is refitted (pass 2).",
+ "field": {
+  "r_full_mm": 28,
+  "r_zero_mm": 55,
+  "side_full_mm": 45,
+  "side_zero_mm": 65,
+  "phi_fade_deg": 25,
+  "bone_fade_mm": {
+   "nerves": 1.5,
+   "vessels": 1.5,
+   "muscles": 4,
+   "ligaments": 4
+  },
+  "med_lat_blend_mm": [
+   -10,
+   2
+  ],
+  "clearance_mm": 0.2
+ }
+}

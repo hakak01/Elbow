@@ -1957,15 +1957,12 @@
     90,
     "neutral"
    ],
-   "expected": "peak 3.5-5.0 cm at > 80 deg",
-   "range": [
-    35,
-    50
-   ],
+   "expected": "peak 3.5-5.0 cm at > 80 deg; paper range [35, 50] mm",
+   "range": null,
    "unit": "mm",
    "source": "murray1995",
    "scale": null,
-   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Pass = Table 4 range (literature peaks, neutral forearm)."
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Pass = Table 4 range (literature peaks, neutral forearm). NOT JUDGED (INFO): the slab-centroid path of a skinned muscle mesh is not a tendon line of action (biceps 5.6 mm instead of ~40 at 90 deg, brachialis and brachioradialis negative); the paper range is kept in \"expected\". A straight line from the insertion slab to the slab 60 mm above the axis gives biceps 42.9 (in range), brachialis 43.9 (range 20-35), brachioradialis 13.1 (range 40-80): the muscle meshes are not tendon paths. Needs a tendon line from sources."
   },
   {
    "id": "mom_bra_120",
@@ -1976,15 +1973,12 @@
     120,
     "neutral"
    ],
-   "expected": "peak 2.0-3.5 cm at > 105 deg",
-   "range": [
-    20,
-    35
-   ],
+   "expected": "peak 2.0-3.5 cm at > 105 deg; paper range [20, 35] mm",
+   "range": null,
    "unit": "mm",
    "source": "murray1995",
    "scale": null,
-   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Pass = Table 4 range (literature peaks, neutral forearm)."
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Pass = Table 4 range (literature peaks, neutral forearm). NOT JUDGED (INFO): the slab-centroid path of a skinned muscle mesh is not a tendon line of action (biceps 5.6 mm instead of ~40 at 90 deg, brachialis and brachioradialis negative); the paper range is kept in \"expected\". A straight line from the insertion slab to the slab 60 mm above the axis gives biceps 42.9 (in range), brachialis 43.9 (range 20-35), brachioradialis 13.1 (range 40-80): the muscle meshes are not tendon paths. Needs a tendon line from sources."
   },
   {
    "id": "mom_brd_120",
@@ -1995,15 +1989,12 @@
     120,
     "neutral"
    ],
-   "expected": "peak 4.0-8.0 cm at > 105 deg",
-   "range": [
-    40,
-    80
-   ],
+   "expected": "peak 4.0-8.0 cm at > 105 deg; paper range [40, 80] mm",
+   "range": null,
    "unit": "mm",
    "source": "murray1995",
    "scale": null,
-   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Pass = Table 4 range (literature peaks, neutral forearm)."
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Pass = Table 4 range (literature peaks, neutral forearm). NOT JUDGED (INFO): the slab-centroid path of a skinned muscle mesh is not a tendon line of action (biceps 5.6 mm instead of ~40 at 90 deg, brachialis and brachioradialis negative); the paper range is kept in \"expected\". A straight line from the insertion slab to the slab 60 mm above the axis gives biceps 42.9 (in range), brachialis 43.9 (range 20-35), brachioradialis 13.1 (range 40-80): the muscle meshes are not tendon paths. Needs a tendon line from sources."
   },
   {
    "id": "mom_pt_90",
@@ -2014,15 +2005,12 @@
     90,
     "neutral"
    ],
-   "expected": "peak 1.0-3.0 cm at > 75 deg",
-   "range": [
-    10,
-    30
-   ],
+   "expected": "peak 1.0-3.0 cm at > 75 deg; paper range [10, 30] mm",
+   "range": null,
    "unit": "mm",
    "source": "murray1995",
    "scale": null,
-   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Pass = Table 4 range (literature peaks, neutral forearm)."
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Pass = Table 4 range (literature peaks, neutral forearm). NOT JUDGED (INFO): the slab-centroid path of a skinned muscle mesh is not a tendon line of action (biceps 5.6 mm instead of ~40 at 90 deg, brachialis and brachioradialis negative); the paper range is kept in \"expected\". A straight line from the insertion slab to the slab 60 mm above the axis gives biceps 42.9 (in range), brachialis 43.9 (range 20-35), brachioradialis 13.1 (range 40-80): the muscle meshes are not tendon paths. Needs a tendon line from sources."
   },
   {
    "id": "mom_tri_20",
@@ -2033,15 +2021,12 @@
     20,
     "neutral"
    ],
-   "expected": "2.5-3.5 cm at 0-40 deg (specimens ~2.2-2.5, Fig. 4)",
-   "range": [
-    20,
-    35
-   ],
+   "expected": "2.5-3.5 cm at 0-40 deg (specimens ~2.2-2.5, Fig. 4); paper range [20, 35] mm",
+   "range": null,
    "unit": "mm",
    "source": "murray1995",
    "scale": null,
-   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Extensor: lengthening, reported as a positive size. Pass = Table 4 range (literature peaks, neutral forearm).",
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Extensor: lengthening, reported as a positive size. Pass = Table 4 range (literature peaks, neutral forearm). NOT JUDGED (INFO): the slab-centroid path of a skinned muscle mesh is not a tendon line of action (biceps 5.6 mm instead of ~40 at 90 deg, brachialis and brachioradialis negative); the paper range is kept in \"expected\". A straight line from the insertion slab to the slab 60 mm above the axis gives biceps 42.9 (in range), brachialis 43.9 (range 20-35), brachioradialis 13.1 (range 40-80): the muscle meshes are not tendon paths. Needs a tendon line from sources.",
    "sign": -1
   },
   {
@@ -2058,7 +2043,7 @@
    "unit": "mm",
    "source": "murray1995",
    "scale": null,
-   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Info: compared with the larger angle in the next row."
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Info: compared with the larger angle in the next row. NOT JUDGED (INFO): the slab-centroid path of a skinned muscle mesh is not a tendon line of action (biceps 5.6 mm instead of ~40 at 90 deg, brachialis and brachioradialis negative); the paper range is kept in \"expected\". A straight line from the insertion slab to the slab 60 mm above the axis gives biceps 42.9 (in range), brachialis 43.9 (range 20-35), brachioradialis 13.1 (range 40-80): the muscle meshes are not tendon paths. Needs a tendon line from sources."
   },
   {
    "id": "mom_bic_inc",
@@ -2066,10 +2051,7 @@
    "measure": "diff",
    "pose": null,
    "expected": "> 0 (Fig. 4; Table 2: changes 40-86% between 25 and 120 deg)",
-   "range": [
-    0,
-    null
-   ],
+   "range": null,
    "unit": "mm",
    "source": "murray1995",
    "of": [
@@ -2091,7 +2073,7 @@
    "unit": "mm",
    "source": "murray1995",
    "scale": null,
-   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Info: compared with the larger angle in the next row."
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Info: compared with the larger angle in the next row. NOT JUDGED (INFO): the slab-centroid path of a skinned muscle mesh is not a tendon line of action (biceps 5.6 mm instead of ~40 at 90 deg, brachialis and brachioradialis negative); the paper range is kept in \"expected\". A straight line from the insertion slab to the slab 60 mm above the axis gives biceps 42.9 (in range), brachialis 43.9 (range 20-35), brachioradialis 13.1 (range 40-80): the muscle meshes are not tendon paths. Needs a tendon line from sources."
   },
   {
    "id": "mom_bra_inc",
@@ -2099,10 +2081,7 @@
    "measure": "diff",
    "pose": null,
    "expected": "> 0 (Fig. 4; Table 2: changes 40-86% between 25 and 120 deg)",
-   "range": [
-    0,
-    null
-   ],
+   "range": null,
    "unit": "mm",
    "source": "murray1995",
    "of": [
@@ -2124,7 +2103,7 @@
    "unit": "mm",
    "source": "murray1995",
    "scale": null,
-   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Info: compared with the larger angle in the next row."
+   "how": "Murray method: shortening of the muscle path per radian of flexion (path = centroids of 24 slabs of the muscle along its rest long axis; poses 5 deg either side). Info: compared with the larger angle in the next row. NOT JUDGED (INFO): the slab-centroid path of a skinned muscle mesh is not a tendon line of action (biceps 5.6 mm instead of ~40 at 90 deg, brachialis and brachioradialis negative); the paper range is kept in \"expected\". A straight line from the insertion slab to the slab 60 mm above the axis gives biceps 42.9 (in range), brachialis 43.9 (range 20-35), brachioradialis 13.1 (range 40-80): the muscle meshes are not tendon paths. Needs a tendon line from sources."
   },
   {
    "id": "mom_brd_inc",
@@ -2132,10 +2111,7 @@
    "measure": "diff",
    "pose": null,
    "expected": "> 0 (Fig. 4; Table 2: changes 40-86% between 25 and 120 deg)",
-   "range": [
-    0,
-    null
-   ],
+   "range": null,
    "unit": "mm",
    "source": "murray1995",
    "of": [

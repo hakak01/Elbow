@@ -89,8 +89,12 @@ def rotation_shift(M, Ms, c):
     fl = c['pose'][0]
     A, _ = M.chain(NERVES[c['nerve']], M.pose(fl, ROT['pronation']))
     B, _ = M.chain(NERVES[c['nerve']], M.pose(fl, ROT['supination']))
-    m = np.abs((A - M.J) @ M.hum_up) < 15 * MM
-    return float(np.linalg.norm(A[m] - B[m], axis=1).max() / MM), '%d points' % m.sum()
+    h = np.abs((A - M.J) @ M.hum_up)
+    m = h < 15 * MM
+    if not m.any():                                  # flexion shapes moved the nerve end away from the joint level
+        m = h <= np.sort(h)[9]
+    return float(np.linalg.norm(A[m] - B[m], axis=1).max() / MM), '%d points%s' % (
+        m.sum(), '' if (h < 15 * MM).any() else ' (none within 15 mm of the joint level: the 10 nearest)')
 
 
 MEASURES = dict(nerve_point=nerve_point, ml_percent=ml_percent, axial_ant=axial_ant, articular_width=articular_width,

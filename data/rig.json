@@ -355,31 +355,31 @@
     },
     "radial_head_to_capitellum_surface_mm": 4.7,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 2908,
-     "ligaments": 149,
-     "nerves": 327,
-     "vessels": 711
+     "muscles": 2591,
+     "ligaments": 6,
+     "nerves": 322,
+     "vessels": 672
     },
     "worst": [
      [
       "Humero-ulnar head of flexor digitorum superficialis",
-      970
+      960
      ],
      [
       "Brachioradialis muscle",
-      500
+      370
      ],
      [
       "Superficial head of pronator teres",
-      193
+      186
      ],
      [
       "Superficial branch of radial nerve",
-      179
+      171
      ],
      [
       "Radial veins",
-      175
+      163
      ]
     ]
    },
@@ -394,31 +394,15 @@
     },
     "radial_head_to_capitellum_surface_mm": 4.9,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 1215,
-     "ligaments": 107,
-     "nerves": 129,
-     "vessels": 313
+     "muscles": 0,
+     "ligaments": 1,
+     "nerves": 0,
+     "vessels": 0
     },
     "worst": [
      [
-      "Humero-ulnar head of flexor digitorum superficialis",
-      390
-     ],
-     [
-      "Long head of biceps brachii",
-      327
-     ],
-     [
-      "Superficial head of pronator teres",
-      202
-     ],
-     [
-      "Ulnar artery",
-      190
-     ],
-     [
-      "Brachioradialis muscle",
-      130
+      "Articular capsule of elbow joint",
+      1
      ]
     ]
    },
@@ -433,31 +417,31 @@
     },
     "radial_head_to_capitellum_surface_mm": 5.4,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 106,
-     "ligaments": 126,
+     "muscles": 23,
+     "ligaments": 3,
      "nerves": 0,
      "vessels": 0
     },
     "worst": [
      [
-      "Articular capsule of elbow joint",
-      126
+      "Long head of biceps brachii",
+      11
      ],
      [
-      "Ulnar head of flexor carpi ulnaris",
-      39
+      "Superficial head of pronator teres",
+      9
      ],
      [
-      "Extensor carpi radialis longus",
-      25
+      "Supinator",
+      2
      ],
      [
-      "Lateral head of triceps brachii",
-      20
+      "Quadrate ligament",
+      2
      ],
      [
       "Brachioradialis muscle",
-      11
+      1
      ]
     ]
    },
@@ -472,31 +456,31 @@
     },
     "radial_head_to_capitellum_surface_mm": 4.7,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 3843,
-     "ligaments": 355,
-     "nerves": 729,
-     "vessels": 1337
+     "muscles": 2781,
+     "ligaments": 6,
+     "nerves": 319,
+     "vessels": 663
     },
     "worst": [
      [
       "Humero-ulnar head of flexor digitorum superficialis",
-      997
-     ],
-     [
-      "Brachialis muscle",
-      694
+      994
      ],
      [
       "Brachioradialis muscle",
-      426
+      326
      ],
      [
-      "Articular capsule of elbow joint",
-      333
+      "Superficial head of pronator teres",
+      213
      ],
      [
-      "Median cubital vein",
-      214
+      "Superficial branch of radial nerve",
+      168
+     ],
+     [
+      "Radial veins",
+      164
      ]
     ]
    },
@@ -511,31 +495,15 @@
     },
     "radial_head_to_capitellum_surface_mm": 4.9,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 2624,
-     "ligaments": 298,
-     "nerves": 516,
-     "vessels": 932
+     "muscles": 0,
+     "ligaments": 1,
+     "nerves": 0,
+     "vessels": 0
     },
     "worst": [
      [
-      "Brachialis muscle",
-      696
-     ],
-     [
-      "Long head of biceps brachii",
-      595
-     ],
-     [
-      "Brachioradialis muscle",
-      462
-     ],
-     [
-      "Humero-ulnar head of flexor digitorum superficialis",
-      407
-     ],
-     [
       "Articular capsule of elbow joint",
-      284
+      1
      ]
     ]
    },
@@ -550,35 +518,51 @@
     },
     "radial_head_to_capitellum_surface_mm": 5.4,
     "tissue_vertices_newly_in_bone": {
-     "muscles": 1173,
-     "ligaments": 334,
-     "nerves": 382,
-     "vessels": 620
+     "muscles": 291,
+     "ligaments": 2,
+     "nerves": 0,
+     "vessels": 16
     },
     "worst": [
      [
-      "Brachialis muscle",
-      697
-     ],
-     [
-      "Articular capsule of elbow joint",
-      325
-     ],
-     [
-      "Median cubital vein",
-      219
-     ],
-     [
       "Long head of biceps brachii",
-      169
+      202
      ],
      [
       "Brachioradialis muscle",
-      152
+      63
+     ],
+     [
+      "Superficial head of pronator teres",
+      17
+     ],
+     [
+      "Cephalic vein",
+      16
+     ],
+     [
+      "Brachial fascia",
+      5
      ]
     ]
    }
   ],
   "tissue_vertices_in_bone_at_rest": 2415
+ },
+ "correctives": {
+  "names": [
+   "flex45",
+   "flex90",
+   "flex115",
+   "flex140"
+  ],
+  "keys_deg": [
+   45,
+   90,
+   115,
+   140
+  ],
+  "rest_deg": 13.99,
+  "about": "Fix B corrective shapes (tools/build_flex.py): glTF morph targets, relative rest-frame positions, applied before skinning. Influence of key k at flexion f = hat function over the nodes [rest_deg] + keys_deg (0 at or below rest_deg, linear between neighbours, key 140 = 1 at 140); same at every forearm rotation (tools/corrective.py influences())."
  }
 }
