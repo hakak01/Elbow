@@ -20,7 +20,8 @@ export class Anatomy {
     this.clipPlanes = [this.worldPlane];
     this.clip = { mode: 'off', pos: 0.5, flip: false };
     this.center = new THREE.Group(); this.center.position.copy(new THREE.Vector3(...centre)).negate();
-    this.center.add(scene); root.add(this.center);
+    this.side = new THREE.Group(); this.side.add(this.center); this.center.add(scene); root.add(this.side);
+    this.left = false;   // left elbow = the right one mirrored (x -> -x) about the joint centre
     this.box = new THREE.Box3(new THREE.Vector3(-HALF, -HALF, -HALF), new THREE.Vector3(HALF, HALF, HALF));
 
     const byNode = new Map(info.structures.filter((e) => e.node).map((e) => [e.node, e]));
@@ -87,6 +88,13 @@ export class Anatomy {
     return this.structs.filter((s) => words.every((w) => s.name.toLowerCase().includes(w)));
   }
 
+  // Right / left elbow: mirror image in x (lateral is -x on the right, +x on the left). three.js flips the
+  // face winding of mirrored meshes itself; the rig, picking and grabbing work in the (unmirrored) model frame.
+  setSide(left) {
+    this.left = left; this.side.scale.x = left ? -1 : 1; this.root.updateMatrixWorld(true); this.updateClip();
+    document.title = (left ? 'Left' : 'Right') + ' Elbow VR';
+  }
+
   setClip(mode) {
     const wasOn = this.clip.mode !== 'off', on = mode !== 'off';
     this.clip.mode = mode;
@@ -101,7 +109,7 @@ export class Anatomy {
     const n = AXES[c.mode].clone(), k = c.mode === 'sagittal' ? 'x' : c.mode === 'axial' ? 'y' : 'z';
     const p = new THREE.Vector3(); p[k] = this.box.min[k] + c.pos * (this.box.max[k] - this.box.min[k]);
     if (c.flip) n.negate();
-    this.worldPlane.setFromNormalAndCoplanarPoint(n, p).applyMatrix4(this.root.matrixWorld);
+    this.worldPlane.setFromNormalAndCoplanarPoint(n, p).applyMatrix4(this.side.matrixWorld);
   }
   // Is a world point on the visible side of the cutting plane?
   kept(pt) { return this.clip.mode === 'off' || this.worldPlane.distanceToPoint(pt) >= 0; }

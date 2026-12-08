@@ -110,6 +110,70 @@ const res = await p.evaluate(async ({ expect, L, MARKS }) => {
     r.xr_grab_mm = +((A.root.position.y - p0.y) * 1000).toFixed(2);
     X.grabbing.clear(); X.grab = null; X.mode = null; X.hands = {}; app.label.show(''); A.select(null);
   }
+  // forearm grab (simulated controller through the real XR event handlers), right then left (mirrored) elbow:
+  // the same anatomical hand motion must give the same flexion / rotation on both sides
+  const c0 = app.renderer.xr.getController(0), g0 = app.renderer.xr.getControllerGrip(0), X = app.xr, F = app.forearm;
+  const pulses = [], src = { handedness: 'right', gamepad: { axes: [0, 0, 0, 0], hapticActuators: [{ pulse: (v) => pulses.push(v) }] } };
+  c0.dispatchEvent({ type: 'connected', data: src }); X.mode = 'immersive-vr'; X.needPlace = false;
+  const about = (axis, pt, deg) => new THREE.Matrix4().makeTranslation(pt.x, pt.y, pt.z).multiply(new THREE.Matrix4()
+    .makeRotationAxis(axis, deg * Math.PI / 180)).multiply(new THREE.Matrix4().makeTranslation(-pt.x, -pt.y, -pt.z));
+  const put = (Mmodel, q) => {   // hand at model point / with world orientation q
+    A.root.updateMatrixWorld(true); const w = new THREE.Vector3().applyMatrix4(Mmodel).applyMatrix4(A.center.matrixWorld);
+    for (const o of [c0, g0]) { o.matrix.compose(w, q, new THREE.Vector3(1, 1, 1)); o.matrix.decompose(o.position, o.quaternion, o.scale); o.updateMatrixWorld(true); }   // XR spaces use .matrix
+  };
+  const worldRot = (axisModel, deg) => {   // a model-frame rotation seen in the world (mirror-safe)
+    const L = A.center.matrixWorld.clone().setPosition(0, 0, 0);
+    return new THREE.Quaternion().setFromRotationMatrix(L.clone().multiply(new THREE.Matrix4().makeRotationAxis(axisModel, deg * Math.PI / 180))
+      .multiply(L.clone().invert()));
+  };
+  const step = () => X.update(1 / 72), round = (v) => +v.toFixed(2);
+  r.grab = {}; app.resetView();
+  for (const left of [false, true]) {
+    app.setSide(left); R.set(90, 0); F.mode = 'both'; pulses.length = 0;
+    const o = {}, Mu = R.poseMatrices(90, 0).ulna;
+    let hand = new THREE.Matrix4().makeTranslation(...R.rp.clone().addScaledVector(R.ra, 0.06).applyMatrix4(Mu).toArray());
+    const q = new THREE.Quaternion(); put(hand, q);
+    c0.dispatchEvent({ type: 'squeezestart' }); o.held = !!F.g && !X.grabbing.size;
+    for (let i = 0; i < 20; i++) { hand = about(R.fa, R.fp, -1).multiply(hand); put(hand, q); step(); }   // arc, hand not turned
+    o.arc = [round(R.flex), round(R.rot)];
+    const axNow = R.ra.clone().transformDirection(R.poseMatrices(R.flex, R.rot).ulna);
+    for (let i = 0; i < 30; i++) { q.premultiply(worldRot(axNow, 1)); put(hand, q); step(); }   // supinate 30
+    o.twist = [round(R.flex), round(R.rot)];
+    for (let i = 0; i < 80; i++) { q.premultiply(worldRot(axNow, 1)); put(hand, q); step(); }   // past full supination
+    o.limit = [round(R.rot), pulses.some((v) => v > 0.5)];
+    for (let i = 0; i < 10; i++) { q.premultiply(worldRot(axNow, -1)); put(hand, q); step(); }
+    o.back = round(R.rot);
+    o.label = F.label.sprite.visible ? F.label.text : null;
+    c0.dispatchEvent({ type: 'squeezeend' }); o.released = !F.g;
+    F.mode = 'flex'; R.set(90, 0); c0.dispatchEvent({ type: 'squeezestart' });
+    for (let i = 0; i < 20; i++) { q.premultiply(worldRot(axNow, 1)); put(hand, q); step(); }
+    o.flexOnly = round(R.rot); c0.dispatchEvent({ type: 'squeezeend' }); F.mode = 'both';
+    // hand on the humerus shaft (6 cm above the joint): the grip moves the model, not the forearm
+    put(new THREE.Matrix4().makeTranslation(...R.fp.clone().addScaledVector(new THREE.Vector3(...app.rig.data.shafts.humerus_up), 0.06).toArray()), q);
+    c0.dispatchEvent({ type: 'squeezestart' }); o.humerusMovesModel = !F.g && X.grabbing.size === 1;
+    c0.dispatchEvent({ type: 'squeezeend' }); X.grab = null;
+    r.grab[left ? 'left' : 'right'] = o;
+  }
+  // mirror: every mesh drawn mirrored (three.js flips the winding), radial head at -x, picking from +x
+  R.set(90, 0); A.root.updateMatrixWorld(true);
+  let detOK = true; for (const s of A.structs) for (const m of s.meshes) detOK = detOK && m.matrixWorld.determinant() < 0;
+  const rhL = new THREE.Vector3(...L.radial_head_centre).applyMatrix4(model('radius')).applyMatrix4(A.center.matrixWorld);
+  for (const k in A.layers) A.layers[k].on = k === 'bones'; A.apply();
+  h = app.picker.pick(new THREE.Raycaster(rhL.clone().add(new THREE.Vector3(0.2, 0, 0)), new THREE.Vector3(-1, 0, 0)));
+  A.showAll(); app.setSide(false); A.root.updateMatrixWorld(true);
+  r.mirror = { detOK, x_mm: round((rhL.x + rh2x()) * 1000), pick: h && h.struct.name, title: document.title };
+  function rh2x() { return new THREE.Vector3(...L.radial_head_centre).applyMatrix4(model('radius')).applyMatrix4(A.center.matrixWorld).x; }
+  // passthrough room + bottom row of the menu in the headset; no overlapping buttons on any tab
+  X.mode = 'immersive-ar'; X.setRoom('dim'); r.room = [X.backdrop.visible]; X.setRoom('clear'); r.room.push(X.backdrop.visible);
+  app.menus.refresh(); r.arRow = app.menus.menu.items.filter((it) => it.y === 828).map((it) => it.label);
+  X.mode = 'immersive-vr'; X.arOK = true; app.menus.refresh(); r.vrRow = app.menus.menu.items.filter((it) => it.y === 828).map((it) => it.label);
+  r.overlaps = [];
+  for (const tab of ['move', 'layers', 'search', 'tools']) {
+    app.menus.tab = tab; app.menus.refresh(); const it = app.menus.menu.items.filter((x) => x.t !== 'txt');
+    for (const a of it) { if (a.y + a.h > 900 || a.x + a.w > 640) r.overlaps.push(tab + ': ' + a.label + ' outside');
+      for (const b of it) if (a !== b && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) r.overlaps.push(tab + ': ' + a.label); }
+  }
+  X.mode = null; X.hands = {}; app.menus.tab = 'move'; app.menus.refresh(); F.label.show(''); app.label.show(''); A.select(null);
   // something is drawn: non-background pixels
   R.set(90, 0); app.resetView(); await wait(300);
   const gl = app.renderer.getContext(), w = gl.drawingBufferWidth, hh = gl.drawingBufferHeight;
@@ -119,6 +183,27 @@ const res = await p.evaluate(async ({ expect, L, MARKS }) => {
   r.drawn_pct = +(100 * n / (w * hh)).toFixed(1); r.draw_calls = app.renderer.info.render.calls;
   return r;
 }, { expect, L, MARKS });
+
+// desktop: drag the forearm with the mouse (Move tab open): drag = flexion, Shift + drag = rotation, click = select
+const spot = () => p.evaluate(async () => {
+  const THREE = await import('three'), A = app.anatomy, R = app.rig; A.root.updateMatrixWorld(true);
+  const w = R.rp.clone().addScaledVector(R.ra, 0.09).applyMatrix4(R.poseMatrices(R.flex, R.rot).ulna).applyMatrix4(A.center.matrixWorld).project(app.camera);
+  return [(w.x + 1) / 2 * innerWidth, (1 - w.y) / 2 * innerHeight];
+});
+await p.evaluate(() => { app.rig.set(90, 0); app.resetView(); app.anatomy.showAll(); app.menus.tab = 'move'; app.menus.refresh();
+  for (const id of ['menuCanvas', 'infoCanvas']) document.getElementById(id).style.pointerEvents = 'none'; });   // menu stays on screen
+const pose = () => p.evaluate(() => [app.rig.flex, app.rig.rot]);
+const drag = async ([x, y], dx, dy) => { await p.mouse.move(x, y); await p.mouse.down();
+  for (let i = 1; i <= 10; i++) await p.mouse.move(x + dx * i / 10, y + dy * i / 10); await p.mouse.up(); };
+let [x0, y0] = await pose(); await drag(await spot(), 0, 60); let [x1, y1] = await pose();
+res.desk = { flex: +(x1 - x0).toFixed(1), flexRot: +(y1 - y0).toFixed(2) };
+await p.keyboard.down('Shift'); await drag(await spot(), 100, 0); await p.keyboard.up('Shift'); [x0, y0] = await pose();
+Object.assign(res.desk, { rot: +(y0 - y1).toFixed(1), rotFlex: +(x0 - x1).toFixed(2) });
+const sp = await spot(); await p.mouse.click(sp[0], sp[1]);
+Object.assign(res.desk, await p.evaluate(async ([x, y]) => {
+  const THREE = await import('three'), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, -y / innerHeight * 2 + 1), app.camera);
+  const h = app.picker.pick(ray); return { click: app.anatomy.selected && app.anatomy.selected.name, struct: h && h.struct.name };
+}, sp));
 await b.close(); srv.kill();
 
 const ok = (c) => (c ? 'PASS' : 'FAIL');
@@ -131,5 +216,20 @@ console.log(ok(res.preset_sup[0] === 90 && res.preset_sup[1] === 85), 'preset bu
 console.log(ok(Math.abs(res.slider_flex - 70) < 0.1), 'flexion slider at half ->', res.slider_flex);
 console.log(ok(!!res.xr_label && res.xr_label === res.xr_select), 'VR (simulated controller): name on pointing', res.xr_label, '/ trigger selects', res.xr_select);
 console.log(ok(Math.abs(res.xr_grab_mm - 100) < 0.5), 'VR grip moves the model with the hand:', res.xr_grab_mm, 'mm (hand moved 100)');
+for (const [side, o] of Object.entries(res.grab)) {
+  console.log(ok(o.held && o.released), side, 'VR: grip on the forearm holds it (not the model), release lets go');
+  console.log(ok(Math.abs(o.arc[0] - 70) < 0.5 && Math.abs(o.arc[1]) < 1), side, 'hand arc -20° round the flexion axis -> flexion / rotation', o.arc.join(' / '), '(70 / 0)');
+  console.log(ok(Math.abs(o.twist[0] - 70) < 0.5 && Math.abs(o.twist[1] - 30) < 0.5), side, 'hand turned +30° about the forearm ->', o.twist.join(' / '), '(70 / +30)');
+  console.log(ok(o.limit[0] === 85 && o.limit[1] && Math.abs(o.back - 75) < 0.5), side, 'past full supination stops at', o.limit[0], '+ haptic; 10° back ->', o.back);
+  console.log(ok(Math.abs(o.flexOnly) < 0.01), side, '"Flex only": turning the hand leaves rotation at', o.flexOnly);
+  console.log(ok(o.humerusMovesModel), side, 'grip on the humerus moves the model;', 'label:', o.label);
+}
+const m = res.mirror;
+console.log(ok(m.detOK && Math.abs(m.x_mm) < 0.001 && m.pick === 'Radius'), 'left elbow = mirror: all meshes mirrored', m.detOK,
+  '· radial head x(left)+x(right)', m.x_mm, 'mm · pick from lateral (+x):', m.pick);
+console.log(ok(res.desk && Math.abs(res.desk.flex) > 5 && Math.abs(res.desk.flexRot) < 0.01 && Math.abs(res.desk.rot) > 10 &&
+  Math.abs(res.desk.rotFlex) < 0.01 && res.desk.click === res.desk.struct), 'desktop drag on the forearm:', JSON.stringify(res.desk));
+console.log(ok(res.room[0] && !res.room[1]), 'passthrough room dimmed / clear:', res.room.join(' / '), '· MR row:', res.arRow.join(', '), '· VR row:', res.vrRow.join(', '));
+console.log(ok(!res.overlaps.length), 'menu buttons inside the panel and not overlapping', res.overlaps.slice(0, 4).join('; '));
 console.log(ok(res.drawn_pct > 5), 'pixels drawn', res.drawn_pct + '%');
 console.log(ok(!errs.length), 'console errors/warnings:', errs.length); errs.slice(0, 8).forEach((e) => console.log('  ' + e));

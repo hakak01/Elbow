@@ -68,6 +68,10 @@
   anatomy.js (layers = structures.json groups, ghost, hide/isolate, cutting plane), looks.js (colours = structures.json
   colours, cut faces), pick.js (CPU picking of skinned meshes: posed copies, nearest-sphere first; VR name label),
   menu.js (Move / Layers / Search / Tools + info panel), panel.js (canvas UI, from Shoul3er-vr), xr.js (Quest: wrist menu,
-  pointer, grip move, two-hand scale). Viewer reads only models/, data/structures.json, data/rig.json.
+  pointer, grip move, two-hand scale, passthrough room clear/dimmed, VR <-> passthrough switch), forearm.js (hold the
+  forearm: grip on it = flexion by hand angle round the flexion axis + pronation/supination by hand turn; desktop drag /
+  Shift+drag). Right/left = Anatomy.side group mirrored in x (anatomy.js setSide); rig maths stay in the model frame.
+  Viewer reads only models/, data/structures.json, data/rig.json.
 - tools/check_viewer.mjs — headless viewer test (Playwright; CDN blocked here, so three@0.170.0 from data/raw/node3:
   `cd data/raw/node3 && npm init -y && npm install three@0.170.0`). Run `node tools/check_viewer.mjs` from the repo root.
+  XR controller spaces use .matrix (matrixAutoUpdate false): simulated controllers must set .matrix.

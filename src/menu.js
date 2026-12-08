@@ -2,6 +2,7 @@
 // Adapted from Shoul3er-vr js/menu.js.
 import { Panel } from './panel.js';
 import { LAYERS } from './anatomy.js';
+import { GRAB_MODES } from './forearm.js';
 
 const KEYS = ['ABCDEFGHI', 'JKLMNOPQR', 'STUVWXYZ-'];
 const PRESETS = [['Full extension', 'extension (anatomical position)'], ['90° pronation', '90 pronation'],
@@ -24,7 +25,15 @@ export class Menus {
     [['move', 'Move'], ['layers', 'Layers'], ['search', 'Search'], ['tools', 'Tools']].forEach(([k, l], i) =>
       p.button(15 + i * 154, 12, 148, 56, l, () => { this.tab = k; this.refresh(); }, { active: this.tab === k, size: 26 }));
     this['tab_' + this.tab](p);
-    if (this.app.inXR()) p.button(15, 828, 610, 60, 'Exit VR', () => this.app.exitXR(), { active: true, color: '#b03030' });
+    if (this.app.inXR()) {   // bottom row in the headset: passthrough room, VR <-> passthrough, exit
+      const X = this.app.xr, ar = X.mode === 'immersive-ar', B = [];
+      if (ar) B.push([X.room === 'dim' ? 'Room: dimmed' : 'Room: clear', () => { X.setRoom(X.room === 'dim' ? 'clear' : 'dim'); this.refresh(); }]);
+      if (ar || X.arOK) B.push([ar ? 'Full VR' : 'Passthrough', () => X.switchTo(ar ? 'immersive-vr' : 'immersive-ar')]);
+      B.push(['Exit VR', () => this.app.exitXR()]);
+      const w = (610 - 10 * (B.length - 1)) / B.length;
+      B.forEach(([l, f], i) => p.button(15 + i * (w + 10), 828, w, 60, l, f,
+        { size: 22, active: l === 'Exit VR', color: '#b03030' }));
+    }
     p.draw();
   }
 
@@ -50,9 +59,23 @@ export class Menus {
       const on = Math.abs(R.flex - v[0]) < 0.5 && Math.abs(R.rot - v[1]) < 0.5;
       p.button(15 + (i % 2) * 310, y + Math.floor(i / 2) * 70, 300, 62, t, () => { R.animateTo(v[0], v[1]); }, { active: on, size: 24 });
     });
-    y += 150;
-    p.text(20, y, 'Humerus fixed. Flexion axis: capitellum + trochlea centres. Rotation axis: radial head → ulnar head ' +
-      'centre. Accuracy checked best at 90° (see PROGRESS.md).', { size: 18, color: '#9aa', wrap: 600, maxLines: 4 });
+    y += 140;
+    const G = this.app.forearm, A = this.A;
+    if (G) {
+      p.text(20, y + 10, 'Hold the forearm to move it', { size: 22, bold: true }); y += 30;
+      GRAB_MODES.forEach(([k, l], i) => p.button(15 + i * 154, y, 146, 54, l, () => { G.mode = k; this.refresh(); },
+        { active: G.mode === k, size: 20 }));
+      y += 62;
+      p.text(20, y + 8, this.app.inXR() ? 'Squeeze the grip with the controller on the forearm (or point at it with the right hand).'
+        : 'Drag the forearm: flexion. Shift + drag: pronation / supination.', { size: 17, color: '#9aa', wrap: 600, maxLines: 2 });
+      y += 60;
+    }
+    p.text(20, y + 10, 'Side', { size: 22, bold: true });
+    [['Right elbow', false], ['Left elbow (mirror)', true]].forEach(([l, left], i) => p.button(110 + i * 260, y - 14, 250, 50, l,
+      () => this.app.setSide(left), { active: A.left === left, size: 21 }));
+    y += 48;
+    p.text(20, y + 6, 'Humerus fixed. Axes: flexion through capitellum + trochlea centres; rotation radial head → ulnar head.',
+      { size: 16, color: '#9aa', wrap: 600, maxLines: 2 });
   }
 
   tab_layers(p) {

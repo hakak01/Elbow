@@ -1,4 +1,27 @@
-# PROGRESS (updated 2026-12-08, Session 5: VR viewer + desktop fallback built; waiting for headset test)
+# PROGRESS (updated 2026-12-08, Session 5 follow-up: hold the forearm to move it, passthrough switch, right/left; waiting for headset test)
+
+## Session 5 follow-up — owner requests: passthrough, grab to flex/extend and pronate/supinate, right <-> left (viewer only)
+- Passthrough already existed (page button, now "Enter Passthrough (MR)"). New in the headset (bottom of the menu):
+  "Room: clear / dimmed" (dimmed = dark see-through sphere, opacity 0.8, room still visible; three.js always clears
+  to transparent in passthrough, so a background colour cannot do it) and "Passthrough" / "Full VR" (ends the session
+  and starts the other; if the browser wants a fresh click, the page button lights up). Full VR stays a real VR
+  session (Quest boundary on).
+- src/forearm.js (new): squeeze the grip with the controller ON the forearm (within 2 cm soft tissue + 3 cm reach of
+  ulna/radius, nearer them than the humerus, >= 25 mm from the flexion axis) -> the forearm follows the hand:
+  hand angle round the flexion axis = flexion; hand turn about the forearm axis = pronation/supination (turns
+  measured in the ulna frame; the flexion-axis part is removed, axes are 96 deg apart, so an arc never adds rotation).
+  At the end of a range the forearm stops, haptic tick, grip slips (no lag back). Right hand pointing at a forearm
+  structure + squeeze also works with the Move tab open. Grip anywhere else = move the model (as before).
+  Label shows "Flexion 92° · supination 40°". Move tab: Off / Flex + rotate / Flex only / Rotate only.
+  Desktop/phone (Move tab on screen): drag forearm = flexion, Shift + drag = rotation (0.5 deg/px), click = select.
+- Right/left: Move tab "Right elbow / Left elbow (mirror)" = the right model mirrored in x about the joint centre
+  (Anatomy.side group). Rig, picking, grab maths stay in the unmirrored model frame; desktop camera mirrored too.
+  Page shows RIGHT/LEFT elbow, title changes. No structure name says right or left.
+- tools/check_viewer.mjs: 27 PASS, 0 FAIL (16 new). Simulated controller through the real XR events, right AND left:
+  hand arc -20 deg -> 70 / 0 (exact), hand turn +30 deg -> 70 / +30, past +85 stops at 85 + haptic, 10 back -> 75,
+  "Flex only" keeps rotation 0, grip on humerus moves the model; left = mirror (radial head x mirrored 0.000 mm,
+  pick from +x = Radius); desktop drag flex -9.5 / rot 0, Shift+drag rot -34.6 / flex 0, click selects; room
+  dim/clear; menu buttons do not overlap. Not testable here: real Quest feel, haptics, VR<->MR switch.
 
 ## Session 5 — Quest 3 VR viewer + desktop fallback (no model or rig file changed)
 - Site = repo root: index.html + src/*.js (plain ES modules, three.js 0.170.0 from jsDelivr, no build step), .nojekyll.
@@ -191,7 +214,10 @@ C. Median nerve rest course ~5 mm closer to the coronoid in extension (Hackl); c
 D. Calfee: settle the view from the PDF; then re-route the deep branch in the supinator only with a source.
 
 ## Open questions for the owner
-4-13, 16-20 answered (see the sections above). Still open:
+4-13, 16-21 answered (see the sections above). Still open:
+22. Merge the forearm-grab / passthrough / left-right work to main (needed for the GitHub Pages test)?
+23. Hand tracking (grab with bare hands, no controllers): wanted?
+24. Next session = fix B (flexion corrective shapes: muscles, capsule folds, nerves at 90 deg)?
 8. PIN enters the supinator 14 mm below the RC joint in the atlas (Calfee implies ~21 mm): fix only with a source.
 14. PB lengthens 4.3 mm from 0 to 90 deg (Camp: isometric; Morrey & An: lengthens). Keep it, or upload a paper with
     the PB origin position (Morrey & An 1985, or Camp 2018 Fig. 3)? Same for the transverse bundle.

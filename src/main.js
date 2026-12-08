@@ -10,6 +10,7 @@ import { Menus } from './menu.js';
 import { XR } from './xr.js';
 import { Rig, prepareSkins } from './rig.js';
 import { Picker, HoverLabel } from './pick.js';
+import { ForearmGrab } from './forearm.js';
 
 const FILES = ['bones', 'ligaments', 'muscles', 'nerves', 'vessels', 'attachments'];
 const app = { fps: 0, hover: { on: true }, bg: new THREE.Color('#20242b') };
@@ -59,6 +60,7 @@ async function load() {
   if (app.rig) app.rig.onPose = () => { app.poseChanged = true; };
   app.menus.menu.attachDom('menuCanvas'); app.menus.info.attachDom('infoCanvas');
   app.xr = new XR(app);
+  app.forearm = new ForearmGrab(app);
   resetView();
   renderer.compile(scene, camera);
   document.getElementById('loading').style.display = 'none';
@@ -68,7 +70,7 @@ async function load() {
 function resetView() {
   root.position.set(0, 0, 0); root.quaternion.identity(); root.scale.setScalar(1);
   if (app.xr && app.xr.mode) { app.xr.needPlace = true; return; }
-  camera.position.set(-0.22, 0.095, 0.42); controls.target.set(0, 0.005, 0); controls.update();   // elbow centre = 0,0,0; anterolateral view
+  camera.position.set(app.anatomy && app.anatomy.left ? 0.22 : -0.22, 0.095, 0.42); controls.target.set(0, 0.005, 0); controls.update();   // elbow centre = 0,0,0; anterolateral view
 }
 function focus(s) {
   if (app.xr && app.xr.mode) return app.xr.focus(s);
@@ -83,6 +85,13 @@ Object.assign(app, {
   resetView, focus,
   inXR: () => !!(app.xr && app.xr.mode),
   exitXR: () => app.xr && app.xr.end(),
+  // right <-> left elbow; on the desktop the camera is mirrored too, so the same side of the elbow stays in view
+  setSide: (left) => {
+    if (left === app.anatomy.left) return;
+    app.anatomy.setSide(left); document.getElementById('sideTag').textContent = left ? 'LEFT elbow' : 'RIGHT elbow';
+    if (!app.inXR()) { camera.position.x = -camera.position.x; controls.target.x = -controls.target.x; controls.update(); }
+    app.menus.refresh();
+  },
   onXREnd: () => { app.xr.cursor.visible = false; app.label.show(''); resetView(); },
 });
 
@@ -106,7 +115,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
 renderer.domElement.addEventListener('pointermove', (e) => { Object.assign(mouse, { x: e.clientX, y: e.clientY, moved: true }); });
 renderer.domElement.addEventListener('pointerleave', () => { tip.style.display = 'none'; mouse.moved = false; });
 function mouseHover(now) {
-  if (!app.ready || app.inXR() || downAt || !app.hover.on) { if (!app.hover.on) tip.style.display = 'none'; return; }
+  if (!app.ready || app.inXR() || downAt || !app.hover.on || app.forearm.g) { if (!app.hover.on) tip.style.display = 'none'; return; }
   if (!mouse.moved || now - mouse.t < 80) return;
   mouse.moved = false; mouse.t = now;
   const hit = app.picker.pick(rayAt(mouse.x, mouse.y));

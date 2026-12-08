@@ -22,6 +22,8 @@
   #infoCanvas { right: 10px; bottom: 10px; width: min(340px, 46vw); }
   #tip { position: fixed; z-index: 6; pointer-events: none; padding: 4px 8px; border-radius: 6px; display: none;
     background: rgba(15,20,28,0.85); color: #ffe27a; font-size: 14px; white-space: nowrap; }
+  #sideTag { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 3; font-size: 13px;
+    padding: 3px 10px; border-radius: 6px; background: rgba(15,20,28,0.7); color: #ffe27a; pointer-events: none; }
   #credit { position: fixed; right: 8px; top: 8px; font-size: 11px; opacity: .6; z-index: 3; }
 </style>
 <script type="importmap">
@@ -36,10 +38,11 @@
 <div id="loading"><div id="loadText">Loading elbow anatomy…</div><div id="bar"><div id="fill"></div></div></div>
 <div id="top">
   <button class="big" id="vrBtn" disabled>Enter VR</button>
-  <button class="big" id="arBtn" disabled>Enter MR (passthrough)</button>
+  <button class="big" id="arBtn" disabled>Enter Passthrough (MR)</button>
 </div>
 <button class="big" id="menuBtn">☰ Menu</button>
 <div id="tip"></div>
+<div id="sideTag">RIGHT elbow</div>
 <div id="credit">Z-Anatomy (CC BY-SA 4.0) · BodyParts3D © DBCLS</div>
 <script type="module" src="src/main.js"></script>
 </body>

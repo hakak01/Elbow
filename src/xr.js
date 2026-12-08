@@ -1,6 +1,7 @@
 // WebXR (Quest 3): Enter VR / MR, controllers, wrist menu on the left controller, right-hand pointer
-// (names on pointing, trigger = select / use the menu), grip = move/turn the model, both grips = scale.
-// Adapted from Shoul3er-vr js/xr.js.
+// (names on pointing, trigger = select / use the menu), grip = move/turn the model, both grips = scale;
+// grip ON the forearm = move the elbow (forearm.js). Passthrough (MR): room clear or dimmed, and a switch
+// between full VR and passthrough inside the headset. Adapted from Shoul3er-vr js/xr.js.
 import * as THREE from 'three';
 import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFactory.js';
 
@@ -19,11 +20,11 @@ export class XR {
       app.scene.add(ctrl, grip);
       const h = { ctrl, grip, hand: null, source: null };
       ctrl.addEventListener('connected', (e) => this.connect(h, e.data));
-      ctrl.addEventListener('disconnected', () => { h.hand = null; h.source = null; });
+      ctrl.addEventListener('disconnected', () => { this.app.forearm.squeeze(h, false); h.hand = null; h.source = null; });
       ctrl.addEventListener('selectstart', () => this.trigger(h, true));
       ctrl.addEventListener('selectend', () => this.trigger(h, false));
-      ctrl.addEventListener('squeezestart', () => { this.grabbing.add(h); this.grab = null; });
-      ctrl.addEventListener('squeezeend', () => { this.grabbing.delete(h); this.grab = null; });
+      ctrl.addEventListener('squeezestart', () => { if (!this.app.forearm.squeeze(h, true)) { this.grabbing.add(h); this.grab = null; } });
+      ctrl.addEventListener('squeezeend', () => { if (!this.app.forearm.squeeze(h, false)) { this.grabbing.delete(h); this.grab = null; } });
     }
     // pointer line + cursor for the right hand
     this.line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]),
@@ -37,6 +38,12 @@ export class XR {
     app.menus.info.mesh.position.set(0, 0.14 + 0.065, 0); this.wrist.add(app.menus.info.mesh);
     this.panels = [app.menus.menu, app.menus.info];
     this.lastDir = new THREE.Vector3(); this.prevDir = new THREE.Vector3(); this.lastV = -1;
+    // passthrough: 'clear' = room as it is; 'dim' = a dark see-through sphere round the user (model stands out,
+    // room still visible). three.js clears to transparent in passthrough, so a background colour would not work.
+    this.room = 'clear';
+    this.backdrop = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({ color: 0x0b0e12,
+      side: THREE.BackSide, transparent: true, opacity: 0.8, depthWrite: false, toneMapped: false }));
+    this.backdrop.renderOrder = -10; this.backdrop.visible = false; app.scene.add(this.backdrop);
     this.setupButtons();
   }
 
@@ -47,7 +54,7 @@ export class XR {
       vr.disabled = false; vr.onclick = () => this.start('immersive-vr');
     } else vr.textContent = 'VR not available';
     if (await navigator.xr.isSessionSupported('immersive-ar').catch(() => false)) {
-      ar.disabled = false; ar.onclick = () => this.start('immersive-ar');
+      this.arOK = true; ar.disabled = false; ar.onclick = () => this.start('immersive-ar');
     } else ar.style.display = 'none';
   }
 
@@ -57,11 +64,24 @@ export class XR {
     app.scene.background = type === 'immersive-ar' ? null : app.bg;
     app.renderer.xr.setFoveation(1);
     await app.renderer.xr.setSession(s);
-    this.needPlace = true;
-    s.addEventListener('end', () => { this.mode = null; app.scene.background = app.bg; app.onXREnd(); app.menus.refresh(); });
+    this.needPlace = true; this.setRoom(this.room);
+    s.addEventListener('end', () => {
+      this.mode = null; app.scene.background = app.bg; this.backdrop.visible = false; app.forearm.end();
+      app.onXREnd(); app.menus.refresh();
+      const next = this.next; this.next = null;
+      if (next) setTimeout(() => this.start(next).catch(() => this.askClick(next)), 50);
+    });
     app.menus.refresh();
   }
   end() { const s = this.app.renderer.xr.getSession(); if (s) s.end(); }
+  setRoom(room) { this.room = room; this.backdrop.visible = this.mode === 'immersive-ar' && room === 'dim'; }
+  // full VR <-> passthrough from inside the headset: end this session, start the other. If the browser wants
+  // a fresh click for the new session, the page button for it lights up instead.
+  switchTo(type) { const s = this.app.renderer.xr.getSession(); if (!s) return; this.next = type; s.end(); }
+  askClick(type) {
+    const b = document.getElementById(type === 'immersive-ar' ? 'arBtn' : 'vrBtn');
+    b.textContent = '▶ Tap: ' + (type === 'immersive-ar' ? 'Enter Passthrough (MR)' : 'Enter VR'); b.style.outline = '3px solid #ffd54a';
+  }
 
   connect(h, source) {
     h.source = source; h.hand = source.handedness; this.hands[h.hand] = h;
@@ -134,13 +154,14 @@ export class XR {
       } else if (this.stickMoved) { this.stickMoved = false; app.menus.refresh(); }
     }
     this.updateGrab();
+    app.forearm.update();
   }
 
   // names on pointing: every 4th frame, once the pointer moves slowly (< ~10 deg/s), re-pick if the ray
   // turned, the model moved or the pose changed (picking costs a few ms, so not while sweeping)
   hover() {
     const app = this.app, L = app.label;
-    if (!app.hover.on || this.grabbing.size || app.menus.menu.drag) { L.show(''); return; }
+    if (!app.hover.on || this.grabbing.size || app.forearm.g || app.menus.menu.drag) { L.show(''); return; }
     if (this.n % 4) return;
     const fast = this.ray.ray.direction.angleTo(this.prevDir) > 0.01; this.prevDir.copy(this.ray.ray.direction);
     if (fast) { L.show(''); this.lastV = -1; return; }
