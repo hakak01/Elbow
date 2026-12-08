@@ -1,4 +1,11 @@
-# PROGRESS (updated 2026-12-08, Session 5 follow-up: hold the forearm to move it, passthrough switch, right/left; waiting for headset test)
+# PROGRESS (updated 2026-12-08, owner answers 22-24: forearm-grab work merged to main; next = fix B, papers asked)
+
+## Owner answers 22-24 (2026-12-08)
+- 22 yes: forearm-grab / passthrough / right-left work merged to main (fast-forward) for the Quest test.
+- 23 later: hand tracking (bare hands) not now.
+- 24 yes: next session = fix B. Papers asked from the owner (PubMed links, docs/SOURCES.md "Fix B sources"):
+  Thoreux 2006, Unlu 2006, Hackl 2015 (Injury, PIN 3-D), Murray 1995, Gelberman 1998 (must);
+  O'Driscoll 1990, Diliberti 2000, Wright 1996, Wright 2001 (helpful). Open text read by Claude: Cushing 2019.
 
 ## Session 5 follow-up — owner requests: passthrough, grab to flex/extend and pronate/supinate, right <-> left (viewer only)
 - Passthrough already existed (page button, now "Enter Passthrough (MR)"). New in the headset (bottom of the menu):
@@ -214,10 +221,8 @@ C. Median nerve rest course ~5 mm closer to the coronoid in extension (Hackl); c
 D. Calfee: settle the view from the PDF; then re-route the deep branch in the supinator only with a source.
 
 ## Open questions for the owner
-4-13, 16-21 answered (see the sections above). Still open:
-22. Merge the forearm-grab / passthrough / left-right work to main (needed for the GitHub Pages test)?
-23. Hand tracking (grab with bare hands, no controllers): wanted?
-24. Next session = fix B (flexion corrective shapes: muscles, capsule folds, nerves at 90 deg)?
+4-13, 16-22, 24 answered (see the sections above). Still open:
+23 (LATER, owner): hand tracking (grab with bare hands).
 8. PIN enters the supinator 14 mm below the RC joint in the atlas (Calfee implies ~21 mm): fix only with a source.
 14. PB lengthens 4.3 mm from 0 to 90 deg (Camp: isometric; Morrey & An: lengthens). Keep it, or upload a paper with
     the PB origin position (Morrey & An 1985, or Camp 2018 Fig. 3)? Same for the transverse bundle.
@@ -227,6 +232,7 @@ D. Calfee: settle the view from the PDF; then re-route the deep branch in the su
 
 ## Next
 - Owner: headset test of the viewer (see the list in the Session 5 message); send numbered corrections.
+- Fix B next (owner 24), once the papers are in data/upload/ (names in docs/SOURCES.md). Session 6 after it.
 - Session 6 (SPEC): Quest performance and labels (landmark labels, fps on the Quest, faster picking if needed), then
   corrective shapes (fix B: capsule folding in deep flexion, median nerve away from the
   capsule at 90 deg (Miller 10 mm; now 0.8), Hackl 90 deg rows). Keep the 4.6 mm nerve move (owner 18).

@@ -58,3 +58,25 @@ PDFs (data/upload/, not committed) on 2026-12-07. Arrigoni and Miller: full text
 | 3 Median/radial nerve at the joint | Hackl M et al. Clin Orthop Relat Res 2015;473(11):3627-3634. PMID 26152782, PMC4586229, doi 10.1007/s11999-015-4442-3 | Full text read (owner PDF) | done: axial view through the motion axis (%, M2, R2, widths), sagittal views (M3, R3), Table 1 mean ± SD; rotation has no effect |
 | 4 PIN crossing the radius (Thompson) | Calfee RP, Wilson JM, Wong AH. J Bone Joint Surg Am 2011;93(1):81-90. PMID 21209272, PMC3004093, doi 10.2106/JBJS.I.01242 | Full text read (owner PDF) | done: 90° flexion, fixed lateral view, radial length 23.9 cm, supinator exit 5.8 cm and length 3.7 cm, rotation shifts ± SD |
 | 5 Cross-sections at 90 deg | Miller CD, Jobe CM, Wright MH. J Shoulder Elbow Surg 1995;4(3):168-174. PMID 7552673, doi 10.1016/s1058-2746(05)80047-3 | Full text read (owner PDF) | done: slices perpendicular to the humerus; Table I (nerve-bone, nerve-capsule) and Table II (narrowest nerve-capsule) per elbow, left elbows = no saline; rotation not varied |
+
+## Fix B sources (flexion corrective shapes; asked from the owner 2026-12-08, all checked in PubMed)
+Save each PDF in data/upload/ under the file name given (git-ignored, never committed). Already there:
+hackl2015.pdf (median/radial nerve at 90 deg), miller1995.pdf (nerve-capsule at 90 deg), arrigoni2019.pdf, calfee2011.pdf.
+| File name | Source | What fix B uses it for | Priority |
+|---|---|---|---|
+| thoreux2006.pdf | Thoreux P et al. Surg Radiol Anat 2006;28(4):409-415. PMID 16862383, doi 10.1007/s00276-006-0114-z | Anterior capsule insertions; capsule to radial/median nerve and brachial artery at 4 levels; effect of flexion (fresh elbows) | Must |
+| unlu2006.pdf | Unlu MC et al. J Shoulder Elbow Surg 2006;15(4):457-462. PMID 16831651, doi 10.1016/j.jse.2005.09.012 | Nerve distances in full flexion, full extension, pronation, supination (only 90 deg data so far) | Must |
+| hackl2015injury.pdf | Hackl M et al. Injury 2015;46(4):687-692. PMID 25677826, doi 10.1016/j.injury.2015.01.028 | 3-D course of the PIN round the proximal radius in pronation / neutral / supination (fix B PIN target) | Must |
+| murray1995.pdf | Murray WM, Delp SL, Buchanan TS. J Biomech 1995;28(5):513-525. PMID 7775488, doi 10.1016/0021-9290(94)00114-j | Moment arms of biceps, brachialis, brachioradialis, pronator teres, triceps vs flexion and rotation = how far each tendon stays from the axis (no corner cutting, no bowstringing) | Must |
+| gelberman1998.pdf | Gelberman RH et al. J Bone Joint Surg Am 1998;80(4):492-501. PMID 9563378, doi 10.2106/00004623-199804000-00005 | Cubital tunnel and ulnar nerve area 0-135 deg (MRI): ulnar nerve shape in deep flexion | Must |
+| odriscoll1990.pdf | O'Driscoll SW, Morrey BF, An KN. Arthroscopy 1990;6(2):100-103. PMID 2363775, doi 10.1016/0749-8063(90)90007-z | Capsule capacity 23 ml, least tension at 80 deg: capsule slack / fold vs angle | Helpful |
+| diliberti2000.pdf | Diliberti T, Botte MJ, Abrams RA. J Bone Joint Surg Am 2000;82(6):809-813. PMID 10859100, doi 10.2106/00004623-200006000-00007 | PIN crossing 52.0 (pro) vs 33.4 mm (sup) from the capitellum; elbow angle used (full text) | Helpful |
+| wright1996.pdf | Wright TW et al. J Bone Joint Surg Am 1996;78(12):1897-1903. PMID 8986667 | Median nerve excursion and strain with elbow motion: limit for nerve stretch in the shapes | Helpful |
+| wright2001.pdf | Wright TW et al. J Hand Surg Am 2001;26(4):655-662. PMID 11466640 | Ulnar nerve excursion and strain at the elbow: same limit for the ulnar nerve | Helpful |
+Open / abstract is enough (no PDF needed): Cushing T et al. Arthroscopy 2019;35(7):2164-2172, PMID 31272638,
+PMC6774249 (review: 90 deg flexion moves all nerves away from the anteromedial portals); Tabor OB et al. J Orthop
+Trauma 1995;9(5):427-429, PMID 8537847 (PIN 36.2 / 46.7 / 56.9 mm from the radial head, sup / neutral / pro);
+Hohenberger GM et al. Surg Radiol Anat 2018;40(9):1025-1030, PMID 29619502 (PIN exit 60.3 sup / 62.7 mm pro);
+Marshall PD et al. J Bone Joint Surg Br 1993;75(1):129-131, PMID 8421009 (pronation moves the PIN away).
+No paper found with brachialis shape in deep flexion: the muscle shapes will keep volume (modelling rule) and use
+Murray 1995 for the tendon line.
